@@ -93,17 +93,19 @@ func _build_board() -> void:
 	add_child(inset)
 	UI.fill(inset)
 	for side in ["left", "right", "top", "bottom"]:
-		inset.add_theme_constant_override("margin_" + side, 24)
-	board = UI.stack(inset, 12)
+		inset.add_theme_constant_override("margin_" + side, 14)
+	board = UI.stack(inset, 8)
 
 	var mast := PanelContainer.new()
-	mast.add_theme_stylebox_override("panel", UI.box(Color("#302f28"), UI.INK, 10))
+	mast.add_theme_stylebox_override("panel", UI.box(Color("#302f28"), UI.INK, 6))
 	board.add_child(mast)
 	var header := UI.row(mast)
-	var identity := UI.stack(header, 2)
+	UI.illustration(header, preload("res://icon.svg"), Vector2(42, 42))
+	var identity := UI.stack(header, 0)
 	identity.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	UI.label(identity, "DEEPSTATE  /  OPERATIONS", 13, Color("#dcc383"), true)
-	UI.label(identity, run.scenario.title, 27, UI.SURFACE, true)
+	var wordmark := UI.label(identity, "DEEPSTATE  /  OPERATIONS", 15, Color("#dcc383"))
+	wordmark.add_theme_font_override("font", UI.stencil(700))
+	UI.label(identity, run.scenario.title, 24, UI.SURFACE, true)
 	day_label = UI.label(header, "", 21, Color("#dcc383"), true)
 	day_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	if not run.network_operations().is_empty():
@@ -115,8 +117,7 @@ func _build_board() -> void:
 	UI.button(header, "Press", _show_edition)
 	UI.button(header, "Run menu", _show_menu)
 
-	bulletin = UI.row(board, 8)
-	var summary := UI.row(board)
+	var summary := UI.row(board, 8)
 	_add_metric(summary, "Cash", "Funds available for operations.")
 	_add_metric(summary, "Bandwidth", "Effort available for operations. It replenishes each day.")
 	_add_metric(summary, "Exposure", "Higher exposure reduces network relevance.")
@@ -124,7 +125,7 @@ func _build_board() -> void:
 		_add_metric(summary, "Tension", "A crisis begins when tension reaches the displayed threshold.")
 	_add_metric(summary, "Relevance", "Influence across the region and near the response site, reduced by exposure.")
 
-	var workspace := UI.row(board, 12)
+	var workspace := UI.row(board, 10)
 	workspace.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	field_map = MAP.new()
 	field_map.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -135,10 +136,10 @@ func _build_board() -> void:
 
 	var operations := UI.panel(workspace, 8)
 	var inspector := operations.get_parent() as PanelContainer
-	inspector.custom_minimum_size.x = 384
+	inspector.custom_minimum_size.x = 410
 	map_briefing = UI.stack(operations, 10)
 	var handler := UI.row(map_briefing, 12)
-	UI.handler_portrait(handler, 66)
+	UI.illustration(handler, preload("res://assets/noir/handler.svg"), Vector2(80, 58))
 	UI.label(handler, "Handler briefing", 21, UI.INK, true)
 	case_briefing = UI.wrap(map_briefing, "", 14, UI.ACCENT)
 	briefing_text = UI.wrap(map_briefing, "", 15)
@@ -193,18 +194,27 @@ func _build_board() -> void:
 	status.max_lines_visible = 2
 	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 
-	var footer := UI.row(board, 16)
-	next_day = UI.wrap(footer, "", 14)
+	var footer := UI.row(board, 12)
+	bulletin = UI.row(footer, 6)
+	next_day = UI.label(footer, "", 14, UI.SURFACE)
 	next_day.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	next_day.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	next_day.clip_text = true
+	next_day.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	advance_button = UI.button(footer, "Advance day", _advance_day, true)
 	advance_button.custom_minimum_size.x = 190
 
 func _add_metric(parent: Node, title: String, hint: String) -> void:
-	var tile := UI.panel(parent, 1, 5)
-	tile.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	UI.label(tile, title.to_upper(), 12, UI.MUTED, true).tooltip_text = hint
+	var frame := UI.panel(parent, 0, 6)
+	frame.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	frame.get_parent().tooltip_text = hint
+	var tile := UI.row(frame, 8)
+	var caption := UI.label(tile, title.to_upper(), 12, UI.MUTED, true)
+	caption.tooltip_text = hint
+	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var value := UI.label(tile, "", 18, UI.INK, true)
+	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	value.tooltip_text = hint
 	metrics[title] = value
 
@@ -248,6 +258,11 @@ func _prepare_order() -> void:
 	var sheet := Fieldwork.for_order(run, selected_id)
 	if not sheet.is_empty():
 		_show_sheet(sheet, _close_modal)
+
+func _prepare_network_order() -> void:
+	var sheet := Fieldwork.for_order(run, SimulationRun.NETWORK)
+	if not sheet.is_empty():
+		_show_sheet(sheet, _show_network)
 
 func _open_covert_sheet(owner: String, is_play: bool) -> void:
 	var sheet := Fieldwork.for_covert(run, owner, is_play)
@@ -348,7 +363,7 @@ func _refresh_actions() -> void:
 	if id.is_empty():
 		return
 	var site: Dictionary = field_map.sheet.site_details.get(id, {})
-	site_thumb.texture = SiteFile.photo(site.get("plate", ""))
+	site_thumb.texture = SiteFile.plate(site.get("plate", ""))
 	site_thumb.visible = site_thumb.texture != null
 	street_address.text = site.get("address", "")
 	street_address.visible = not street_address.text.is_empty()
@@ -371,6 +386,9 @@ func _refresh_actions() -> void:
 	var queued: String = run.state.orders.get(id, "")
 	scheduled.text = "Scheduled for tomorrow  /  " + str(run.scenario.operations[queued].title) if not queued.is_empty() else "Queued operations resolve the next day."
 	prepare_order.visible = run.is_planning() and not Fieldwork.assignment(queued).is_empty()
+	var desk_time := Fieldwork.attention_problem(run, run.state.order_fieldwork.get(id, {}))
+	prepare_order.disabled = not desk_time.is_empty()
+	prepare_order.tooltip_text = desk_time if not desk_time.is_empty() else "%d of %d personal files left today." % [Fieldwork.attention_left(run), Fieldwork.DAILY_ATTENTION]
 	cancel_button.visible = not queued.is_empty()
 	cancel_button.disabled = not run.is_planning()
 	var count := 0
@@ -403,8 +421,8 @@ func _build_modal() -> void:
 	modal.add_child(center)
 	UI.fill(center)
 	var shell := UI.panel(center, 12)
-	shell.get_parent().custom_minimum_size = Vector2(790, 594)
-	modal_title = UI.label(shell, "", 27, UI.INK, true)
+	shell.get_parent().custom_minimum_size = Vector2(960, 640)
+	modal_title = UI.label(shell, "", 25, UI.INK, true)
 	var scroll := UI.scroll(shell)
 	modal_content = UI.stack(scroll, 9)
 	modal_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -479,7 +497,10 @@ func _refresh_bulletin() -> void:
 	if not headline.is_empty():
 		var clipping := UI.button(bulletin, "Extra / " + headline, _show_edition)
 		clipping.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		clipping.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		clipping.custom_minimum_size.x = 220
+		clipping.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		clipping.clip_text = true
+		clipping.tooltip_text = headline
 	UI.button(bulletin, "Dismiss", func():
 		acknowledged_day = run.state.current_day
 		bulletin.hide())
@@ -542,6 +563,11 @@ func _show_network() -> void:
 		network_buttons[key] = button
 		UI.wrap(card, entry.description, 14)
 		if queued == key:
+			if not Fieldwork.assignment(key).is_empty():
+				var handle := UI.button(card, "Handle personally", _prepare_network_order)
+				var desk_time := Fieldwork.attention_problem(run, run.state.order_fieldwork.get(SimulationRun.NETWORK, {}))
+				handle.disabled = not desk_time.is_empty() or (Fieldwork.assignment(key).game == "mole" and CovertLayer.assets(run).size() < 3)
+				handle.tooltip_text = desk_time if not desk_time.is_empty() else "Needs at least three assets to hunt among."
 			UI.button(card, "Cancel scheduled operation", _cancel_network_order)
 		elif not reason.is_empty():
 			UI.wrap(card, reason, 13, UI.ALERT)
@@ -696,8 +722,8 @@ func _show_crisis() -> void:
 		elif run.scenario.hearing.is_empty():
 			UI.label(modal_content, "Days survived  %d  /  Crises survived  %d" % [run.state.high_score, run.state.crises_survived], 16, UI.MUTED)
 			if Plot.enabled(run):
-				UI.label(modal_content, "%s  /  chapters finished %d of %d  /  vote day %d" % [run.scenario.plot.title,
-					run.state.plot.done.size(), Plot.chapters(run).size(), Plot.vote_day(run)], 15, UI.ACCENT)
+				UI.label(modal_content, "%s  /  chapters finished %d of %d  /  %s day %d" % [run.scenario.plot.title,
+					run.state.plot.done.size(), Plot.chapters(run).size(), Plot.finale_label(run).to_lower(), Plot.vote_day(run)], 15, UI.ACCENT)
 				UI.wrap(modal_content, "The walkthrough in NOVARA_WALKTHROUGH.md explains each chapter and the common ways runs are lost.", 14)
 		UI.button(modal_footer, "Retry scenario", _restart, true).grab_focus()
 		UI.button(modal_footer, "Main menu", _main_menu)

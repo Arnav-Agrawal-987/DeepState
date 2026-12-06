@@ -1002,6 +1002,7 @@
       "description": "Novara wakes to a new cabinet under the same old flag. Nobody voted for your network, and nobody will ever know it decided the night. You won."
     },
     "finale": {
+      "label": "Vote",
       "crisis": "finale_vote",
       "institution": "govt_novara",
       "day": 50,

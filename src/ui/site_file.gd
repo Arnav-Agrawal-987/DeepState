@@ -1,16 +1,16 @@
 extends RefCounted
-## Site photography and field-file layout belong exclusively to the player view.
+## Site illustrations and field-file layout belong exclusively to the player view.
 const UI = preload("res://src/ui/operations_theme.gd")
 const SERIF = preload("res://assets/fonts/AbrilFatface-Regular.ttf")
 const PLATES := {
-	"parliament": preload("res://assets/briefing/parliament.jpg"),
-	"airfield": preload("res://assets/briefing/airfield.jpg"),
-	"bureau": preload("res://assets/briefing/bureau.jpg"),
-	"press": preload("res://assets/briefing/press.jpg")
+	"parliament": preload("res://assets/noir/parliament.svg"),
+	"airfield": preload("res://assets/noir/airfield.svg"),
+	"bureau": preload("res://assets/noir/bureau.svg"),
+	"press": preload("res://assets/noir/press.svg")
 }
 
-static func photo(plate: String) -> Texture2D:
-	return PLATES.get(plate)
+static func plate(key: String) -> Texture2D:
+	return PLATES.get(key)
 
 static func picture(parent: Control, dimensions: Vector2) -> TextureRect:
 	var result := TextureRect.new()
@@ -23,7 +23,7 @@ static func picture(parent: Control, dimensions: Vector2) -> TextureRect:
 
 static func open(parent: Control, id: String, title: String, site: Dictionary, events: Array[Dictionary], entries: Dictionary, names: Dictionary, clip: Callable) -> void:
 	var head := UI.row(parent, 18)
-	var image := photo(site.get("plate", ""))
+	var image := plate(site.get("plate", ""))
 	if image:
 		picture(head, Vector2(180, 140)).texture = image
 	var identity := UI.stack(head, 6)

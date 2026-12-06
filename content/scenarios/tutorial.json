@@ -709,6 +709,7 @@
       "description": "The harbour contract goes where your patrons wanted, and you learned how. Novara's real story is waiting in the main menu. You won."
     },
     "finale": {
+      "label": "Signing",
       "crisis": "tutorial_contract",
       "institution": "govt_novara",
       "day": 20,

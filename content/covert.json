@@ -4,7 +4,6 @@
     "roster_size": 5,
     "ranks": [3, 2, 2, 1, 1],
     "loyalty": {"3": [0.55, 0.9], "2": [0.3, 0.7], "1": [0.1, 0.55]},
-    "secret_chance": 0.55,
     "second_secret_chance": 0.2,
     "secret_lifetime": 25,
     "replacement_days": 3,
@@ -54,7 +53,12 @@
     "2": {"3": "Minister", "2": "Deputy Minister", "1": "Ministerial Aide"},
     "3": {"3": "Director", "2": "Section Head", "1": "Analyst"}
   },
+  "common_secrets": ["debts", "false_expenses", "outside_pay", "exam_fraud", "nepotism", "affair"],
   "secret_kinds": {
+    "false_expenses": "claimed travel expenses for journeys they never made",
+    "outside_pay": "concealed a second salary from their employer",
+    "exam_fraud": "falsified a qualification in their personnel file",
+    "nepotism": "steered a vacancy to a relative without declaring the connection",
     "affair": "is having an affair it would cost them their marriage and post to reveal",
     "debts": "is drowning in gambling debts",
     "embezzlement": "has been skimming from a procurement budget",
@@ -64,11 +68,13 @@
   "verbs": {
     "bribe": {"title": "Bribe", "method": "money", "trait": "greed", "base": 0.25, "trait_weight": 0.55, "loyalty_weight": 0.35, "cost": {"cash": 60, "bandwidth": 10}, "cash_per_rank": 50, "hold": 55, "fail_heat": 15, "fail_exposure": 2, "trace": 1.0, "description": "Offer money for cooperation. Greedy people take it; it leaves a financial trail."},
     "persuade": {"title": "Persuade", "method": "ideology", "trait": "ideology", "base": 0.10, "trait_weight": 0.55, "loyalty_weight": 0.30, "cost": {"cash": 20, "bandwidth": 15}, "hold": 80, "fail_heat": 5, "fail_exposure": 0, "trace": 0.4, "description": "Win them over to the cause. Rarely works, but believers stay loyal and quiet."},
-    "coerce": {"title": "Coerce", "method": "coercion", "trait": "fear", "base": 0.30, "severity_weight": 0.08, "trait_weight": 0.50, "loyalty_weight": 0.25, "cost": {"cash": 0, "bandwidth": 15}, "hold": 70, "fail_heat": 25, "fail_exposure": 4, "trace": 1.2, "requires_secret": true, "description": "Use a secret you hold on them. Fearful people comply; the rest report you."},
+    "intimidate": {"title": "Intimidate", "method": "coercion", "trait": "fear", "base": 0.12, "trait_weight": 0.45, "loyalty_weight": 0.35, "cost": {"cash": 0, "bandwidth": 12}, "hold": 30, "fail_heat": 20, "fail_exposure": 5, "trace": 1.4, "success_report": "%s agreed. The statement came back unsigned.", "failure_report": "%s reported the threat. The desk has opened an inquiry.", "description": "Try to recruit through fear without a secret. A frightened source starts with 30 hold. Refusal raises exposure by 5."},
+    "coerce": {"title": "Coerce", "method": "coercion", "trait": "fear", "base": 0.30, "severity_weight": 0.08, "trait_weight": 0.50, "loyalty_weight": 0.25, "cost": {"cash": 0, "bandwidth": 15}, "hold": 70, "fail_heat": 25, "fail_exposure": 4, "trace": 1.2, "requires_secret": true, "description": "Use a secret you hold on them. Severity and fear improve the odds. A refusal spends the evidence and raises exposure."},
     "flatter": {"title": "Flatter", "method": "ego", "trait": "ambition", "base": 0.15, "trait_weight": 0.55, "loyalty_weight": 0.30, "cost": {"cash": 50, "bandwidth": 10}, "hold": 45, "fail_heat": 8, "fail_exposure": 0, "trace": 0.6, "description": "Promise advancement. Ambitious people listen, and expect you to deliver."},
     "dig": {"title": "Dig for secrets", "method": "coercion", "base": 0.40, "asset_bonus": 0.20, "cost": {"cash": 40, "bandwidth": 10}, "trace": 0.3, "description": "Look into their private life for something you can use."},
     "handle": {"title": "Handle", "cost": {"cash": 30, "bandwidth": 5}, "hold_gain": 20, "heat_relief": 5, "asset_only": true, "description": "Meet your asset: reassure them, pay them, cool them down."},
     "exfiltrate": {"title": "Exfiltrate", "cost": {"cash": 150, "bandwidth": 10}, "asset_only": true, "description": "Get a compromised asset out cleanly before they are caught."},
+    "kill_asset": {"title": "Kill asset", "cost": {"cash": 90, "bandwidth": 12}, "asset_only": true, "effects": {"global": {"exposure": -14, "tension": 6}, "target": {"influence": -8, "stress": 8}}, "description": "Permanently lose this source. Exposure falls by 14, local influence falls by 8, stress rises by 8 and tension rises by 6."},
     "burn": {"title": "Burn", "cost": {"cash": 0, "bandwidth": 5}, "asset_only": true, "exposure": -8, "stress": 3, "description": "Sacrifice an asset to draw scrutiny away from the network."},
     "leak": {"title": "Leak their secret", "cost": {"cash": 20, "bandwidth": 10}, "requires_secret": true, "stress_per_severity": 6, "exposure": 3, "asset_trace": 1.0, "description": "Hand their secret to the press. They fall, and their institution reels."},
     "sell": {"title": "Sell their secret", "cost": {"cash": 0, "bandwidth": 5}, "requires_secret": true, "cash_per_severity": 110, "exposure": 3, "description": "Sell what you know to an interested party."},
@@ -132,17 +138,18 @@
       "exposure_on_fail": 8
     },
     "stir_unrest": {
-      "title": "Stir unrest",
-      "description": "Bring people onto the streets and force the crisis on your schedule.",
+      "title": "Fund riots",
+      "description": "Commit $250 over three days. If riots break out, tension rises by 35. Discovery costs 10 exposure.",
       "requires": {},
       "scope": "network",
       "method": "money",
       "upkeep": 6,
       "stages": [
-        {"title": "Organise", "days": 2, "cash": 150, "risk": 0.04},
-        {"title": "March", "days": 1, "cash": 100, "risk": 0.07}
+        {"title": "Appropriation", "days": 2, "cash": 150, "risk": 0.04},
+        {"title": "Night edition", "days": 1, "cash": 100, "risk": 0.07}
       ],
       "success": {"global": {"tension": 35}},
+      "article": {"title": "Night buses stop as riots spread", "body": "By dawn the tram depot was full of people waiting for a way home. The minister called the disturbances spontaneous. The question of who paid for them went unanswered."},
       "exposure_on_fail": 10
     }
   },

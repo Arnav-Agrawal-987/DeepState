@@ -11,12 +11,13 @@ const HOW_TO_PLAY := [
 	["The idea", "You run a hidden network inside a small country's institutions: the Government, the Armed Forces, the security service and State Media. Nobody votes for you. You win by owning the right people when it matters."],
 	["A day", "Queue orders, then press Advance day. Overnight your orders resolve, the press reports, institutions react and the capital's tension rises. Cash and Bandwidth refill a little every morning."],
 	["The top bar", "Cash pays for bribes and operations. Bandwidth is your officers' time: every order spends it. Exposure is how visible you are; it lowers your relevance everywhere. Tension fills toward a crisis. Relevance shows how much your network matters at the likely crisis, against what it needs."],
-	["People", "Open the Field desk or an institution's Personnel to see its staff. Recruit with Bribe (greedy people), Persuade (believers), Flatter (the ambitious) or Coerce (anyone whose secret you hold; Dig finds secrets). Each card shows the odds. Assets have Hold, which slips over time (Handle restores it), and Heat, which draws their service's attention."],
+	["People", "Open the Field desk or an institution's Personnel to see its staff. Recruit with Bribe (greedy people), Persuade (believers), Flatter (the ambitious) or Coerce (anyone whose secret you hold; Dig finds secrets). Intimidate uses fear alone. A frightened source starts with a weak hold. Each card shows the odds. Assets have Hold, which slips over time (Handle restores it), and Heat, which draws their service's attention."],
 	["Influence", "Click an institution on the map to open its dossier. Cultivate builds influence there; other operations change stress and strength. Influence where a crisis strikes is what keeps you relevant."],
 	["Crises", "When tension fills, a crisis opens at one institution. Each response shows the relevance it would leave you. Pick one at or above the requirement, or the network is finished. The requirement rises with every crisis you survive."],
 	["Decisions", "Story decisions are marked as such. They have no relevance check: read the consequences on each choice and pick the trade you can live with."],
 	["Favours and plays", "People ask for favours (Field desk, Agenda): deliver and they think better of you, fail and word spreads. Plays (Field desk, Plays) are multi-day operations run through an asset, such as planting a story or wiretapping a rival."],
-	["Stories", "Story scenarios have chapters with objectives, shown on the map and in the Operation tab, and a finale on a fixed day. Finish the chapters, keep your relevance up, and choose how to win on the night."],
+	["Handling files personally", "Some queued orders show Handle personally. The sheet is built from what is really going on: an intercept names the secret a dig will find, talking points and envelopes depend on the person's file, a mole hunt points at your leakiest source. Solve it and the attempt is settled in your favour; get it wrong and it costs you. You can handle two files a day. Leave a sheet alone and the order runs at its normal odds."],
+	["Stories","Story scenarios have chapters with objectives, shown on the map and in the Operation tab, and a finale on a fixed day. Finish the chapters, keep your relevance up, and choose how to win on the night."],
 	["Saving", "Ctrl+S saves and Ctrl+R loads; the Run menu has both. One run is kept at a time."],
 ]
 
@@ -27,15 +28,15 @@ func _ready() -> void:
 	add_child(center)
 	UI.fill(center)
 	var layout := UI.row(center, 24)
-	layout.custom_minimum_size.x = 1010
+	layout.custom_minimum_size.x = 1130
 	var identity := UI.stack(layout, 12)
-	identity.custom_minimum_size.x = 330
+	identity.custom_minimum_size.x = 398
 	identity.alignment = BoxContainer.ALIGNMENT_CENTER
-	UI.handler_portrait(identity, 154)
-	UI.label(identity, "NOVARA  /  OPERATIONS", 16, UI.ACCENT, true)
-	var title := UI.label(identity, "DEEPSTATE", 74, UI.INK, true)
+	UI.illustration(identity, preload("res://assets/noir/night_desk.svg"), Vector2(398, 201))
+	UI.label(identity, "REPUBLIC OF NOVARA", 15, Color("#dfbc78"), true)
+	var title := UI.label(identity, "DEEPSTATE", 84, UI.SURFACE, true)
 	title.add_theme_font_override("font", UI.stencil(800))
-	UI.wrap(identity, "Build institutional influence, manage exposure, and keep your network intact through a crisis.", 18)
+	UI.wrap(identity, "By morning the Chronicle will have a name for what happened. Tonight the orders are yours.", 16, UI.SURFACE)
 	var tools := UI.row(identity)
 	UI.button(tools, "How to play", _show_how_to_play, true)
 	# A content-authoring tool, so release builds leave it out.
@@ -63,6 +64,8 @@ func _ready() -> void:
 		UI.label(heading, scenario.title, 22, UI.INK, true).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		if scenario.id == TUTORIAL:
 			UI.label(heading, "START HERE", 14, UI.DANGER, true)
+		elif scenario.id in CAMPAIGN:
+			UI.label(heading, "MISSION %d" % (CAMPAIGN.find(scenario.id) + 1), 14, UI.ACCENT, true)
 		UI.wrap(entry, scenario.intro)
 		var mode := "Endless campaign" if scenario.hearing.is_empty() else "Timed case  /  Hearing on day %d" % int(scenario.hearing.day)
 		if not scenario.plot.is_empty():
@@ -88,10 +91,15 @@ func _ready() -> void:
 		elif not scenario_buttons.is_empty():
 			scenario_buttons.values().front().grab_focus()
 
+## Story order: the tutorial, then the campaign in sequence, then the standalone cases.
+const CAMPAIGN := ["novara", "novara_files"]
+
 static func _menu_rank(scenario: ScenarioDefinition) -> int:
 	if scenario.id == TUTORIAL:
 		return 0
-	return 1 if not scenario.plot.is_empty() else 2
+	if scenario.id in CAMPAIGN:
+		return 1 + CAMPAIGN.find(scenario.id)
+	return 1 + CAMPAIGN.size() + (0 if not scenario.plot.is_empty() else 1)
 
 ## A one-page primer: the loop, the numbers on the top bar, and the words the game uses.
 func _show_how_to_play() -> void:

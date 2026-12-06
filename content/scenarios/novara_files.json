@@ -1,0 +1,1539 @@
+{
+  "id": "novara_files",
+  "title": "The Novara Files",
+  "description": "Six months after the vote, a reporter is writing the true story. Stop the Novara Files before they go to press.",
+  "opening_article": {
+    "tip": "files",
+    "title": "Cabinet marks six months in office",
+    "body": "The Prime Minister thanked 'the quiet professionals who kept Novara steady' at a reception last night. State Media's senior editor, Elena Sorin, was seen leaving early."
+  },
+  "intro": "Sequel to Republic of Novara. Six months after the vote, a reporter is writing down how Novara really changed hands. Find her, find her source, and own the night her Novara Files go to press on day 40. About one to two hours.",
+  "currencies": {
+    "cash": {
+      "initial": 1000.0,
+      "fallback": 500.0,
+      "max": 999999.0
+    },
+    "bandwidth": {
+      "initial": 50.0,
+      "fallback": 25.0,
+      "max": 100.0
+    },
+    "exposure": {
+      "initial": 0.0,
+      "fallback": 10.0,
+      "max": 100.0
+    }
+  },
+  "dependencies": {
+    "govt_novara": {
+      "military_novara": 0.8,
+      "media_novara": 0.6,
+      "intel_novara": 0.5
+    },
+    "military_novara": {
+      "intel_novara": 0.75
+    },
+    "intel_novara": {
+      "media_novara": 0.4,
+      "military_novara": 0.3
+    },
+    "media_novara": {
+      "govt_novara": 0.45
+    }
+  },
+  "institutions": [
+    {
+      "id": "govt_novara",
+      "title": "Government of Novara",
+      "type": 2,
+      "capacity": 60.0,
+      "strength": 100.0,
+      "stress": 10.0,
+      "influence": 30.0
+    },
+    {
+      "id": "military_novara",
+      "title": "Armed Forces of Novara",
+      "type": 0,
+      "capacity": 70.0,
+      "strength": 120.0,
+      "stress": 5.0,
+      "influence": 25.0
+    },
+    {
+      "id": "intel_novara",
+      "title": "State Security Bureau",
+      "type": 3,
+      "capacity": 65.0,
+      "strength": 85.0,
+      "stress": 12.0,
+      "influence": 5.0
+    },
+    {
+      "id": "media_novara",
+      "title": "State Media of Novara",
+      "type": 1,
+      "capacity": 55.0,
+      "strength": 70.0,
+      "stress": 20.0,
+      "influence": 40.0
+    }
+  ],
+  "incidents": [
+    {
+      "target": "govt_novara",
+      "headline": "Coalition partners threaten to withdraw their votes.",
+      "article": {
+        "tip": "votes",
+        "title": "Coalition threatens to pull its votes",
+        "body": "Coalition partners have warned they could withdraw their votes. Attention now turns to whether the government can keep its parliamentary support."
+      },
+      "effects": {
+        "target": {
+          "stress": 15
+        }
+      }
+    },
+    {
+      "target": "military_novara",
+      "headline": "A defense budget dispute divides the general staff.",
+      "article": {
+        "title": "General staff divided over budget",
+        "body": "A disagreement over defence spending has reached the general staff. No settlement has been announced."
+      },
+      "effects": {
+        "target": {
+          "stress": 15
+        }
+      }
+    },
+    {
+      "target": "intel_novara",
+      "headline": "A parliamentary inquiry puts the security bureau under scrutiny.",
+      "article": {
+        "title": "Parliament scrutinises security bureau",
+        "body": "A parliamentary inquiry has turned its attention to the security bureau. Its conduct will come under examination as the inquiry proceeds."
+      },
+      "effects": {
+        "target": {
+          "stress": 15
+        }
+      }
+    },
+    {
+      "target": "media_novara",
+      "headline": "Editors publicly challenge the state broadcaster's board.",
+      "article": {
+        "title": "Editors challenge broadcaster's board",
+        "body": "Editors have publicly challenged the state broadcaster's board, bringing an internal dispute into public view."
+      },
+      "effects": {
+        "target": {
+          "stress": 15
+        }
+      }
+    }
+  ],
+  "crises": [
+    {
+      "id": "crisis_constitutional",
+      "title": "Constitutional Crisis",
+      "description": "Tensions between executive and legislative branches have reached a breaking point. The military watches closely as politicians struggle for control.",
+      "minimum_tension": 80.0,
+      "choices": [
+        {
+          "title": "Fund the Street Protests",
+          "description": "Pay organisers to fill the squares. Pressure on the epicenter turns into favours owed.",
+          "cost": {
+            "cash": 200.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "exposure": 3.0
+            },
+            "target": {
+              "influence": 4.0
+            }
+          },
+          "next": "constitutional_showdown"
+        },
+        {
+          "title": "Brief the Cabinet",
+          "description": "Your people in government shape what ministers hear before the vote.",
+          "cost": {
+            "cash": 0.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "requires_assets": {
+            "govt_novara": 2
+          },
+          "effects": {
+            "global": {
+              "exposure": -2.0
+            },
+            "institutions": {
+              "govt_novara": {
+                "influence": 5.0
+              }
+            }
+          },
+          "next": "constitutional_showdown"
+        },
+        {
+          "title": "Work the Back Channels",
+          "description": "An analyst at the bureau steers investigators toward other suspects.",
+          "cost": {
+            "cash": 0.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "requires_assets": {
+            "intel_novara": 1
+          },
+          "effects": {
+            "global": {
+              "exposure": -6.0
+            }
+          },
+          "next": "constitutional_showdown"
+        },
+        {
+          "title": "Stay Out of It",
+          "description": "Let the factions fight it out before committing anything.",
+          "cost": {},
+          "minimum_stats": {},
+          "effects": {},
+          "next": "constitutional_showdown"
+        }
+      ]
+    },
+    {
+      "id": "constitutional_showdown",
+      "title": "Constitutional Showdown",
+      "follow_up": true,
+      "description": "The executive and parliament face off. Whoever moves now decides the new order.",
+      "choices": [
+        {
+          "title": "Support Executive Power",
+          "description": "Back the executive's push for emergency powers. Your people in government ride the new order.",
+          "cost": {
+            "cash": 900.0,
+            "bandwidth": 30.0
+          },
+          "minimum_stats": {
+            "govt_novara": {
+              "influence": 35.0
+            }
+          },
+          "effects": {
+            "global": {
+              "tension": -45.0,
+              "exposure": 10.0
+            },
+            "institutions": {
+              "govt_novara": {
+                "influence": 15.0
+              }
+            }
+          },
+          "outcome": "crisis_executive_win"
+        },
+        {
+          "title": "Facilitate Compromise",
+          "description": "Broker a deal between the factions. Both sides owe your intermediaries a favour.",
+          "cost": {
+            "cash": 350.0,
+            "bandwidth": 20.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "tension": -30.0,
+              "exposure": 4.0
+            },
+            "target": {
+              "influence": 6.0
+            }
+          },
+          "outcome": "crisis_compromise"
+        },
+        {
+          "title": "Exploit the Chaos",
+          "description": "Use the confusion to expand influence everywhere, at the risk of being seen.",
+          "cost": {
+            "cash": 600.0,
+            "bandwidth": 40.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "tension": -20.0,
+              "exposure": 16.0
+            },
+            "all": {
+              "influence": 8.0
+            }
+          },
+          "outcome": "crisis_chaos"
+        }
+      ]
+    },
+    {
+      "id": "crisis_military",
+      "title": "Military Intervention",
+      "description": "The armed forces have moved to 'restore order' amid institutional collapse.",
+      "minimum_tension": 95.0,
+      "minimum_stats": {
+        "military_novara": {
+          "stress": 30.0
+        }
+      },
+      "choices": [
+        {
+          "title": "Tip Off the General Staff",
+          "description": "Your officer warns the staff which units will move. They owe you, and the barracks stay calmer.",
+          "cost": {
+            "cash": 0.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "requires_assets": {
+            "military_novara": 1
+          },
+          "effects": {
+            "institutions": {
+              "military_novara": {
+                "influence": 5.0,
+                "stress": -8.0
+              }
+            }
+          },
+          "next": "military_standoff"
+        },
+        {
+          "title": "Buy a Colonel's Silence",
+          "description": "Pay a colonel to keep your people's names off the lists.",
+          "cost": {
+            "cash": 250.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "exposure": -5.0
+            },
+            "target": {
+              "influence": 2.0
+            }
+          },
+          "next": "military_standoff"
+        },
+        {
+          "title": "Rally the Press",
+          "description": "Your editors frame the night for the public before the generals can.",
+          "cost": {
+            "cash": 0.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "requires_assets": {
+            "media_novara": 1
+          },
+          "effects": {
+            "global": {
+              "exposure": 2.0
+            },
+            "institutions": {
+              "media_novara": {
+                "influence": 4.0
+              }
+            }
+          },
+          "next": "military_standoff"
+        },
+        {
+          "title": "Wait for Dawn",
+          "description": "Keep your head down until it is clear who holds the capital.",
+          "cost": {},
+          "minimum_stats": {},
+          "effects": {},
+          "next": "military_standoff"
+        }
+      ]
+    },
+    {
+      "id": "military_standoff",
+      "title": "Barracks Standoff",
+      "follow_up": true,
+      "description": "Officers have taken the ministries. The capital waits to see who blinks.",
+      "choices": [
+        {
+          "title": "Support the Generals",
+          "description": "Align with military leadership and share in the new order.",
+          "cost": {
+            "cash": 1200.0,
+            "bandwidth": 35.0
+          },
+          "minimum_stats": {
+            "military_novara": {
+              "influence": 40.0
+            }
+          },
+          "effects": {
+            "global": {
+              "tension": -60.0,
+              "exposure": 12.0
+            },
+            "institutions": {
+              "military_novara": {
+                "influence": 25.0
+              }
+            }
+          },
+          "outcome": "crisis_junta"
+        },
+        {
+          "title": "Broker a Stand-Down",
+          "description": "Arrange quiet guarantees so the officers return to barracks. Those who negotiated remember who helped.",
+          "cost": {
+            "cash": 450.0,
+            "bandwidth": 25.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "tension": -30.0,
+              "exposure": 5.0
+            },
+            "target": {
+              "influence": 5.0
+            }
+          },
+          "outcome": "crisis_standdown"
+        },
+        {
+          "title": "Resist Takeover",
+          "description": "Use the press to undermine the coup. Editors who stood firm owe you.",
+          "cost": {
+            "cash": 800.0,
+            "bandwidth": 40.0
+          },
+          "minimum_stats": {
+            "media_novara": {
+              "influence": 30.0
+            }
+          },
+          "effects": {
+            "global": {
+              "tension": -25.0,
+              "exposure": 16.0
+            },
+            "institutions": {
+              "military_novara": {
+                "stress": 40.0
+              },
+              "media_novara": {
+                "influence": 10.0
+              }
+            }
+          },
+          "outcome": "crisis_resistance"
+        }
+      ]
+    },
+    {
+      "id": "finale_files",
+      "follow_up": true,
+      "title": "Edition Night",
+      "description": "At nine the presses at Quay Road start turning. Elena Sorin's Novara Files are on the front page: names, dates, the night of the vote. You have until the first bundles reach the vans.",
+      "choices": [
+        {
+          "title": "Spike it at the editor's desk",
+          "description": "Your editor-in-chief pulls the front page and runs the weather instead.",
+          "requires_assets": {
+            "media_novara": 3
+          },
+          "cost": {
+            "bandwidth": 15
+          },
+          "effects": {
+            "institutions": {
+              "media_novara": {
+                "influence": 6
+              }
+            }
+          },
+          "next": "finale_dawn"
+        },
+        {
+          "title": "Pull the printing licence",
+          "description": "The Prime Minister's office finds an irregularity in State Media's licence at 8:55 p.m.",
+          "requires_assets": {
+            "govt_novara": 2
+          },
+          "cost": {
+            "cash": 200
+          },
+          "effects": {
+            "institutions": {
+              "media_novara": {
+                "stress": 12
+              },
+              "govt_novara": {
+                "influence": 4
+              }
+            }
+          },
+          "next": "finale_dawn"
+        },
+        {
+          "title": "Let the presses roll",
+          "description": "Spend nothing tonight. Deal with the story when the city wakes up.",
+          "effects": {
+            "global": {
+              "exposure": 6
+            }
+          },
+          "next": "finale_dawn"
+        }
+      ]
+    },
+    {
+      "id": "finale_dawn",
+      "follow_up": true,
+      "title": "The Morning Edition",
+      "description": "By six the city knows something is coming, even if it does not know what. Whatever you do now decides whether the Novara Files become history or a rumour nobody can prove.",
+      "choices": [
+        {
+          "title": "Discredit the author",
+          "description": "Her foreign payslips, a friendly column and a rival editor's outrage. By noon nobody believes a word she wrote.",
+          "requires_assets": {
+            "media_novara": 2
+          },
+          "requires_chapters": [
+            "loose_pages",
+            "the_source",
+            "paper_walls"
+          ],
+          "cost": {
+            "cash": 250,
+            "bandwidth": 20
+          },
+          "effects": {
+            "global": {
+              "exposure": 4
+            }
+          },
+          "outcome": "files_discredited",
+          "wins": true
+        },
+        {
+          "title": "Bury it in the Bureau",
+          "description": "The Director classifies the files as a foreign disinformation operation. Possession becomes a crime.",
+          "requires_assets": {
+            "intel_novara": 3
+          },
+          "requires_chapters": [
+            "loose_pages",
+            "the_source",
+            "paper_walls"
+          ],
+          "cost": {
+            "bandwidth": 25
+          },
+          "outcome": "files_buried",
+          "wins": true
+        },
+        {
+          "title": "Seize the presses",
+          "description": "The garrison surrounds Quay Road 'for the staff's protection'. The files never leave the building.",
+          "requires_assets": {
+            "military_novara": 2
+          },
+          "requires_chapters": [
+            "loose_pages",
+            "the_source",
+            "paper_walls"
+          ],
+          "cost": {
+            "cash": 150,
+            "bandwidth": 25
+          },
+          "effects": {
+            "global": {
+              "tension": 15
+            },
+            "institutions": {
+              "media_novara": {
+                "stress": 20
+              }
+            }
+          },
+          "outcome": "files_seized",
+          "wins": true
+        },
+        {
+          "title": "Ride out the scandal",
+          "description": "Deny everything and let the story burn out. Sorin will try again in five days.",
+          "effects": {
+            "global": {
+              "exposure": 12
+            }
+          },
+          "outcome": "files_published"
+        }
+      ]
+    },
+    {
+      "id": "dilemma_lazar_source",
+      "follow_up": true,
+      "dilemma": true,
+      "title": "The Source",
+      "description": "Kasimir Lazar is yours again, and he admits it: he gave Sorin the first pages. He is frightened, and he still has her number.",
+      "choices": [
+        {
+          "title": "Feed her false files",
+          "description": "Lazar keeps talking to Sorin, but now he hands her forgeries. If they run, they will sink her.",
+          "cost": {
+            "bandwidth": 10
+          },
+          "people": {
+            "lazar": {
+              "heat": 15,
+              "hold": 10
+            }
+          },
+          "set_flags": [
+            "false_files"
+          ],
+          "aftermath": "The next envelope Lazar gives Sorin was written in your office."
+        },
+        {
+          "title": "Get him out of the country",
+          "description": "A car to the border tonight. Sorin loses her source, and you lose a section head.",
+          "cost": {
+            "cash": 150
+          },
+          "people": {
+            "lazar": {
+              "remove": "left the country without a word"
+            }
+          },
+          "effects": {
+            "global": {
+              "exposure": -8
+            }
+          }
+        },
+        {
+          "title": "Forgive him",
+          "description": "Free. He is grateful, for now, and Sorin still has what he already gave her.",
+          "people": {
+            "lazar": {
+              "hold": 20
+            }
+          },
+          "effects": {
+            "institutions": {
+              "media_novara": {
+                "stress": 6
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dilemma_florea_secret",
+      "follow_up": true,
+      "dilemma": true,
+      "title": "The Director's Evenings",
+      "description": "Your file on Director Nadia Florea is complete: the flat on Linden Street, the visitor who is not her husband. The woman hunting you can be made to work for you.",
+      "choices": [
+        {
+          "title": "Show her the photographs",
+          "description": "Tonight, in her own car. She will hate you, and she will do as she is told.",
+          "cost": {
+            "bandwidth": 15
+          },
+          "people": {
+            "florea": {
+              "recruit": 45,
+              "leverage": "coercion",
+              "heat": 10
+            }
+          },
+          "effects": {
+            "global": {
+              "exposure": 5
+            }
+          }
+        },
+        {
+          "title": "Keep it in the safe",
+          "description": "A secret is worth more before it is used. Florea keeps hunting.",
+          "people": {
+            "florea": {
+              "secret_days_left": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dilemma_ilic_offer",
+      "follow_up": true,
+      "dilemma": true,
+      "title": "The Colonel's Offer",
+      "description": "Colonel Ilic says the problem has a simple solution: a platoon, a cordon, a power cut at Quay Road. He wants your word that you will back him when it is over.",
+      "choices": [
+        {
+          "title": "Give him your word",
+          "description": "Ilic will be ready on edition night, and he will remember the promise.",
+          "people": {
+            "ilic": {
+              "hold": 20
+            }
+          },
+          "effects": {
+            "institutions": {
+              "military_novara": {
+                "stress": 10
+              }
+            },
+            "global": {
+              "tension": 6
+            }
+          },
+          "set_flags": [
+            "ilic_ready"
+          ]
+        },
+        {
+          "title": "Tell him to wait for orders",
+          "description": "Soldiers at a newspaper make the story bigger, not smaller.",
+          "people": {
+            "ilic": {
+              "hold": -15
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dilemma_kral_price",
+      "follow_up": true,
+      "dilemma": true,
+      "title": "Kral's Price",
+      "description": "Teodor Kral has worked out that the licence is the only lever that stops a press at nine o'clock. He wants paying before he pulls it.",
+      "choices": [
+        {
+          "title": "Pay him",
+          "description": "$200 into an account in his sister's name.",
+          "cost": {
+            "cash": 200
+          },
+          "people": {
+            "kral": {
+              "hold": 25
+            }
+          }
+        },
+        {
+          "title": "Remind him who appointed him",
+          "description": "Free. Kral smiles, and writes it down.",
+          "people": {
+            "kral": {
+              "hold": -20,
+              "heat": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dilemma_sorin_payslips",
+      "follow_up": true,
+      "dilemma": true,
+      "title": "Sorin's Payslips",
+      "description": "Elena Sorin has been paid for three years by a foundation abroad. It is legal, almost. In the wrong column it would end her.",
+      "choices": [
+        {
+          "title": "Leak it now",
+          "description": "She resigns within the week. Her editor still has her drafts, and the story will run without her name.",
+          "people": {
+            "sorin": {
+              "remove": "resigned after her foreign payments were published"
+            }
+          },
+          "effects": {
+            "institutions": {
+              "media_novara": {
+                "stress": 15
+              }
+            },
+            "global": {
+              "exposure": 4
+            }
+          },
+          "set_flags": [
+            "sorin_gone"
+          ]
+        },
+        {
+          "title": "Save it for edition night",
+          "description": "Nothing happens yet. On the night, it is the knife you need to discredit her.",
+          "people": {
+            "sorin": {
+              "secret_days_left": 40
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": {
+    "crisis_executive_win": {
+      "title": "Executive Consolidation",
+      "description": "Power concentrates in the executive branch. Institutions fall in line with the new order.",
+      "effects": {
+        "all": {
+          "stress": -25.0
+        },
+        "institutions": {
+          "govt_novara": {
+            "stress": -15.0
+          }
+        }
+      }
+    },
+    "crisis_compromise": {
+      "title": "Fragile Peace",
+      "description": "A temporary agreement holds the system together, but underlying tensions remain unresolved.",
+      "effects": {
+        "all": {
+          "stress": -12.0
+        },
+        "global": {
+          "tension": 10.0
+        }
+      }
+    },
+    "crisis_chaos": {
+      "title": "Opportunity in Disorder",
+      "description": "The chaos created openings for deeper infiltration across all institutions.",
+      "effects": {
+        "all": {
+          "stress": 10.0,
+          "capacity": -5.0
+        }
+      }
+    },
+    "crisis_junta": {
+      "title": "New Order",
+      "description": "Military rule is established. Civilian institutions are subordinated.",
+      "effects": {
+        "institutions": {
+          "military_novara": {
+            "strength": 20.0
+          },
+          "govt_novara": {
+            "capacity": -20.0
+          },
+          "media_novara": {
+            "capacity": -15.0
+          }
+        }
+      }
+    },
+    "crisis_resistance": {
+      "title": "Failed Coup",
+      "description": "The military intervention fails. The system survives but is badly weakened.",
+      "effects": {
+        "institutions": {
+          "military_novara": {
+            "stress": 50.0,
+            "capacity": -25.0
+          }
+        },
+        "all": {
+          "stress": 20.0
+        }
+      }
+    },
+    "crisis_standdown": {
+      "title": "Officers Stand Down",
+      "description": "The units return to barracks under guarantees nobody will discuss in public.",
+      "effects": {
+        "all": {
+          "stress": -8.0
+        }
+      }
+    },
+    "files_discredited": {
+      "title": "Forgeries and Foreign Money",
+      "description": "By evening the Novara Files are 'the Sorin affair'. The story is not that a network decided the vote, but that a reporter took foreign money.",
+      "effects": {
+        "all": {
+          "stress": -12
+        }
+      }
+    },
+    "files_buried": {
+      "title": "Classified",
+      "description": "The files are sealed as state secrets. Copies are confiscated in three cities. Nobody will read them for thirty years.",
+      "effects": {
+        "all": {
+          "stress": -10
+        },
+        "institutions": {
+          "intel_novara": {
+            "strength": 8
+          }
+        }
+      }
+    },
+    "files_seized": {
+      "title": "Quay Road Under Guard",
+      "description": "The presses stop. The country notices the soldiers more than the story, and the soldiers are yours.",
+      "effects": {
+        "institutions": {
+          "media_novara": {
+            "capacity": -15
+          },
+          "military_novara": {
+            "strength": 10
+          }
+        }
+      }
+    },
+    "files_published": {
+      "title": "The Files Are Out",
+      "description": "The Novara Files are on every kiosk. You deny everything. Sorin is already writing the sequel.",
+      "effects": {
+        "all": {
+          "stress": 10
+        }
+      }
+    }
+  },
+  "tuning": {
+    "daily_tension": 7.2,
+    "relevance_step": 1.51,
+    "turnover_step": 0.58
+  },
+  "covert": {
+    "enabled": true
+  },
+  "plot": {
+    "title": "The Novara Files",
+    "summary": "Six months after the vote, your cabinet governs Novara and nobody knows your network exists. Then a State Media reporter, Elena Sorin, starts writing it down. Her Novara Files go to press on day 40. Find her, find her source, and own the night the presses turn.",
+    "deadline": 52,
+    "defeat": "Day 52 passes. The Novara Files are in every kiosk and every embassy cable. Your cabinet survives; your network does not.",
+    "victory": {
+      "title": "The Novara Files",
+      "description": "The story of how Novara changed hands will never be told, or never believed. Your cabinet sleeps soundly. So do you. You won."
+    },
+    "finale": {
+      "crisis": "finale_files",
+      "institution": "media_novara",
+      "day": 40,
+      "retry_days": 5,
+      "notice": 3,
+      "warning": "Sorin's Novara Files go to press on day 40. On the night you stop the edition at the desk or the licence office, and at dawn you decide how the story dies. If it runs anyway, she will try again five days later, but not after day 52.",
+      "label": "Edition night"
+    },
+    "characters": {
+      "sorin": {
+        "institution": "media_novara",
+        "rank": 2,
+        "name": "Elena Sorin",
+        "bio": "Senior editor and the best reporter in Novara. She has spent six months reconstructing the night of the vote, and she believes in what she is doing. Money will not move her; fear barely will.",
+        "traits": {
+          "loyalty": 0.6,
+          "greed": 0.1,
+          "ideology": 0.9,
+          "fear": 0.2,
+          "ambition": 0.5
+        },
+        "secrets": [
+          {
+            "kind": "outside_pay",
+            "severity": 3
+          }
+        ]
+      },
+      "cazacu": {
+        "institution": "media_novara",
+        "rank": 3,
+        "name": "Andrei Cazacu",
+        "bio": "Editor-in-Chief of State Media since the new cabinet came in. Timid, comfortable and very fond of his salary. He signs off every front page.",
+        "traits": {
+          "loyalty": 0.45,
+          "greed": 0.55,
+          "ideology": 0.2,
+          "fear": 0.7,
+          "ambition": 0.45
+        },
+        "secrets": [
+          {
+            "kind": "nepotism",
+            "severity": 1
+          }
+        ]
+      },
+      "lazar": {
+        "institution": "intel_novara",
+        "rank": 2,
+        "name": "Kasimir Lazar",
+        "bio": "The section head who helped you win the vote, and has regretted it ever since. Somebody at the Bureau is talking to Sorin. Argument, not money, still moves him.",
+        "traits": {
+          "loyalty": 0.25,
+          "greed": 0.15,
+          "ideology": 0.85,
+          "fear": 0.5,
+          "ambition": 0.2
+        }
+      },
+      "florea": {
+        "institution": "intel_novara",
+        "rank": 3,
+        "name": "Nadia Florea",
+        "bio": "The new Director of the State Security Bureau. Clever, incorruptible and certain that someone decided the vote. Her one weakness is kept in a flat on Linden Street.",
+        "traits": {
+          "loyalty": 0.9,
+          "greed": 0.1,
+          "ideology": 0.6,
+          "fear": 0.45,
+          "ambition": 0.8
+        },
+        "secrets": [
+          {
+            "kind": "affair",
+            "severity": 3
+          }
+        ]
+      },
+      "kral": {
+        "institution": "govt_novara",
+        "rank": 2,
+        "name": "Teodor Kral",
+        "bio": "Chief of staff to the Prime Minister you put in office. He signs broadcasting and printing licences, and he expects to be paid for his loyalty.",
+        "traits": {
+          "loyalty": 0.3,
+          "greed": 0.8,
+          "ideology": 0.15,
+          "fear": 0.4,
+          "ambition": 0.6
+        },
+        "secrets": [
+          {
+            "kind": "false_expenses",
+            "severity": 1
+          }
+        ]
+      },
+      "ilic": {
+        "institution": "military_novara",
+        "rank": 2,
+        "name": "Bogdan Ilic",
+        "bio": "Colonel commanding the capital garrison. He wanted soldiers on the streets on the night of the vote and still thinks he was right. Flattery opens him up; so does the promise of a free hand.",
+        "traits": {
+          "loyalty": 0.4,
+          "greed": 0.4,
+          "ideology": 0.45,
+          "fear": 0.2,
+          "ambition": 0.85
+        },
+        "secrets": [
+          {
+            "kind": "foreign_contact",
+            "severity": 3
+          }
+        ]
+      }
+    },
+    "chapters": [
+      {
+        "id": "loose_pages",
+        "title": "Loose Pages",
+        "deadline": 12,
+        "focus": "media_novara",
+        "briefing": "Somebody at State Media is writing the true story of the vote. Get inside the paper and find out who, and what they have. Elena Sorin is the obvious suspect; her editor, Andrei Cazacu, is the obvious door.",
+        "hint": "Open State Media's Personnel. Cazacu is greedy: Bribe him (Handle personally gives you the sealed offer), or recruit anyone else there. Dig on Sorin: the intercept will tell you what her file holds.",
+        "article": {
+          "title": "State Media promises 'the full story' of the vote",
+          "body": "In an unusual front-page notice, State Media announced a series on 'the forty days that changed Novara', to begin next month."
+        },
+        "objectives": [
+          {
+            "type": "asset_in",
+            "institution": "media_novara",
+            "label": "An asset at State Media"
+          },
+          {
+            "type": "secret_on",
+            "character": "sorin",
+            "label": "Find Sorin's secret"
+          }
+        ],
+        "reward": {
+          "global": {
+            "cash": 250
+          }
+        },
+        "complete_text": "You know who is writing the Novara Files and what she is afraid of. Your patrons send $250.",
+        "late": {
+          "global": {
+            "exposure": 4
+          }
+        },
+        "late_text": "Sorin has noticed people asking about her. Exposure +4."
+      },
+      {
+        "id": "the_source",
+        "title": "The Source",
+        "deadline": 24,
+        "focus": "intel_novara",
+        "briefing": "Sorin quotes Bureau memos word for word. Her source is inside the State Security Bureau, and the phrasing is Kasimir Lazar's. Bring him back in, or put someone senior enough in the Bureau to shut him up. Director Florea is hunting too, so keep your head down through the next crisis.",
+        "hint": "Persuade Lazar (Handle personally: pick talking points about conviction, not money or fear). Or recruit any rank-2 official at the Bureau. Go quiet (Network) if exposure climbs; with three assets, Go quiet runs a mole hunt.",
+        "objectives": [
+          {
+            "type": "any",
+            "label": "Win back Lazar, or a rank-2 asset at the Bureau",
+            "of": [
+              {
+                "type": "character_asset",
+                "character": "lazar",
+                "label": "Lazar is yours"
+              },
+              {
+                "type": "asset_in",
+                "institution": "intel_novara",
+                "min_rank": 2,
+                "label": "A rank-2 Bureau asset"
+              }
+            ]
+          },
+          {
+            "type": "crises",
+            "count": 1,
+            "label": "Survive a crisis"
+          }
+        ],
+        "reward": {
+          "global": {
+            "exposure": -8
+          },
+          "target": {
+            "influence": 5
+          }
+        },
+        "complete_text": "The leak at the Bureau is under your control. Exposure -8.",
+        "late": {
+          "global": {
+            "tension": 12
+          }
+        },
+        "late_text": "Sorin's source keeps talking. Tension +12."
+      },
+      {
+        "id": "paper_walls",
+        "title": "Paper Walls",
+        "deadline": 36,
+        "focus": "govt_novara",
+        "briefing": "Edition night is day 40. Three people can stop a press: the editor who signs the front page, the chief of staff who signs the licence, and the colonel who commands the streets around Quay Road. Own at least one of the doors, and keep the Government in your hands.",
+        "hint": "Bribe Kral (his price is low: he is greedy) or build 55 influence in the Government. Then take State Media's top desk (rank 3) or a rank-2 officer in the Armed Forces: Flatter Ilic. Raise funds and skim contracts: you need $600 in hand for the night.",
+        "objectives": [
+          {
+            "type": "any",
+            "label": "Kral is yours, or 55 influence in the Government",
+            "of": [
+              {
+                "type": "character_asset",
+                "character": "kral",
+                "label": "Kral is yours"
+              },
+              {
+                "type": "influence",
+                "institution": "govt_novara",
+                "min": 55,
+                "label": "55 influence in the Government"
+              }
+            ]
+          },
+          {
+            "type": "any",
+            "label": "State Media's top desk, or a rank-2 officer in the Armed Forces",
+            "of": [
+              {
+                "type": "asset_in",
+                "institution": "media_novara",
+                "min_rank": 3,
+                "label": "Rank-3 asset at State Media"
+              },
+              {
+                "type": "asset_in",
+                "institution": "military_novara",
+                "min_rank": 2,
+                "label": "Rank-2 asset in the Armed Forces"
+              }
+            ]
+          },
+          {
+            "type": "cash",
+            "min": 600,
+            "label": "$600 for the night"
+          }
+        ],
+        "reward": {
+          "global": {
+            "bandwidth": 25,
+            "cash": 150
+          }
+        },
+        "complete_text": "The doors to Quay Road are yours. Now wait for the night, and keep State Media's relevance up.",
+        "late": {
+          "global": {
+            "exposure": 6
+          }
+        },
+        "late_text": "Florea's people are at the printing works. Exposure +6."
+      }
+    ],
+    "events": [
+      {
+        "id": "control_sequel",
+        "title": "Control: six months on",
+        "when": {
+          "day_min": 1
+        },
+        "body": "You won the vote. Nobody knows your network exists, and the cabinet depends on keeping it that way. This file is about one story, one reporter and one night. Read the Operation file, and remember you can handle two files personally each day."
+      },
+      {
+        "id": "florea_arrives",
+        "title": "A new Director",
+        "focus": "intel_novara",
+        "when": {
+          "day_min": 3
+        },
+        "body": "Nadia Florea has taken over the State Security Bureau with a mandate to 'review irregular networks'. She is not for sale.",
+        "article": {
+          "title": "New Director vows 'no more shadows'",
+          "body": "Nadia Florea, the youngest Director in the Bureau's history, told the committee that she would 'finish what the last vote started'."
+        },
+        "effects": {
+          "institutions": {
+            "intel_novara": {
+              "stress": 4
+            }
+          }
+        }
+      },
+      {
+        "id": "sorin_calls",
+        "title": "Sorin is asking questions",
+        "focus": "media_novara",
+        "when": {
+          "day_min": 6,
+          "status": {
+            "sorin": "present"
+          },
+          "not_flags": [
+            "sorin_gone"
+          ]
+        },
+        "body": "Elena Sorin has phoned three of the deputies who changed their votes that night. Two hung up. One did not.",
+        "people": {
+          "@hottest_asset": {
+            "heat": 8
+          }
+        }
+      },
+      {
+        "id": "lazar_found",
+        "title": "The phrasing is Lazar's",
+        "focus": "intel_novara",
+        "when": {
+          "chapters_done": [
+            "loose_pages"
+          ],
+          "status": {
+            "lazar": "present"
+          }
+        },
+        "body": "Your analysts lined up Sorin's draft with Bureau memos. The turns of phrase are Kasimir Lazar's. He is Sorin's source.",
+        "people": {
+          "lazar": {
+            "heat": 10
+          }
+        }
+      },
+      {
+        "id": "lazar_source",
+        "title": "Lazar confesses",
+        "focus": "intel_novara",
+        "dilemma": "dilemma_lazar_source",
+        "when": {
+          "status": {
+            "lazar": "asset"
+          },
+          "chapters_done": [
+            "loose_pages"
+          ]
+        },
+        "body": "Back on your books, Lazar tells your officer everything he gave Sorin."
+      },
+      {
+        "id": "florea_hunt",
+        "title": "Florea's watchers",
+        "focus": "intel_novara",
+        "cooldown": 8,
+        "when": {
+          "day_min": 8,
+          "exposure_min": 20,
+          "status": {
+            "florea": "not_asset"
+          },
+          "assets_min": 1,
+          "chance": 0.5
+        },
+        "body": "The Director's watchers have picked up one of your people. They are following, not arresting. Yet.",
+        "people": {
+          "@hottest_asset": {
+            "heat": 20
+          }
+        }
+      },
+      {
+        "id": "florea_secret",
+        "title": "The flat on Linden Street",
+        "focus": "intel_novara",
+        "dilemma": "dilemma_florea_secret",
+        "when": {
+          "secret_known": [
+            "florea"
+          ],
+          "status": {
+            "florea": "neutral"
+          }
+        },
+        "body": "Your dig on the Director has come back with photographs."
+      },
+      {
+        "id": "florea_turned",
+        "title": "The Director takes orders",
+        "focus": "intel_novara",
+        "when": {
+          "status": {
+            "florea": "asset"
+          }
+        },
+        "body": "Nadia Florea has stopped hunting irregular networks. Her review has been 'paused for budgetary reasons'.",
+        "effects": {
+          "global": {
+            "exposure": -6
+          }
+        }
+      },
+      {
+        "id": "sorin_secret",
+        "title": "Foreign money",
+        "focus": "media_novara",
+        "dilemma": "dilemma_sorin_payslips",
+        "when": {
+          "secret_known": [
+            "sorin"
+          ],
+          "status": {
+            "sorin": "neutral"
+          }
+        },
+        "body": "Your file on Sorin is complete, and it is better than you hoped."
+      },
+      {
+        "id": "cazacu_nerves",
+        "title": "The editor gets nervous",
+        "focus": "media_novara",
+        "when": {
+          "day_min": 14,
+          "status": {
+            "cazacu": "neutral"
+          }
+        },
+        "body": "Andrei Cazacu has asked the ministry whether the series is 'wise'. Nobody has answered him. He is ready to be told what to do.",
+        "people": {
+          "cazacu": {
+            "loyalty": -0.1
+          }
+        }
+      },
+      {
+        "id": "ilic_offer",
+        "title": "The Colonel has a plan",
+        "focus": "military_novara",
+        "dilemma": "dilemma_ilic_offer",
+        "when": {
+          "day_min": 18,
+          "status": {
+            "ilic": "asset"
+          }
+        },
+        "body": "Colonel Ilic asks for a meeting at the barracks."
+      },
+      {
+        "id": "kral_price",
+        "title": "Kral names his price",
+        "focus": "govt_novara",
+        "dilemma": "dilemma_kral_price",
+        "when": {
+          "day_min": 20,
+          "status": {
+            "kral": "asset"
+          },
+          "chance": 0.5
+        },
+        "body": "The chief of staff wants to talk about the licence."
+      },
+      {
+        "id": "false_files_bite",
+        "title": "Sorin takes the bait",
+        "focus": "media_novara",
+        "when": {
+          "flags": [
+            "false_files"
+          ],
+          "after": {
+            "lazar_source": 6
+          }
+        },
+        "body": "Sorin has built a chapter on the papers Lazar handed her last week. Every one of them is forged. When the series runs, that chapter will hang her.",
+        "people": {
+          "sorin": {
+            "reveal_secrets": true
+          }
+        },
+        "effects": {
+          "institutions": {
+            "media_novara": {
+              "influence": 6
+            }
+          }
+        }
+      },
+      {
+        "id": "sorin_front_page",
+        "title": "Sorin gets the front page",
+        "focus": "media_novara",
+        "when": {
+          "day_min": 26,
+          "status": {
+            "sorin": "present"
+          },
+          "lacks_asset": {
+            "media_novara": 3
+          }
+        },
+        "body": "State Media has cleared the front page for day 40. The editors are proud of the series, and nobody above them has said no.",
+        "article": {
+          "title": "'The Forty Days' to begin on the 40th",
+          "body": "State Media confirmed that its investigative series will open with a special edition. The paper promised 'documents, names and dates'.",
+          "tip": "files"
+        },
+        "effects": {
+          "global": {
+            "tension": 6
+          }
+        }
+      },
+      {
+        "id": "embassy_interest",
+        "title": "The embassies are reading",
+        "focus": "govt_novara",
+        "when": {
+          "day_min": 30
+        },
+        "body": "Two embassies have asked State Media for advance copies. Whatever runs on day 40 will be cabled abroad by midnight.",
+        "effects": {
+          "global": {
+            "tension": 6
+          }
+        }
+      },
+      {
+        "id": "eve_of_edition",
+        "title": "The presses are oiled",
+        "focus": "media_novara",
+        "when": {
+          "day_min": 38
+        },
+        "body": "Two days to edition night. Paper rolls are arriving at Quay Road by the truckload. Whatever you still need, get it now.",
+        "article": {
+          "title": "State Media orders record print run",
+          "body": "The paper will print three times its usual run on the 40th, its managing director said, 'because the country has a right to know'."
+        }
+      }
+    ]
+  },
+  "adaptive": {
+    "enabled": true,
+    "incident_noise": 0.35,
+    "params": {
+      "utility": {
+        "suspicion": 1.3211,
+        "stress": 1.188,
+        "capacity": 0.406,
+        "budget": 0.1619
+      },
+      "audit_power": 0.3405,
+      "caught_multiplier": 1.9236,
+      "vigilance_block": 0.3999,
+      "vigilance_step": 0.2681,
+      "vigilance_upkeep": 0.4059,
+      "vigilance_decay": 0.0258,
+      "budget_regen": 0.1211,
+      "capture_strength": 0.5862,
+      "capture_threshold": 61.5693,
+      "temperature": 0.7031,
+      "threat_memory": 0.4964,
+      "audit_stress": 5.8107,
+      "lock_yield": 0.544,
+      "drain_amount": 17.7613,
+      "influence_diffusion": 0.0207,
+      "contact_gain": 9.0,
+      "support_rate": 2.2915
+    },
+    "personalities": {
+      "govt_novara": {
+        "utility_scale": {
+          "stress": 1.4,
+          "suspicion": 0.85
+        }
+      },
+      "military_novara": {
+        "utility_scale": {
+          "suspicion": 1.5,
+          "capacity": 0.8
+        }
+      },
+      "intel_novara": {
+        "utility_scale": {
+          "suspicion": 1.35
+        },
+        "audit_power": 0.45
+      },
+      "media_novara": {
+        "utility_scale": {
+          "capacity": 1.6,
+          "suspicion": 0.75
+        }
+      }
+    }
+  },
+  "fallback_crisis": "crisis_constitutional",
+  "incident_interval": 3
+}

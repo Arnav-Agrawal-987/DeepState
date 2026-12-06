@@ -1,7 +1,7 @@
 extends RefCounted
 const Words = preload("vocabulary.gd")
 
-static func begin(_rng: RandomNumberGenerator, catalog: Dictionary, tip: String) -> Dictionary:
+static func begin(_rng: RandomNumberGenerator, catalog: Dictionary, tip: String, _context: Dictionary = {}) -> Dictionary:
 	var sheet: Dictionary = catalog.tips[tip].duplicate()
 	sheet.guesses = []
 	return sheet
@@ -20,6 +20,17 @@ static func marks(word: String, answer: String) -> Array:
 			result[i] = "present"
 			remaining[word[i]] -= 1
 	return result
+
+## Preserve the strongest evidence across guesses and duplicate letters.
+static func keyboard(sheet: Dictionary) -> Dictionary:
+	var keys := {}
+	var strength := ["absent", "present", "exact"]
+	for word: String in sheet.guesses:
+		var row := marks(word, sheet.answer)
+		for i in word.length():
+			if strength.find(row[i]) > strength.find(keys.get(word[i], "")):
+				keys[word[i]] = row[i]
+	return keys
 
 static func move(sheet: Dictionary, input: Variant) -> String:
 	var word := str(input).strip_edges().to_upper()

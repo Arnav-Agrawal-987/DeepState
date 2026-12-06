@@ -12,10 +12,14 @@ config_version=5
 
 config/name="DeepState"
 config/description="Run a hidden network inside a small country's institutions."
-config/version="0.1.1"
+config/version="0.2.0"
+boot_splash/bg_color=Color(0.09, 0.11, 0.12, 1)
+boot_splash/image="res://assets/noir/splash.png"
+boot_splash/fullsize=false
 run/main_scene="res://scenes/menu/main_menu.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
+config/windows_native_icon="res://assets/noir/deepstate.ico"
 
 [autoload]
 

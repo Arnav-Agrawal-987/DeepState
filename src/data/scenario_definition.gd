@@ -421,6 +421,11 @@ func _configure_covert(overrides: Dictionary) -> String:
 			return "covert ranks must be 1 to 3, each with a loyalty range"
 	if covert.names.given.is_empty() or covert.names.family.is_empty() or covert.secret_kinds.is_empty():
 		return "covert needs name pools and secret kinds"
+	if not covert.common_secrets is Array or covert.common_secrets.is_empty():
+		return "covert.common_secrets needs at least one secret kind"
+	for kind in covert.common_secrets:
+		if not covert.secret_kinds.has(kind) or covert.common_secrets.count(kind) != 1:
+			return "Unknown or duplicate common secret: " + str(kind)
 	for verb: String in covert.verbs:
 		if not _has_text(covert.verbs[verb], "title") or not _stat_map(covert.verbs[verb].get("cost", {}), ["cash", "bandwidth"], true):
 			return "Invalid covert verb " + verb

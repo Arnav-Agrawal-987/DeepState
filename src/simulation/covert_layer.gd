@@ -10,7 +10,7 @@ extends RefCounted
 class_name CovertLayer
 
 const METHODS := ["money", "ideology", "coercion", "ego"]
-const RECRUIT_VERBS := ["bribe", "persuade", "coerce", "flatter"]
+const RECRUIT_VERBS := ["bribe", "persuade", "coerce", "flatter", "intimidate"]
 const ASSET := "asset"
 const NEUTRAL := "neutral"
 const GONE := "gone"
@@ -27,7 +27,7 @@ static func params(run: SimulationRun) -> Dictionary:
 static func ensure(run: SimulationRun) -> void:
 	if not enabled(run):
 		return
-	var defaults := {"next_id": 1, "orders": {}, "plays": [], "offers": [], "favours": [], "traces": {},
+	var defaults := {"next_id": 1, "orders": {}, "cancelled_sheets": {}, "plays": [], "offers": [], "favours": [], "traces": {},
 		"replacements": [], "next_play": 1, "next_offer": 1, "stats": {}}
 	for key: String in defaults:
 		if not run.state.covert.has(key):
@@ -56,11 +56,12 @@ static func _new_person(run: SimulationRun, institution: String, rank: int) -> D
 		"status": NEUTRAL, "hold": 0.0, "heat": 0.0, "leverage": "", "since": run.state.current_day,
 		"running": "", "secrets": [],
 	}
-	var kinds: Array = data.secret_kinds.keys()
-	if rng.randf() < params(run).secret_chance:
-		person.secrets.append(_secret(rng, kinds, pid, 1))
-		if rng.randf() < params(run).second_secret_chance:
-			person.secrets.append(_secret(rng, kinds, pid, 2))
+	var kinds: Array = data.common_secrets.duplicate()
+	var first := _secret(rng, kinds, pid, 1)
+	person.secrets.append(first)
+	kinds.erase(first.kind)
+	if not kinds.is_empty() and rng.randf() < params(run).second_secret_chance:
+		person.secrets.append(_secret(rng, kinds, pid, 2))
 	run.state.people[pid] = person
 	return person
 
@@ -84,6 +85,13 @@ static func _unique_name(run: SimulationRun, rng: RandomNumberGenerator, given: 
 static func _secret(rng: RandomNumberGenerator, kinds: Array, pid: String, index: int) -> Dictionary:
 	return {"id": "%s_s%d" % [pid, index], "kind": kinds[rng.randi() % kinds.size()],
 		"severity": rng.randi_range(1, 3), "known": false, "found_day": -1, "used": false}
+
+## Additional leads are sampled without replacement after the dossier's authored leads.
+static func _remaining_common(run: SimulationRun, person: Dictionary) -> Array:
+	var kinds: Array = run.scenario.covert.common_secrets.duplicate()
+	for secret: Dictionary in person.secrets:
+		kinds.erase(secret.kind)
+	return kinds
 
 static func _title(run: SimulationRun, institution: String, rank: int) -> String:
 	var code := str(int(run.scenario.institutions[institution].get("type", 2)))
@@ -115,12 +123,14 @@ static func has_asset(run: SimulationRun, institution: String, min_rank: int = 1
 	return false
 
 ## A known, unused, unexpired secret on this person, or {}.
-static func usable_secret(run: SimulationRun, person: Dictionary) -> Dictionary:
+static func usable_secret(run: SimulationRun, person: Dictionary, days_ahead: int = 0) -> Dictionary:
+	var best := {}
 	for secret: Dictionary in person.secrets:
 		if secret.known and not secret.used \
-				and run.state.current_day - int(secret.found_day) <= int(params(run).secret_lifetime):
-			return secret
-	return {}
+				and run.state.current_day + days_ahead - int(secret.found_day) <= int(params(run).secret_lifetime):
+			if best.is_empty() or int(secret.severity) > int(best.severity):
+				best = secret
+	return best
 
 static func known_secrets(run: SimulationRun) -> Array:
 	var result := []
@@ -134,9 +144,10 @@ static func known_secrets(run: SimulationRun) -> Array:
 
 ## What an asset of rank inside_view_rank or more lets the player see of an institution. {} without one.
 static func inside_view(run: SimulationRun, institution: String) -> Dictionary:
-	if not enabled(run) or not has_asset(run, institution, int(params(run).inside_view_rank)) \
-			or not run.state.brains.has(institution):
+	if not enabled(run) or not has_asset(run, institution, int(params(run).inside_view_rank)):
 		return {}
+	if not run.brains_active() or not run.state.brains.has(institution):
+		return {"routine": true, "resist": {}, "lock_days": 0}
 	var brain: Dictionary = run.state.brains[institution]
 	var resist := {}
 	for method: String in METHODS:
@@ -220,9 +231,13 @@ static func verb_problem(run: SimulationRun, pid: String, verb: String) -> Strin
 		return "%s already works for you." % person.name
 	if definition.get("requires_secret", false) and usable_secret(run, person).is_empty():
 		return "You need a usable secret on %s." % person.name
+	if definition.get("requires_secret", false) and usable_secret(run, person, 1).is_empty():
+		return "The evidence expires before tomorrow's operation."
+	if verb == "dig" and _remaining_common(run, person).is_empty() and person.secrets.all(func(s): return s.known):
+		return "All available leads on this person have been uncovered."
 	if verb == "pay" and _favour_for(run, pid, "pay").is_empty():
 		return "%s has asked you for no payment." % person.name
-	if verb in ["exfiltrate", "burn"] and not str(person.running).is_empty():
+	if verb in ["exfiltrate", "burn", "kill_asset"] and not str(person.running).is_empty():
 		return "%s is running a play." % person.name
 	return run.cost_problem(verb_cost(run, pid, verb))
 
@@ -232,12 +247,20 @@ static func queue_verb(run: SimulationRun, pid: String, verb: String) -> bool:
 	var cost := verb_cost(run, pid, verb)
 	run.pay(cost)
 	run.state.covert.orders[pid] = {"verb": verb, "cost": cost}
+	var prior: Dictionary = run.state.covert.cancelled_sheets.get(pid, {})
+	if prior.has(verb):
+		run.state.covert.orders[pid].sheet = prior[verb]
 	return true
 
 static func cancel_verb(run: SimulationRun, pid: String) -> void:
 	if not run.is_planning() or not run.state.covert.get("orders", {}).has(pid):
 		return
-	var cost: Dictionary = run.state.covert.orders[pid].cost
+	var order: Dictionary = run.state.covert.orders[pid]
+	if order.has("sheet"):
+		if not run.state.covert.cancelled_sheets.has(pid):
+			run.state.covert.cancelled_sheets[pid] = {}
+		run.state.covert.cancelled_sheets[pid][order.verb] = order.sheet
+	var cost: Dictionary = order.cost
 	for currency in ["cash", "bandwidth"]:
 		run.change_currency(currency, cost.get(currency, 0.0))
 	run.state.covert.orders.erase(pid)
@@ -259,17 +282,21 @@ static func chance(run: SimulationRun, pid: String, verb: String) -> float:
 ## What the player can estimate: the same formula with resistance as given (0 without inside view).
 static func estimated_chance(run: SimulationRun, pid: String, verb: String) -> float:
 	var institution: String = run.state.people[pid].institution
-	return _chance(run, pid, verb, inside_view(run, institution).get("resist", {}))
+	return _chance(run, pid, verb, inside_view(run, institution).get("resist", {}), 1)
 
 static func _resist(run: SimulationRun, institution: String) -> Dictionary:
 	return run.state.brains.get(institution, {}).get("resist", {})
 
-static func _chance(run: SimulationRun, pid: String, verb: String, resist: Dictionary) -> float:
+static func _chance(run: SimulationRun, pid: String, verb: String, resist: Dictionary, days_ahead: int = 0) -> float:
 	var definition: Dictionary = run.scenario.covert.verbs[verb]
 	var person: Dictionary = run.state.people[pid]
 	var p := params(run)
 	var queued: Dictionary = run.state.covert.orders.get(pid, {})
 	var bonus := Fieldwork.benefit(queued, "chance") if queued.get("verb") == verb else 0.0
+	# A finished sheet can decide the attempt outright (the intercept named the secret, the pitch landed).
+	var forced := Fieldwork.forced_chance(queued) if queued.get("verb") == verb else -1.0
+	if forced >= 0.0:
+		return forced
 	if verb == "dig":
 		var value: float = definition.base + (definition.asset_bonus if has_asset(run, person.institution) else 0.0)
 		return clampf(value + bonus, p.chance_min, p.chance_max)
@@ -279,7 +306,7 @@ static func _chance(run: SimulationRun, pid: String, verb: String, resist: Dicti
 		- definition.loyalty_weight * float(person.loyalty) \
 		- p.resist_effect * float(resist.get(definition.method, 0.0)) + _verb_bonus(run, person.institution, verb)
 	if verb == "coerce":
-		value += definition.severity_weight * int(usable_secret(run, person).get("severity", 0))
+		value += definition.severity_weight * int(usable_secret(run, person, days_ahead).get("severity", 0))
 	return clampf(value + bonus, p.chance_min, p.chance_max)
 
 static func _trace(run: SimulationRun, institution: String, method: String, amount: float) -> void:
@@ -307,6 +334,12 @@ static func _resolve_verb(run: SimulationRun, pid: String, verb: String) -> void
 	var institution: String = person.institution
 	var p := params(run)
 	_count(run, verb)
+	var order: Dictionary = run.state.covert.orders.get(pid, {})
+	if order.get("verb") == verb:
+		Fieldwork.settle_verb(run, pid, order)
+	if verb == "coerce" and usable_secret(run, person).is_empty():
+		_tell(run, institution, "The evidence on %s expired before the meeting. No approach was made." % person.name)
+		return
 	if verb in RECRUIT_VERBS:
 		var method: String = definition.method
 		if run.roll("verb:%s:%s" % [pid, verb]) < chance(run, pid, verb):
@@ -317,25 +350,49 @@ static func _resolve_verb(run: SimulationRun, pid: String, verb: String) -> void
 			_add_stat(run, institution, "influence", p.recruit_influence * int(person.rank))
 			_trace(run, institution, method, definition.trace)
 			_count(run, "recruited")
-			_tell(run, institution, "%s, %s, now works for the network." % [person.name, person.title])
+			var report := "%s, %s, now works for the network." % [person.name, person.title]
+			if definition.has("success_report"):
+				report = str(definition.success_report) % person.name
+			_tell(run, institution, report)
 		else:
 			_add_heat(person, definition.fail_heat)
 			run.change_currency("exposure", definition.fail_exposure)
 			_trace(run, institution, method, definition.trace * 1.5)
 			if verb == "coerce":
 				usable_secret(run, person).used = true
-				_tell(run, institution, "%s refused to be coerced, and reported the approach." % person.name)
+				_tell(run, institution, "%s refused and reported the approach. The evidence used is spent." % person.name)
 			else:
-				_tell(run, institution, "%s turned down the approach." % person.name)
+				_tell(run, institution, str(definition.get("failure_report", "%s turned down the approach.")) % person.name)
 		return
 	match verb:
 		"dig":
 			_trace(run, institution, definition.method, definition.trace)
 			var hidden: Array = person.secrets.filter(func(s: Dictionary): return not s.known)
-			if hidden.is_empty() or run.roll("verb:%s:dig" % pid) >= chance(run, pid, verb):
+			if run.roll("verb:%s:dig" % pid) >= chance(run, pid, verb):
 				_tell(run, institution, "Nothing usable turned up on %s." % person.name)
 				return
-			var secret: Dictionary = hidden.front()
+			var rng := RandomNumberGenerator.new()
+			rng.seed = hash([run.state.rng_seed, pid, "lead", run.state.current_day])
+			var secret: Dictionary
+			var lead := Fieldwork.dig_lead(order) if order.get("verb") == verb else {}
+			for known: Dictionary in hidden:
+				if known.id == lead.get("id", ""):
+					secret = known
+			if secret.is_empty() and lead.has("kind") and lead.kind in _remaining_common(run, person):
+				secret = _secret(rng, [lead.kind], pid, person.secrets.size()+1)
+				person.secrets.append(secret)
+			if not secret.is_empty():
+				pass  # The intercept already named it.
+			elif not hidden.is_empty():
+				# Story files are written in reveal order (e.g. Brankovic's debts first).
+				secret = hidden.front() if person.has("character") else hidden[rng.randi_range(0, hidden.size()-1)]
+			else:
+				var kinds := _remaining_common(run, person)
+				if kinds.is_empty():
+					_tell(run, institution, "The leads on %s are exhausted." % person.name)
+					return
+				secret = _secret(rng, kinds, pid, person.secrets.size()+1)
+				person.secrets.append(secret)
 			secret.known = true
 			secret.found_day = run.state.current_day
 			_tell(run, institution, "%s %s." % [person.name, run.scenario.covert.secret_kinds.get(secret.kind, "has a secret")])
@@ -344,6 +401,11 @@ static func _resolve_verb(run: SimulationRun, pid: String, verb: String) -> void
 			_add_heat(person, -definition.heat_relief)
 		"exfiltrate":
 			_remove(run, person, "was quietly moved abroad")
+		"kill_asset":
+			_remove(run, person, "was killed on the network’s orders")
+			run.apply_effects(definition.effects, institution)
+			run._record_dispatch("press", institution, "Death of %s under investigation" % person.name,
+				"The office of the %s confirmed the death this morning. A replacement has yet to be named." % person.title)
 		"burn":
 			_remove(run, person, "was given up to the authorities")
 			run.change_currency("exposure", definition.exposure)
@@ -395,6 +457,7 @@ static func _remove(run: SimulationRun, person: Dictionary, reason: String) -> v
 	var was_asset: bool = person.status == ASSET
 	person.status = GONE
 	person.gone_day = run.state.current_day
+	person.exit_reason = reason
 	run.state.covert.replacements.append({"institution": person.institution, "rank": person.rank,
 		"day": run.state.current_day + int(params(run).replacement_days)})
 	for play: Dictionary in run.state.covert.plays.duplicate():
@@ -505,7 +568,7 @@ static func play_risk(run: SimulationRun, play: Dictionary) -> float:
 			modifier = maxf(modifier, float(event.get("play_risk", 1.0)))
 	vigilance /= targets.size()
 	resist /= targets.size()
-	var stage_factor := Fieldwork.benefit(play, "risk_factor", 1.0, int(play.stage))
+	var stage_factor := Fieldwork.stage_factor(play)
 	return stage_factor * clampf(float(stage.risk) * (1.0 + vigilance + 0.5 * resist) * modifier, 0.0, params(run).play_risk_max)
 
 static func _advance_plays(run: SimulationRun) -> void:
@@ -526,6 +589,7 @@ static func _advance_plays(run: SimulationRun) -> void:
 		if run.roll("play:%s" % play.id) < play_risk(run, play):
 			_fail_play(run, play)
 			continue
+		Fieldwork.play_intel(run, play)
 		play.day = int(play.day) + 1
 		if play.day < int(definition.stages[int(play.stage)].days):
 			continue
@@ -569,6 +633,7 @@ static func _succeed_play(run: SimulationRun, play: Dictionary) -> void:
 					secret.known = true
 					secret.found_day = run.state.current_day
 	run.apply_effects(ScenarioDefinition.plain_effects(success), play.target)
+	run._publish(definition, play.target)
 	_count(run, "plays_succeeded")
 	_count(run, "won_" + str(play.play))
 	_tell(run, play.target, "%s succeeded." % definition.title)
@@ -749,6 +814,7 @@ static func morning(run: SimulationRun) -> void:
 	for pid: String in covert.orders.keys():
 		_resolve_verb(run, pid, covert.orders[pid].verb)
 	covert.orders.clear()
+	covert.cancelled_sheets.clear()
 	_advance_plays(run)
 	var today := cycle_day(run)
 	for event: Dictionary in run.scenario.covert.calendar:

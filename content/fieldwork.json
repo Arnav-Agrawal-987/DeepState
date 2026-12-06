@@ -2,30 +2,52 @@
   "assignments": {
     "dig": {
       "game": "cipher",
-      "chance": 0.12
+      "chance": 0.12,
+      "fail_heat": 10
     },
     "persuade": {
-      "game": "ladder",
-      "chance": 0.12
+      "game": "approach",
+      "chance": 0.12,
+      "certain_at": 2.2,
+      "refuse_below": 1.0
+    },
+    "flatter": {
+      "game": "approach",
+      "chance": 0.12,
+      "certain_at": 2.2,
+      "refuse_below": 1.0
+    },
+    "bribe": {
+      "game": "envelope"
     },
     "fundraise": {
       "game": "ledger",
-      "cash": 45
+      "cash": 45,
+      "fail_exposure": 3
+    },
+    "lay_low": {
+      "game": "mole",
+      "exposure": -6,
+      "heat_relief": 20,
+      "fail_hold": 15
     },
     "install_loyalist": {
       "game": "queens",
       "stage": 0,
-      "risk_factor": 0.6
+      "risk_factor": 0.6,
+      "fail_risk": 1.3
     },
     "wiretap": {
       "game": "cipher",
       "stage": 1,
-      "risk_factor": 0.6
+      "risk_factor": 0.6,
+      "fail_risk": 1.3
     },
     "skim_contracts": {
       "game": "ledger",
       "stage": 1,
-      "risk_factor": 0.6
+      "risk_factor": 0.6,
+      "fail_risk": 1.3
     }
   },
   "messages": [
@@ -109,7 +131,72 @@
     "votes": {
       "answer": "VOTES",
       "prompt": "A coalition survives by counting these. Five letters.",
-      "lead": "Compare yesterday?s government reading with today?s. File a theory before placing your next order."
+      "lead": "Compare yesterday’s government reading with today’s. File a theory before placing your next order."
+    },
+    "files": {
+      "answer": "FILES",
+      "prompt": "What a dossier holds, and what Sorin is writing. Five letters.",
+      "lead": "Sorin keeps her drafts at the paper, not at home. Whoever sits at State Media's top desk can see them first."
     }
+  },
+  "signal_groups": [
+    "EMBER",
+    "CEDAR",
+    "FLINT",
+    "BRASS",
+    "SLATE",
+    "QUILL",
+    "RAVEN",
+    "IVORY",
+    "MAPLE",
+    "OLIVE",
+    "LINEN",
+    "BIRCH",
+    "AMBER",
+    "HERON",
+    "TIGER"
+  ],
+  "secret_words": {
+    "false_expenses": "EXPENSES",
+    "outside_pay": "SALARY",
+    "exam_fraud": "DIPLOMA",
+    "nepotism": "NEPHEW",
+    "affair": "AFFAIR",
+    "debts": "DEBTS",
+    "embezzlement": "SKIMMING",
+    "foreign_contact": "HANDLER",
+    "abuse_of_office": "COVERUP"
+  },
+  "approach_lines": {
+    "ideology": [
+      "The Republic was meant to be better than this. Help us make it so.",
+      "You joined to serve the country, not these men. So did we.",
+      "History will ask what you did when it mattered. Let the answer be this.",
+      "Nothing changes unless people like you decide it must."
+    ],
+    "ambition": [
+      "You should be running that office, not taking its minutes.",
+      "When the reshuffle comes, we will remember who stood with us.",
+      "Your talents are wasted three doors from the minister.",
+      "Men half as able as you have the corner office. That can change."
+    ],
+    "greed": [
+      "There is an envelope in it, and another every month.",
+      "Your mortgage would be paid off by the spring.",
+      "Consultancy fees, through a firm abroad. Nobody will ask.",
+      "Name a figure. We are not the kind to haggle."
+    ],
+    "fear": [
+      "It would be a shame if your file reached the wrong desk.",
+      "People who say no to us tend to have a difficult year.",
+      "Think about your family before you answer.",
+      "We know about the evenings. Nobody else needs to."
+    ],
+    "loyalty": [
+      "Think of your oath, and of what your colleagues would expect.",
+      "Your service has looked after you. Now look after it with us.",
+      "Your chief would want you to hear us out.",
+      "This is good for the institution, and you love the institution."
+    ]
   }
 }

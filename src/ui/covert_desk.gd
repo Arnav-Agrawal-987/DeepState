@@ -4,9 +4,9 @@ extends RefCounted
 ## refreshes and rebuilds the current view.
 const UI = preload("res://src/ui/operations_theme.gd")
 
-const VERB_ORDER := ["bribe", "persuade", "flatter", "coerce", "dig", "leak", "sell", "pay", "handle", "exfiltrate", "burn"]
-const ASSET_VERBS := ["handle", "dig", "pay", "exfiltrate", "burn"]
-const NEUTRAL_VERBS := ["bribe", "persuade", "flatter", "coerce", "dig", "leak", "sell", "pay"]
+const VERB_ORDER := ["bribe", "persuade", "flatter", "coerce", "intimidate", "dig", "leak", "sell", "pay", "handle", "exfiltrate", "burn", "kill_asset"]
+const ASSET_VERBS := ["handle", "dig", "leak", "sell", "pay", "exfiltrate", "burn", "kill_asset"]
+const NEUTRAL_VERBS := ["bribe", "persuade", "flatter", "coerce", "intimidate", "dig", "leak", "sell", "pay"]
 const TRAITS := ["loyalty", "greed", "ideology", "fear", "ambition"]
 const METHOD_NAMES := {"money": "Money", "ideology": "Ideology", "coercion": "Coercion", "ego": "Ego"}
 const HOT := 50.0
@@ -47,7 +47,7 @@ static func personnel(parent: Control, run: SimulationRun, institution: String, 
 	if not gone.is_empty():
 		var names := PackedStringArray()
 		for person: Dictionary in gone.slice(maxi(0, gone.size() - 4)):
-			names.append("%s (%s)" % [person.name, person.title])
+			names.append("%s (%s)" % [person.name, person.get("exit_reason", person.title)])
 		UI.wrap(parent, "No longer in post  /  " + ", ".join(names), 13)
 
 ## A small, clickable roster card: photograph, name, title, rank and standing.
@@ -134,10 +134,17 @@ static func _person_file(parent: Control, run: SimulationRun, person: Dictionary
 	elif person.heat >= 10.0:
 		UI.wrap(info, "Wary of approaches  /  Heat %d" % roundi(person.heat), 13, UI.ALERT)
 	var secret := CovertLayer.usable_secret(run, person)
-	if not secret.is_empty():
-		var left := int(CovertLayer.params(run).secret_lifetime) - (run.state.current_day - int(secret.found_day))
-		UI.wrap(info, "Secret  /  %s %s. Severity %d. Usable for %d more days." % [person.name.split(" ")[0],
-			run.scenario.covert.secret_kinds.get(secret.kind, "has a secret"), int(secret.severity), maxi(0, left)], 14, UI.DANGER)
+	for evidence: Dictionary in person.secrets:
+		if not evidence.known:
+			continue
+		var left := int(CovertLayer.params(run).secret_lifetime) - (run.state.current_day - int(evidence.found_day))
+		var standing := "Spent" if evidence.used else ("Expired" if left < 0 else "Expires today")
+		if not evidence.used and left > 0:
+			standing = "%d days left" % left
+			if evidence == CovertLayer.usable_secret(run, person, 1):
+				standing += " / selected for the next approach"
+		UI.wrap(info, "Evidence  /  %s %s. Severity %d. %s." % [person.name.split(" ")[0],
+			run.scenario.covert.secret_kinds.get(evidence.kind, "has a secret"), int(evidence.severity), standing], 14, UI.INK)
 	for favour: Dictionary in CovertLayer.favours(run):
 		if favour.person == person.id:
 			UI.wrap(info, "You owe a favour  /  %s, due day %d" % [run.scenario.covert.favours[favour.kind].title, int(favour.deadline)], 13, UI.ALERT)
@@ -146,7 +153,7 @@ static func _person_file(parent: Control, run: SimulationRun, person: Dictionary
 		var row := UI.row(card, 8)
 		var tomorrow := UI.label(row, "Tomorrow  /  " + str(run.scenario.covert.verbs[queued.verb].title), 15, UI.ACCENT, true)
 		tomorrow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_field_button(card, queued, queued.verb, person.id, fieldwork)
+		_field_button(card, queued, queued.verb, person.id, fieldwork, -1, run)
 		UI.button(row, "Cancel order", act.bind(func(): CovertLayer.cancel_verb(run, person.id)))
 		return
 	var actions := HFlowContainer.new()
@@ -178,6 +185,9 @@ static func _inside_view(parent: Control, run: SimulationRun, institution: Strin
 		UI.wrap(card, "Without an asset of rank %d here you cannot see how this institution has hardened. Odds shown below ignore its resistance." % int(CovertLayer.params(run).inside_view_rank), 13)
 		return
 	UI.label(card, "Inside view", 15, UI.INK, true)
+	if view.get("routine", false):
+		UI.wrap(card, "Your source reports routine security. The treasury is open and staff have no additional resistance to approaches.", 14, UI.INK)
+		return
 	var resist := PackedStringArray()
 	for method: String in view.resist:
 		resist.append("%s %d%%" % [METHOD_NAMES[method], roundi(view.resist[method] * 100.0)])
@@ -240,7 +250,7 @@ static func plays(parent: Control, run: SimulationRun, act: Callable, fieldwork:
 		UI.wrap(card, "Discovery risk today %d%%  ·  Holds %d bandwidth a day  ·  If discovered: exposure +%d" % [
 			roundi(CovertLayer.play_risk(run, play) * 100.0), int(definition.get("upkeep", 0)), int(definition.get("exposure_on_fail", 0))],
 			13, UI.DANGER if CovertLayer.play_risk(run, play) >= 0.1 else UI.MUTED)
-		_field_button(card, play, play.play, play.id, fieldwork, int(play.stage))
+		_field_button(card, play, play.play, play.id, fieldwork, int(play.stage), run)
 	parent.add_child(HSeparator.new())
 	UI.label(parent, "Available plays", 19, UI.INK, true)
 	var options := CovertLayer.legal_plays(run)
@@ -265,12 +275,16 @@ static func plays(parent: Control, run: SimulationRun, act: Callable, fieldwork:
 			picker.disabled = true
 		UI.button(line, "Start", _start_play.bind(run, choices, picker, act), true)
 
-static func _field_button(parent: Control, record: Dictionary, action: String, owner: String, open: Callable, stage: int = -1) -> void:
+static func _field_button(parent: Control, record: Dictionary, action: String, owner: String, open: Callable, stage: int = -1, run: SimulationRun = null) -> void:
 	var spec := Fieldwork.assignment(action, stage)
 	if spec.is_empty():
 		return
-	var label := "Filed preparation" if record.get("sheet", {}).get("status") == "solved" else "Handle personally"
-	UI.button(parent, label, open.bind(owner, stage >= 0))
+	var label: String = {"solved": "Filed preparation", "closed": "Review closed file"}.get(record.get("sheet", {}).get("status"), "Handle personally")
+	var button := UI.button(parent, label, open.bind(owner, stage >= 0))
+	if run:
+		var problem := Fieldwork.attention_problem(run, record)
+		button.disabled = not problem.is_empty()
+		button.tooltip_text = problem if not problem.is_empty() else "%d of %d personal files left today." % [Fieldwork.attention_left(run), Fieldwork.DAILY_ATTENTION]
 
 static func _start_play(run: SimulationRun, choices: Array, picker: OptionButton, act: Callable) -> void:
 	var choice: Dictionary = choices[clampi(picker.selected, 0, choices.size() - 1)]
@@ -537,13 +551,14 @@ static func countdown(run: SimulationRun) -> String:
 	var day := run.state.current_day
 	var vote := Plot.vote_day(run)
 	var retry := int(run.state.plot.get("retry_day", -1))
+	var name := Plot.finale_label(run)
 	if Plot.is_won(run):
 		return "Won on day %d" % day
 	if retry > day:
-		return "Next vote day %d  ·  last chance day %d" % [retry, Plot.deadline(run)]
+		return "Next %s day %d  ·  last chance day %d" % [name.to_lower(), retry, Plot.deadline(run)]
 	if day < vote:
-		return "Vote on day %d  ·  %d days" % [vote, vote - day]
-	return "Vote in session  ·  deadline day %d" % Plot.deadline(run)
+		return "%s on day %d  ·  %d days" % [name, vote, vote - day]
+	return "%s under way  ·  deadline day %d" % [name, Plot.deadline(run)]
 
 ## Compact chapter tracker for the board's briefing panel.
 static func tracker(run: SimulationRun) -> String:

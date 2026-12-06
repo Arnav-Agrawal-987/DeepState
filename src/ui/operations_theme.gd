@@ -1,17 +1,32 @@
 extends RefCounted
 ## Shared presentation styles and layout primitives for the player screens.
 
-const BG := Color("#c7bea5")
-const SURFACE := Color("#f0e9d6")
+const BG := Color("#222829")
+const SURFACE := Color("#e9e1cc")
 const EDGE := Color("#8b826c")
 const INK := Color("#201f1a")
 const MUTED := Color("#504b40")
 const ACCENT := Color("#6c5010")
 const ALERT := Color("#785216")
-const DANGER := Color("#873b2f")
+const DANGER := Color("#84372e")
 const TYPEWRITER := preload("res://assets/fonts/CourierPrime-Regular.ttf")
-const DISPLAY := preload("res://assets/fonts/CourierPrime-Bold.ttf")
+const DISPLAY := preload("res://assets/fonts/OldStandard-Bold.ttf")
+const TYPEWRITER_BOLD := preload("res://assets/fonts/CourierPrime-Bold.ttf")
 const STENCIL_FACE := preload("res://assets/fonts/BigShouldersStencilDisplay.ttf")
+## Newsprint: Old Standard TT (SIL OFL), cut after late-1800s newspaper and book type. Body text and
+## headings use it; the typewriter faces stay for field sheets, ciphers and the map.
+const NEWSPRINT := preload("res://assets/fonts/OldStandard-Regular.ttf")
+const NEWSPRINT_BOLD := preload("res://assets/fonts/OldStandard-Bold.ttf")
+
+static func body() -> Font:
+	return NEWSPRINT
+
+## A theme that sets the typewriter face for everything below a node: sheets, files, letters.
+static func paper_theme() -> Theme:
+	var paper := Theme.new()
+	paper.default_font = TYPEWRITER
+	paper.set_font("font", "Label", TYPEWRITER)
+	return paper
 
 ## Big Shoulders Stencil Display (SIL OFL) at a given weight, 100 to 900: crate-stencil lettering for titles.
 static func stencil(weight: int = 800) -> FontVariation:
@@ -32,8 +47,8 @@ static func box(fill: Color, border: Color, padding: int = 0) -> StyleBoxFlat:
 
 static func make_theme() -> Theme:
 	var theme := Theme.new()
-	theme.default_font = TYPEWRITER
-	theme.default_font_size = 16
+	theme.default_font = body()
+	theme.default_font_size = 17
 	theme.set_color("font_color", "Label", INK)
 	theme.set_stylebox("panel", "PanelContainer", box(SURFACE, EDGE, 15))
 	var focus := box(Color.TRANSPARENT, ACCENT)
@@ -54,15 +69,15 @@ static func make_theme() -> Theme:
 	theme.set_color("font_color", "ItemList", INK)
 	return theme
 
-static func handler_portrait(parent: Control, height: float) -> void:
-	var portrait := TextureRect.new()
-	portrait.texture = preload("res://assets/briefing/handler.jpg")
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	portrait.custom_minimum_size = Vector2(height, height)
-	portrait.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(portrait)
+static func illustration(parent: Control, art: Texture2D, dimensions: Vector2) -> void:
+	var plate := TextureRect.new()
+	plate.texture = art
+	plate.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	plate.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	plate.custom_minimum_size = dimensions
+	plate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(plate)
 
 static func fill(control: Control) -> void:
 	control.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -114,7 +129,7 @@ static func wrap(parent: Node, value: String, size: int = 15, color: Color = MUT
 static func button(parent: Node, value: String, command: Callable, primary: bool = false) -> Button:
 	var result := Button.new()
 	result.text = value
-	result.custom_minimum_size.y = 38
+	result.custom_minimum_size.y = 34
 	result.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	if primary:
 		result.add_theme_stylebox_override("normal", box(Color("#dfbe70"), ACCENT, 9))

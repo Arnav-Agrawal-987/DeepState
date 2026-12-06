@@ -9,6 +9,7 @@ A turn-based strategy game made with Godot 4.5.
 1. Launch the game.
 2. Press **How to play** for a one-page primer, or go straight to **Tutorial: The Harbour Contract** (marked *Start here*). It takes 20 to 30 minutes and walks you through every part of the desk.
 3. Then play **Republic of Novara**, the full story: eight characters, four chapters and a vote of confidence on day 50. A first run takes about two to three hours.
+4. Mission 2, **The Novara Files**, picks up six months later: a reporter is writing down how Novara really changed hands, and her series goes to press on day 40.
 
 Saved runs: **Ctrl+S** saves and **Ctrl+R** loads (also in the Run menu). One run is kept at a time. Music and sound effects can each be switched off on the main menu or in the Run menu.
 
@@ -18,6 +19,7 @@ Saved runs: **Ctrl+S** saves and **Ctrl+R** loads (also in the Run menu). One ru
 |---|---|---|
 | Tutorial: The Harbour Contract | Guided: recruit, dig, influence, a crisis, a decision, a small finale. Each chapter says exactly which buttons to press. | 20–30 min |
 | Republic of Novara | Story: stop or steer Aurel Varga's emergency powers. Characters react to what you do, with seven story decisions. | 2–3 h |
+| The Novara Files | Mission 2: six months after the vote, find the reporter, her source inside the Bureau, and the doors that stop a press. Five story decisions and a two-stage finale on edition night. | 1–2 h |
 | The Oversight Inquiry | Short case: a surveillance report, and a committee vote on day 8. Decide where the report goes. | 8 days |
 
 Stuck in Novara? [NOVARA_WALKTHROUGH.md](NOVARA_WALKTHROUGH.md) has a full route (spoilers).
@@ -30,11 +32,26 @@ Stuck in Novara? [NOVARA_WALKTHROUGH.md](NOVARA_WALKTHROUGH.md) has a full route
 - **Crises:** when tension fills, a crisis strikes one institution. Choose a response that keeps your *relevance* above the requirement, or the network is finished.
 - **Story decisions:** no relevance check; read the consequences and choose.
 
+## Noir operations
+
+**Intimidate** is a fear-based recruitment attempt with no evidence requirement. A compliant source starts with 30 hold. **Kill asset** removes the source permanently at settlement and trades institutional influence and stability for lower exposure. The death makes the paper. **Fund riots** is a three-day network play on the Plays desk. Its outcome can bring the next crisis forward.
+
 ## Play the optional fieldwork
 
-Queue **Dig for secrets**, **Persuade**, or **Call in favors**, then select **Handle personally** on the queued order. Turn a cipher strip, build a word ladder, or balance a pledge book to improve the attempt. On the Plays desk, **Install a loyalist** offers a district-stamp puzzle during Groundwork, **Wiretap** offers an intercept during Listen, and **Skim contracts** offers a ledger during Divert. Advance the day whenever you prefer to delegate.
+Some orders can be handled personally: queue the order, then press **Handle personally**. Every sheet is built from the live game, so solving it tells you something true and settles the attempt. You can handle **two files a day**; anything else is delegated and runs at its normal odds.
 
-Open the press archive and look for **Classifieds / Missing word** under an article. Guess the five-letter answer in four tries to unlock a source note for your field notebook. Puzzle progress is included when you save your run.
+| Order | Sheet | Solve it | Get it wrong |
+|---|---|---|---|
+| Dig for secrets | **Intercept**: turn two alphabet strips until the message reads; it ends with the target's surname and what their file holds | You learn the secret now and the dig is certain | Heat on the target |
+| Persuade, Flatter | **Talking points**: pick three of six lines; the file says what drives them | A strong pitch recruits outright | A bad pitch is turned down |
+| Bribe | **Sealed offer**: work out their price from rank, greed, loyalty and leverage | Exact price: certain. The envelope is paid on top | Too little: refused |
+| Raise funds | **Forged counterfoil**: find the slip that was never paid (dated on a Sunday) | Extra $45 | Exposure rises |
+| Go quiet | **Mole hunt** (three or more assets): clues single out the source drawing attention | Exposure falls further, the leak cools | The accused asset resents it |
+| Install a loyalist (Groundwork) | **District sheet**: a fresh one-solution stamp puzzle | The stage cannot be discovered | Three bad filings: riskier |
+| Wiretap (Listen) | **Intercept** naming someone at the target | Stage undiscoverable, their secret confirmed | Riskier stage |
+| Skim contracts (Divert) | **Forged counterfoil** | Stage undiscoverable | Riskier stage |
+
+Open the press archive and look for **Classifieds / Missing word** under an article. Guess the five-letter answer in four tries to unlock a source note, with a desk note on where stress is highest and which institution is most alert, for your field notebook. Newspapers do not count against the two daily files. Puzzle progress is included when you save your run.
 
 ## Building
 
@@ -56,7 +73,8 @@ For writing scenarios see [content/README.md](content/README.md); for testing to
 ## Credits
 
 - Title lettering: Big Shoulders Stencil Display, © The Big Shoulders Project Authors (SIL Open Font License, `assets/fonts/OFL-BigShoulders.txt`).
-- Typewriter text: Courier Prime (SIL Open Font License, `assets/fonts/OFL.txt`).
+- Body text and headings: Old Standard TT, © The Old Standard Project Authors (SIL Open Font License, `assets/fonts/OFL-OldStandard.txt`).
+- Typewriter text (field sheets, map): Courier Prime (SIL Open Font License, `assets/fonts/OFL.txt`).
 - Newspaper headlines: Abril Fatface by TypeTogether (SIL Open Font License, `assets/fonts/OFL-AbrilFatface.txt`).
 - Music and sound effects: synthesised for this game by `tools/make_audio.py`; no samples are used.
 - Archival photographs: Library of Congress, details in `assets/briefing/CREDITS.md`.

@@ -395,6 +395,8 @@ func _walkthrough(run: SimulationRun, plan: SimulationRun) -> Array:
 		return _operative(run, plan)
 	if plan.scenario.id == "tutorial":
 		return _tutorial(run, plan)
+	if plan.scenario.id == "novara_files":
+		return _files(run, plan)
 	var w := WALK
 	var stage: String = Plot.chapter(plan).get("id", "finale")
 	var exposure := plan.state.get_currency("exposure")
@@ -494,6 +496,55 @@ func _tutorial(run: SimulationRun, plan: SimulationRun) -> Array:
 	for mine: Dictionary in CovertLayer.assets(plan):
 		if mine.hold < 35.0:
 			_try_verb(plan, orders, mine.id, "handle")
+	return orders
+
+## Follows The Novara Files' chapter hints, the way an attentive player would.
+func _files(run: SimulationRun, plan: SimulationRun) -> Array:
+	var orders := []
+	var stage: String = Plot.chapter(plan).get("id", "finale")
+	var exposure := plan.state.get_currency("exposure")
+	var cash := plan.state.get_currency("cash")
+	var quiet: bool = exposure >= WALK.exposure_cap or (stage in ["paper_walls", "finale"] and exposure >= WALK.finale_exposure)
+	if quiet:
+		_try(plan, orders, SimulationRun.NETWORK, "lay_low")
+	var person := func(cid: String) -> Dictionary: return Plot.character(plan, cid)
+	var neutral := func(cid: String) -> bool:
+		var p: Dictionary = person.call(cid)
+		return not p.is_empty() and p.status == CovertLayer.NEUTRAL
+	for mine: Dictionary in CovertLayer.assets(plan):
+		if mine.heat >= 65.0 and str(mine.running).is_empty() and mine.get("character", "") == "":
+			_try_verb(plan, orders, mine.id, "exfiltrate")
+		elif mine.hold < 35.0:
+			_try_verb(plan, orders, mine.id, "handle")
+	if stage == "loose_pages":
+		if neutral.call("cazacu"):
+			_try_verb(plan, orders, person.call("cazacu").id, "bribe")
+		if neutral.call("sorin") and CovertLayer.usable_secret(plan, person.call("sorin")).is_empty():
+			_try_verb(plan, orders, person.call("sorin").id, "dig")
+	if stage == "the_source" and not quiet:
+		if neutral.call("lazar"):
+			_try_verb(plan, orders, person.call("lazar").id, "persuade")
+		elif person.call("lazar").is_empty() and not CovertLayer.has_asset(plan, "intel_novara", 2):
+			for other: Dictionary in CovertLayer.people_at(plan, "intel_novara"):
+				if other.status == CovertLayer.NEUTRAL and int(other.rank) == 2:
+					_try_verb(plan, orders, other.id, "dig" if CovertLayer.usable_secret(plan, other).is_empty() else "coerce")
+					break
+	if stage in ["the_source", "paper_walls", "finale"] and not quiet:
+		if neutral.call("kral"):
+			_try_verb(plan, orders, person.call("kral").id, "bribe")
+		if neutral.call("ilic"):
+			_try_verb(plan, orders, person.call("ilic").id, "flatter")
+		if neutral.call("cazacu"):
+			_try_verb(plan, orders, person.call("cazacu").id, "bribe")
+	if stage in ["paper_walls", "finale"]:
+		for mine: Dictionary in CovertLayer.assets(plan, "govt_novara"):
+			if int(mine.rank) >= 2 and cash < WALK.war_chest:
+				_try_play(plan, orders, "skim_contracts", mine.id, "govt_novara")
+		if not quiet and plan.relevance("media_novara") < plan.required_relevance() + 4.0:
+			_try(plan, orders, "media_novara", "cultivate")
+	if stage in ["paper_walls", "finale"] and exposure >= WALK.finale_exposure - 4.0:
+		return orders
+	orders.append_array(_operative(run, plan))
 	return orders
 
 ## A winning finale response when one survives; otherwise the best projected relevance.

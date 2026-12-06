@@ -65,6 +65,10 @@ static func finale_pending(run: SimulationRun) -> bool:
 	return enabled(run) and not is_won(run)
 
 ## The person who plays a story character, if they are still in post.
+## What the story calls its finale ("Vote", "Edition night"), from plot.finale.label.
+static func finale_label(run: SimulationRun) -> String:
+	return str(run.scenario.plot.get("finale", {}).get("label", "Vote"))
+
 static func character(run: SimulationRun, cid: String) -> Dictionary:
 	for person: Dictionary in run.state.people.values():
 		if person.get("character", "") == cid and person.status != CovertLayer.GONE:
@@ -165,9 +169,9 @@ static func evening(run: SimulationRun) -> void:
 	var vote := vote_day(run)
 	if day == vote - int(run.scenario.plot.finale.get("notice", 3)):
 		var where: String = run.scenario.plot.finale.institution
-		var stake := " %s relevance is %.1f; the vote needs at least %.1f. Below that, the night ends the network, so spend these days building influence there." % [
+		var stake := " %s relevance is %.1f; the night needs at least %.1f. Below that, it ends the network, so spend these days building influence there." % [
 			run.institution_name(where), run.relevance(where), run.required_relevance()]
-		_record(run, "The vote is coming", run.scenario.plot.finale.get("warning", "The finale begins in a few days.") + stake)
+		_record(run, "%s is coming" % finale_label(run), run.scenario.plot.finale.get("warning", "The finale begins in a few days.") + stake)
 	if (plot.finale_day < 0 and day >= vote) or (plot.retry_day > 0 and day >= plot.retry_day):
 		_open_finale(run)
 	_run_events(run)

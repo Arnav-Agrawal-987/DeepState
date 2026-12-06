@@ -352,10 +352,7 @@ func advance_day() -> bool:
 		var key: String = state.orders[id]
 		var operation: Dictionary = scenario.operations[key]
 		apply_effects(_order_effects(id, operation) if brains else operation.get("effects", {}), id)
-		var extra := Fieldwork.benefit(state.order_fieldwork.get(id, {}), "cash")
-		if extra > 0:
-			change_currency("cash", extra)
-			report("Balanced counterfoils brought in an extra $%d." % int(extra))
+		Fieldwork.settle_order(self, id)
 		if id != NETWORK:
 			targeted[id] = key
 			CovertLayer.on_operation(self, id, key)

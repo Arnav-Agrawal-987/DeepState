@@ -34,7 +34,7 @@ Per-person state:
 | `hold` | 0–100 | How securely an asset is held. It decays daily. Below 15 the asset lapses back to neutral. |
 | `heat` | 0–100 | Suspicion attached to this person. Audits catch assets in proportion to it. |
 | `leverage` | money, ideology, coercion, ego | How the asset was recruited |
-| `secrets` | 0–2 hidden secrets | Generated at roster creation. Chance per person 0.55; a second secret 0.2. |
+| `secrets` | 1–2 initial secrets | Each generated official draws from the common pool. Story dossiers can supply their own leads. Successful digs can uncover each remaining common kind once. |
 
 A person who is removed (leaked, caught or exfiltrated) is replaced after 3 days by a new person of
 the same rank, drawn with the same rules.
@@ -71,6 +71,7 @@ p = base + trait_weight × trait − loyalty_weight × loyalty − 0.5 × resist
 | `persuade` (ideology) | 20 / 15 | 0.10 | ideology (0.55) | 0.30 | asset, hold 80 | heat +5 | ideology 0.4 (0.6) |
 | `coerce` (coercion) | 0 / 15, needs a known secret on the person | 0.30 + 0.08 × severity | fear (0.50) | 0.25 | asset, hold 70 | heat +25, exposure +4, secret burned | coercion 1.2 (1.8) |
 | `flatter` (ego) | 50 / 10 | 0.15 | ambition (0.55) | 0.30 | asset, hold 45 | heat +8 | ego 0.6 (0.9) |
+| `intimidate` (coercion) | 0 / 12, no secret required | 0.12 | fear (0.45) | 0.35 | asset, hold 30 | heat +20, exposure +5 | coercion 1.4 (2.1) |
 | `dig` | 40 / 10 | 0.40, +0.20 with an asset in the same institution | – | – | reveals one hidden secret | nothing found | coercion 0.3 |
 | `handle` (asset only) | 30 / 5 | always | – | – | hold +20, heat −5 | – | none |
 | `exfiltrate` (asset only) | 150 / 10 | always | – | – | person removed; no penalty | – | none |
@@ -79,11 +80,13 @@ p = base + trait_weight × trait − loyalty_weight × loyalty − 0.5 × resist
 A successful recruit raises the person's heat by 5 and gives +2 × rank influence at their institution
 at once.
 
+Killing an asset costs $90 and 12 bandwidth, removes the source, and publishes a death notice. Exposure falls by 14 and tension rises by 6. At their institution influence falls by 8 and stress rises by 8. The order can be cancelled before advancing the day.
+
 ### 2.1 Secrets
 
 | Field | Range |
 | --- | --- |
-| `kind` | affair, debts, embezzlement, foreign_contact, abuse_of_office |
+| `kind` | A key from `covert.secret_kinds`. `common_secrets` lists the kinds available to every official. |
 | `severity` | 1–3 |
 | `known` | Whether the player has found it |
 | `expires` | 25 days after discovery. A stale secret has no use. |
@@ -150,6 +153,20 @@ cost the player assets.
 An asset of rank 2 or more shows the player that institution's true vigilance, method resistance
 and suspicion (rounded). Without one, the player has only the public estimate.
 
+### 2.5 Handling a file personally (fieldwork)
+
+A queued verb, order or play stage may have a sheet (`content/fieldwork.json`, `src/fieldwork/`).
+The director handles at most two new sheets a day (`Fieldwork.DAILY_ATTENTION`). Sheets are built
+from the run, and their verdict is honoured by the engine:
+
+- `_chance` returns `Fieldwork.forced_chance(order)`: 1.0 for `certain`, 0.0 for `refused`.
+- `_resolve_verb` calls `Fieldwork.settle_verb` (botched heat and exposure, the envelope's cash)
+  and, for a dig, reveals the secret the intercept named (`Fieldwork.dig_lead`).
+- `play_risk` multiplies by `Fieldwork.stage_factor(play)`: 0 when certain, `fail_risk` when botched.
+- `_advance_plays` calls `Fieldwork.play_intel` so a read wiretap intercept confirms its secret.
+- Settlement calls `Fieldwork.settle_order` for institutional and network orders (ledger cash,
+  mole hunt exposure and heat).
+
 ## 3. Plays: operations that take several days
 
 A play runs in **stages**. Each stage lasts some days and costs cash when it starts. A running play
@@ -170,7 +187,7 @@ the play's effects apply, clamped like every other effect.
 | Plant a story | asset in media | sourcing (1, 40, 0.03), drafting (2, 60, 0.05) | 4 | exposure −12; target institution stress +14 | 6 |
 | Skim contracts | asset rank ≥ 2 in government | arrange (2, 50, 0.05), divert (2, 0, 0.08), launder (1, 60, 0.06) | 6 | cash +900 | 12 |
 | Wiretap | asset in intelligence | install (2, 100, 0.05), listen (3, 0, 0.04) | 5 | reveals every hidden secret in the target institution | 8 |
-| Stir unrest | none (network) | organise (2, 150, 0.04), march (1, 100, 0.07) | 6 | tension +35 (brings the crisis forward, at a time you choose) | 10 |
+| Fund riots (`stir_unrest`) | none (network) | appropriation (2, 150, 0.04), night edition (1, 100, 0.07) | 6 | tension +35 (brings the crisis forward, at a time you choose) | 10 |
 
 ## 4. Calendar
 
