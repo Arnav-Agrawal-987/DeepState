@@ -1,0 +1,73 @@
+{
+  "rows": {
+    "on/financier": {
+      "mode": "on",
+      "bot": "financier",
+      "n": 200,
+      "mean_days": 34.585,
+      "ci95": 2.879302138753617,
+      "median_days": 25.5,
+      "lost_by_30": 0.59,
+      "reached_cap": 0.0,
+      "mean_crises": 2.76,
+      "adaptation_early": 5.214707317073171,
+      "adaptation_late": 1.139451219512195,
+      "adaptation_index": 0.781492776060205,
+      "max_op_share": 0.6841290087463557,
+      "top_op": "cultivate",
+      "brain_actions": {
+        "audit": 2703,
+        "distance": 2475,
+        "harden": 1033,
+        "hold": 3241,
+        "recover": 11168,
+        "rely": 1841,
+        "vigilance_down": 965,
+        "vigilance_up": 2344,
+        "warn": 1415,
+        "lock_treasury": 483
+      },
+      "in_band": true
+    },
+    "static/financier": {
+      "mode": "static",
+      "bot": "financier",
+      "n": 200,
+      "mean_days": 80.41,
+      "ci95": 1.5296855443268766,
+      "median_days": 81.0,
+      "lost_by_30": 0.0,
+      "reached_cap": 0.0,
+      "mean_crises": 9.425,
+      "adaptation_early": 7.353105,
+      "adaptation_late": 5.100345,
+      "adaptation_index": 0.30636853410906006,
+      "max_op_share": 0.6793526587231016,
+      "top_op": "cultivate",
+      "brain_actions": {
+        "audit": 5037,
+        "distance": 5835,
+        "harden": 2935,
+        "hold": 10453,
+        "lock_treasury": 1239,
+        "recover": 24388,
+        "rely": 4910,
+        "vigilance_down": 2259,
+        "vigilance_up": 3613,
+        "warn": 3659
+      },
+      "in_band": false
+    }
+  },
+  "ladder": [],
+  "ablation": [
+    {
+      "bot": "financier",
+      "static_days": 80.41,
+      "on_days": 34.585,
+      "change": -0.5698918045019277,
+      "p": 1.6354256246439543e-55
+    }
+  ],
+  "days_cap": 120
+}

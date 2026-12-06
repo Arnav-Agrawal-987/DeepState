@@ -1,0 +1,181 @@
+{
+  "rows": {
+    "on/idle": {
+      "mode": "on",
+      "bot": "idle",
+      "n": 60,
+      "mean_days": 15.0,
+      "ci95": 0.0,
+      "median_days": 15.0,
+      "lost_by_30": 1.0,
+      "reached_cap": 0.0,
+      "mean_crises": 0.0,
+      "adaptation_early": null,
+      "adaptation_late": null,
+      "adaptation_index": null,
+      "max_op_share": 0.0,
+      "top_op": null,
+      "brain_actions": {
+        "distance": 367,
+        "harden": 282,
+        "hold": 366,
+        "recover": 1321,
+        "rely": 390,
+        "vigilance_down": 124,
+        "vigilance_up": 304,
+        "warn": 306,
+        "lock_treasury": 127,
+        "audit": 13
+      },
+      "in_band": true
+    },
+    "on/random": {
+      "mode": "on",
+      "bot": "random",
+      "n": 60,
+      "mean_days": 22.683333333333334,
+      "ci95": 1.491885544652387,
+      "median_days": 21.0,
+      "lost_by_30": 0.8833333333333333,
+      "reached_cap": 0.0,
+      "mean_crises": 0.11666666666666667,
+      "adaptation_early": 10.331310344827587,
+      "adaptation_late": 6.708775862068965,
+      "adaptation_index": 0.3506364983578544,
+      "max_op_share": 0.2978796169630643,
+      "top_op": "cultivate",
+      "brain_actions": {
+        "audit": 299,
+        "distance": 468,
+        "harden": 230,
+        "hold": 536,
+        "lock_treasury": 146,
+        "recover": 2169,
+        "rely": 449,
+        "vigilance_down": 192,
+        "vigilance_up": 597,
+        "warn": 358
+      },
+      "in_band": true
+    },
+    "on/rotator": {
+      "mode": "on",
+      "bot": "rotator",
+      "n": 60,
+      "mean_days": 40.016666666666666,
+      "ci95": 3.645897561920118,
+      "median_days": 41.0,
+      "lost_by_30": 0.4166666666666667,
+      "reached_cap": 0.0,
+      "mean_crises": 3.816666666666667,
+      "adaptation_early": 6.440368421052631,
+      "adaptation_late": 3.371210526315789,
+      "adaptation_index": 0.47655005025864816,
+      "max_op_share": 0.9704811969268096,
+      "top_op": "cultivate",
+      "brain_actions": {
+        "audit": 1263,
+        "distance": 656,
+        "harden": 446,
+        "hold": 598,
+        "lock_treasury": 170,
+        "recover": 4580,
+        "rely": 502,
+        "vigilance_down": 198,
+        "vigilance_up": 795,
+        "warn": 396
+      },
+      "in_band": true
+    },
+    "on/reader": {
+      "mode": "on",
+      "bot": "reader",
+      "n": 60,
+      "mean_days": 41.31666666666667,
+      "ci95": 2.4119964755606005,
+      "median_days": 42.5,
+      "lost_by_30": 0.2,
+      "reached_cap": 0.0,
+      "mean_crises": 3.816666666666667,
+      "adaptation_early": 5.638333333333334,
+      "adaptation_late": 0.83825,
+      "adaptation_index": 0.8513301803133313,
+      "max_op_share": 0.8222393228164678,
+      "top_op": "cultivate",
+      "brain_actions": {
+        "audit": 1255,
+        "distance": 716,
+        "harden": 452,
+        "hold": 550,
+        "lock_treasury": 176,
+        "recover": 4697,
+        "rely": 534,
+        "vigilance_down": 217,
+        "vigilance_up": 841,
+        "warn": 478
+      },
+      "in_band": false
+    },
+    "on/best_response": {
+      "mode": "on",
+      "bot": "best_response",
+      "n": 60,
+      "mean_days": 53.93333333333333,
+      "ci95": 2.368124265075615,
+      "median_days": 56.0,
+      "lost_by_30": 0.0,
+      "reached_cap": 0.0,
+      "mean_crises": 6.366666666666666,
+      "adaptation_early": 6.533183333333333,
+      "adaptation_late": 4.625066666666667,
+      "adaptation_index": 0.29206537905207,
+      "max_op_share": 0.7817403708987162,
+      "top_op": "cultivate",
+      "brain_actions": {
+        "audit": 1973,
+        "distance": 886,
+        "harden": 380,
+        "hold": 906,
+        "lock_treasury": 193,
+        "recover": 6494,
+        "rely": 518,
+        "vigilance_down": 256,
+        "vigilance_up": 893,
+        "warn": 445
+      },
+      "in_band": false
+    }
+  },
+  "ladder": [
+    {
+      "mode": "on",
+      "lower": "idle",
+      "upper": "random",
+      "delta": 7.683333333333334,
+      "p": 1.4555594461472396e-22
+    },
+    {
+      "mode": "on",
+      "lower": "random",
+      "upper": "rotator",
+      "delta": 17.333333333333332,
+      "p": 1.0924792240399626e-12
+    },
+    {
+      "mode": "on",
+      "lower": "rotator",
+      "upper": "reader",
+      "delta": 1.3000000000000043,
+      "p": 0.31747407949329176
+    },
+    {
+      "mode": "on",
+      "lower": "reader",
+      "upper": "best_response",
+      "delta": 12.61666666666666,
+      "p": 5.009886711013839e-09
+    }
+  ],
+  "ablation": [],
+  "days_cap": 120
+}

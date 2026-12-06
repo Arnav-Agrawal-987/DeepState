@@ -1,0 +1,153 @@
+{
+  "rows": {
+    "on/montecarlo": {
+      "mode": "on",
+      "bot": "montecarlo",
+      "n": 30,
+      "mean_days": 58.63333333333333,
+      "ci95": 4.149265320188384,
+      "median_days": 58.5,
+      "lost_by_30": 0.0,
+      "reached_cap": 0.0,
+      "mean_crises": 6.8,
+      "adaptation_early": 7.547466666666667,
+      "adaptation_late": 3.8816333333333333,
+      "adaptation_index": 0.48570381231671556,
+      "max_op_share": 0.5812438944969065,
+      "top_op": "cultivate",
+      "brain_actions": {
+        "audit": 1024,
+        "distance": 484,
+        "harden": 306,
+        "hold": 528,
+        "lock_treasury": 121,
+        "recover": 3282,
+        "rely": 369,
+        "vigilance_down": 149,
+        "vigilance_up": 507,
+        "warn": 266
+      },
+      "in_band": false
+    },
+    "static/montecarlo": {
+      "mode": "static",
+      "bot": "montecarlo",
+      "n": 30,
+      "mean_days": 77.7,
+      "ci95": 2.756122647121679,
+      "median_days": 77.0,
+      "lost_by_30": 0.0,
+      "reached_cap": 0.0,
+      "mean_crises": 10.266666666666667,
+      "adaptation_early": 7.972533333333334,
+      "adaptation_late": 5.454666666666666,
+      "adaptation_index": 0.3158176405659432,
+      "max_op_share": 0.5816326530612245,
+      "top_op": "cultivate",
+      "brain_actions": {
+        "audit": 1138,
+        "distance": 790,
+        "harden": 476,
+        "hold": 801,
+        "lock_treasury": 170,
+        "recover": 4266,
+        "rely": 599,
+        "vigilance_down": 155,
+        "vigilance_up": 440,
+        "warn": 489
+      },
+      "in_band": false
+    },
+    "on/planner": {
+      "mode": "on",
+      "bot": "planner",
+      "n": 30,
+      "mean_days": 55.13333333333333,
+      "ci95": 5.363758412392696,
+      "median_days": 55.5,
+      "lost_by_30": 0.03333333333333333,
+      "reached_cap": 0.0,
+      "mean_crises": 6.133333333333334,
+      "adaptation_early": 7.531233333333334,
+      "adaptation_late": 3.2567333333333335,
+      "adaptation_index": 0.5675697207628676,
+      "max_op_share": 0.542808703023453,
+      "top_op": "cultivate",
+      "brain_actions": {
+        "audit": 1059,
+        "distance": 522,
+        "harden": 250,
+        "hold": 518,
+        "recover": 2970,
+        "rely": 335,
+        "vigilance_down": 140,
+        "vigilance_up": 462,
+        "warn": 268,
+        "lock_treasury": 92
+      },
+      "in_band": false
+    },
+    "static/planner": {
+      "mode": "static",
+      "bot": "planner",
+      "n": 30,
+      "mean_days": 77.86666666666666,
+      "ci95": 2.94147651301661,
+      "median_days": 79.0,
+      "lost_by_30": 0.0,
+      "reached_cap": 0.0,
+      "mean_crises": 10.166666666666666,
+      "adaptation_early": 8.213799999999999,
+      "adaptation_late": 5.050866666666667,
+      "adaptation_index": 0.38507552330630557,
+      "max_op_share": 0.5488249594813615,
+      "top_op": "cultivate",
+      "brain_actions": {
+        "audit": 1191,
+        "distance": 861,
+        "harden": 401,
+        "hold": 832,
+        "lock_treasury": 130,
+        "recover": 4311,
+        "rely": 603,
+        "vigilance_down": 153,
+        "vigilance_up": 413,
+        "warn": 449
+      },
+      "in_band": true
+    }
+  },
+  "ladder": [
+    {
+      "mode": "on",
+      "lower": "planner",
+      "upper": "montecarlo",
+      "delta": 3.5,
+      "p": 0.3512485590283232
+    },
+    {
+      "mode": "static",
+      "lower": "planner",
+      "upper": "montecarlo",
+      "delta": -0.1666666666666572,
+      "p": 0.8357267077507828
+    }
+  ],
+  "ablation": [
+    {
+      "bot": "planner",
+      "static_days": 77.86666666666666,
+      "on_days": 55.13333333333333,
+      "change": -0.29195205479452047,
+      "p": 7.59353029103084e-08
+    },
+    {
+      "bot": "montecarlo",
+      "static_days": 77.7,
+      "on_days": 58.63333333333333,
+      "change": -0.24538824538824544,
+      "p": 2.6060718085713236e-08
+    }
+  ],
+  "days_cap": 120
+}

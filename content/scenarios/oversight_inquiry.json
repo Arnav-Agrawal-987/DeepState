@@ -1,0 +1,272 @@
+{
+  "id": "oversight_inquiry",
+  "title": "The Oversight Inquiry",
+  "description": "A short case in the Republic of Novara.",
+  "opening_article": {"title": "Oversight committee sets hearing date", "body": "The committee will meet on day eight to review surveillance oversight. Its vote will determine how the inquiry proceeds."},
+  "intro": "A bureau analyst has given you a surveillance report. The oversight committee votes on day 8. Contact the Security Bureau to decide where the report goes.",
+  "hearing": {
+    "day": 8,
+    "crisis": "oversight_vote",
+    "institution": "committee",
+    "briefing": "A leaked report puts Novara's surveillance bureau under scrutiny. The committee wants evidence it can defend, the Ledger wants a source it can trust, and the bureau wants the leak contained. Build a position that can survive the vote."
+  },
+  "include_shared_operations": false,
+  "currencies": {
+    "cash": {"initial": 100, "max": 300},
+    "bandwidth": {"initial": 50, "max": 50},
+    "exposure": {"initial": 0, "max": 100}
+  },
+  "tuning": {
+    "daily_cash": 0,
+    "daily_bandwidth": 25,
+    "starting_relevance_required": 35
+  },
+  "institutions": [
+    {"id": "bureau", "title": "Security Bureau", "type": 3, "capacity": 60, "strength": 85, "stress": 11, "influence": 27},
+    {"id": "committee", "title": "Oversight Committee", "type": 2, "capacity": 55, "strength": 85, "stress": 12, "influence": 28},
+    {"id": "ledger", "title": "The Novara Ledger", "type": 1, "capacity": 45, "strength": 65, "stress": 14, "influence": 33}
+  ],
+  "dependencies": {
+    "bureau": {"committee": 0.6, "ledger": 0.35},
+    "committee": {"ledger": 0.7, "bureau": 0.5},
+    "ledger": {"bureau": 0.6}
+  },
+  "facts": {
+    "window_closed": "The report already has a destination or the committee's intake has closed.",
+    "published": "The Ledger has published the report.",
+    "private_copy": "The committee has received the report in private.",
+    "withheld": "The report has stayed with the source.",
+    "source_questioned": "The bureau has begun interviewing the analyst's colleagues.",
+    "corroborated": "The Ledger has found a second source.",
+    "source_shielded": "Independent counsel is representing the analyst.",
+    "publication_settled": "You have agreed to pursue a closed audit instead of taking the published report to the hearing.",
+    "private_offer": "The committee clerk has proposed a closed audit.",
+    "audit_backed": "The audit has a second sponsor.",
+    "source_willing": "The analyst has offered to testify under seal.",
+    "sealed_testimony": "The clerk has accepted protected testimony."
+  },
+  "operations": {
+    "stand_down": {
+      "scope": "network",
+      "title": "Reduce the network's footprint",
+      "description": "Spend bandwidth winding down visible work. Exposure falls tomorrow; the bureau keeps any evidence it already has.",
+      "cost": {"bandwidth": 30},
+      "effects": {"global": {"exposure": -9}}
+    },
+    "reserve_support": {
+      "scope": "network",
+      "title": "Hire temporary support",
+      "description": "Pay cash for 25 extra bandwidth tomorrow, up to your normal limit.",
+      "cost": {"cash": 55},
+      "effects": {"global": {"bandwidth": 25}}
+    },
+    "share_with_ledger": {
+      "article": {"title": "Surveillance report reaches the press", "body": "The Ledger has received a surveillance report ahead of the oversight vote. Its account places the bureau's work at the centre of the coming hearing."},
+      "target": "bureau",
+      "title": "Give the report to the Ledger",
+      "description": "Publication makes the report impossible to ignore. The bureau may try to identify the source.",
+      "last_day": 3,
+      "requires_facts": {"window_closed": false},
+      "cost": {"bandwidth": 20},
+      "effects": {"facts": ["window_closed", "published"], "global": {"exposure": 14}, "institutions": {
+        "bureau": {"stress": 18}, "ledger": {"influence": 12, "stress": 7}
+      }}
+    },
+    "share_with_clerk": {
+      "target": "bureau",
+      "title": "Give the clerk a private copy",
+      "description": "The committee can negotiate an audit. The Ledger will have little say in what becomes public.",
+      "last_day": 3,
+      "requires_facts": {"window_closed": false},
+      "cost": {"bandwidth": 20},
+      "effects": {"facts": ["window_closed", "private_copy"], "global": {"exposure": 4}, "institutions": {
+        "committee": {"influence": 12}, "bureau": {"influence": 3}
+      }}
+    },
+    "keep_report_private": {
+      "target": "bureau",
+      "title": "Keep the report with the source",
+      "description": "Protect the relationship and wait for the analyst to decide whether to testify. The committee may move without you.",
+      "last_day": 3,
+      "requires_facts": {"window_closed": false},
+      "cost": {"bandwidth": 15},
+      "effects": {"facts": ["window_closed", "withheld"], "institutions": {
+        "bureau": {"influence": 15}, "committee": {"influence": -5}
+      }}
+    },
+    "corroborate": {
+      "target": "ledger",
+      "title": "Ask the Ledger to corroborate",
+      "description": "The editor will commit a second reporter. Independent confirmation gives the committee a record it can use.",
+      "requires_facts": {"published": true, "corroborated": false},
+      "cost": {"bandwidth": 20},
+      "effects": {"facts": ["corroborated"], "global": {"exposure": 4},
+        "target": {"influence": 7}, "institutions": {"committee": {"influence": 5}}}
+    },
+    "find_counsel": {
+      "target": "bureau",
+      "title": "Put the analyst in touch with counsel",
+      "description": "Independent counsel can limit the damage once the bureau starts asking questions.",
+      "requires_facts": {"source_questioned": true, "source_shielded": false, "publication_settled": false},
+      "cost": {"cash": 35, "bandwidth": 15},
+      "effects": {"facts": ["source_shielded"], "global": {"exposure": -15}, "target": {"influence": 5}}
+    },
+    "pivot_to_audit": {
+      "target": "bureau",
+      "title": "Offer the bureau a closed audit",
+      "description": "Give up the public hearing route. The bureau eases its scrutiny and the clerk will consider an audit, but the Ledger loses faith in your backing.",
+      "last_day": 6,
+      "requires_facts": {"source_questioned": true, "source_shielded": false, "publication_settled": false},
+      "cost": {"bandwidth": 15},
+      "effects": {"facts": ["publication_settled", "private_offer"], "global": {"exposure": -17},
+        "target": {"influence": 8}, "institutions": {"committee": {"influence": 5}, "ledger": {"influence": -5}},
+        "dependencies": {"committee": {"ledger": -0.08, "bureau": 0.1}}}
+    },
+    "sponsor_audit": {
+      "target": "committee",
+      "title": "Bring in a second audit sponsor",
+      "description": "Two sponsors can hold the closed audit together. They will keep the scope narrow to secure agreement.",
+      "requires_facts": {"private_offer": true, "audit_backed": false},
+      "cost": {"bandwidth": 20},
+      "effects": {"facts": ["audit_backed"], "target": {"influence": 9},
+        "institutions": {"ledger": {"influence": -5}}}
+    },
+    "register_testimony": {
+      "target": "committee",
+      "title": "Register testimony under seal",
+      "description": "The speaker's identity stays off the record. Their testimony can support protections for other bureau staff.",
+      "requires_facts": {"source_willing": true, "sealed_testimony": false},
+      "cost": {"bandwidth": 20},
+      "effects": {"facts": ["sealed_testimony"], "global": {"exposure": 3}, "target": {"influence": 8}}
+    }
+  },
+  "reactions": [
+    {
+      "id": "committee_sets_deadline", "sender": "committee",
+      "from_day": 2,
+      "headline": "The clerk sets an intake deadline. Send the report by the end of day 3 if you want it considered before the hearing."
+    },
+    {
+      "id": "intake_closes", "sender": "committee",
+      "from_day": 4,
+      "requires_facts": {"window_closed": false},
+      "headline": "The clerk closes intake without your report. The bureau's account is now the only one in the file.",
+      "effects": {"facts": ["window_closed"], "institutions": {"committee": {"influence": -5}}}
+    },
+    {
+      "id": "ledger_names_second_source", "sender": "ledger",
+      "days_since_facts": {"corroborated": 1},
+      "headline": "A second source confirms the report. The Ledger will now stand behind it at the hearing."
+    },
+    {
+      "id": "clerk_offers_audit", "sender": "committee",
+      "days_since_facts": {"private_copy": 1},
+      "headline": "The clerk offers a confidential audit. Find another committee sponsor or the chair can drop it at the vote.",
+      "effects": {"facts": ["private_offer"]}
+    },
+    {
+      "id": "ledger_steps_back", "sender": "committee",
+      "requires_facts": {"publication_settled": true},
+      "headline": "The clerk accepts the closed-audit proposal, but it still needs a second sponsor. The Ledger will leave its story online and decline to back you at the hearing."
+    },
+    {
+      "id": "analyst_offers_testimony", "sender": "bureau",
+      "days_since_facts": {"withheld": 2},
+      "headline": "Because the report stayed private, the analyst agrees to testify if the clerk can accept it under seal.",
+      "effects": {"facts": ["source_willing"]}
+    },
+    {
+      "id": "hearing_reminder", "sender": "committee",
+      "from_day": 7,
+      "headline": "Tomorrow the committee votes. Today is your last chance to secure a sponsor, corroboration, or protected testimony."
+    }
+  ],
+  "public_signals": {
+    "surveillance_report_published": {
+      "public_fact": "published",
+      "confidence": 0.8,
+      "legacy_handled_fact": "source_questioned"
+    }
+  },
+  "institution_policies": {
+    "bureau": {
+      "budget": 45,
+      "responses": {
+        "interview_colleagues": {
+          "signal": "surveillance_report_published",
+          "after_days": 2,
+          "cost": 32,
+          "weights": {"base": -0.2, "pressure": 2, "time_remaining": 0.24, "confidence": 0.65, "cost_fraction": -0.4},
+          "headline": "The bureau has time to interview the analyst's colleagues before the hearing. It limits contact with the Ledger. The analyst asks for counsel.",
+          "effects": {"facts": ["source_questioned"], "global": {"exposure": 10}, "target": {"influence": -9},
+            "dependencies": {"committee": {"ledger": 0.12}, "bureau": {"ledger": -0.15}}}
+        },
+        "offer_records": {
+          "signal": "surveillance_report_published",
+          "after_days": 2,
+          "cost": 20,
+          "weights": {"base": 1.58, "confidence": 0.3, "time_remaining": -0.14, "cost_fraction": -0.4},
+          "headline": "With the hearing close, the bureau offers its own records to the committee. The clerk can now compare them with the Ledger's report.",
+          "effects": {"global": {"exposure": 1}, "target": {"stress": -7}, "institutions": {"committee": {"influence": 2}},
+            "dependencies": {"committee": {"bureau": 0.12}}}
+        },
+        "issue_statement": {
+      "article": {"title": "Bureau disputes surveillance report", "body": "In a short public statement, the Security Bureau disputed the published report. It said it would address the matter at the hearing."},
+          "signal": "surveillance_report_published",
+          "after_days": 2,
+          "cost": 8,
+          "weights": {"base": 0.55, "pressure": 0.3, "cost_fraction": -0.2},
+          "headline": "The bureau issues a short statement disputing the report and promises to address it at the hearing.",
+          "effects": {"target": {"stress": -2}, "institutions": {"ledger": {"stress": 3}}}
+        }
+      }
+    }
+  },
+  "fallback_crisis": "oversight_vote",
+  "fallback_response": {
+    "id": "let_vote_proceed",
+    "title": "Let the vote proceed without you",
+    "description": "Protect the people you can still reach and let the bureau's account stand.",
+    "effects": {"target": {"influence": -6}, "global": {"exposure": -5}},
+    "outcome": "bureau_report_stands"
+  },
+  "crises": [
+    {
+      "id": "oversight_vote",
+      "title": "The Oversight Vote",
+      "description": "The chair is about to close the hearing. What enters the record depends on which institutions are willing to back you.",
+      "choices": [
+        {
+          "id": "public_record",
+          "title": "Put the corroborated report on the record",
+          "description": "The Ledger backs the evidence in public. The committee opens an inquiry, and your source's prospects depend on what you did when the bureau started asking questions.",
+          "requires_facts": {"corroborated": true, "publication_settled": false},
+          "effects": {"target": {"influence": 10}, "institutions": {"ledger": {"influence": 5}}, "global": {"exposure": 2}},
+          "outcome": "open_inquiry"
+        },
+        {
+          "id": "closed_audit",
+          "title": "Approve the closed audit",
+          "description": "Your sponsors carry the vote. The audit has access to bureau records, but its scope and findings stay private.",
+          "requires_facts": {"audit_backed": true},
+          "effects": {"target": {"influence": 8}, "institutions": {"ledger": {"influence": -4}}},
+          "outcome": "private_audit"
+        },
+        {
+          "id": "sealed_record",
+          "title": "Move to protect staff who testify",
+          "description": "The sealed testimony gives the committee grounds to protect witnesses. The wider surveillance program remains in place.",
+          "requires_facts": {"sealed_testimony": true},
+          "effects": {"target": {"influence": 12}, "institutions": {"bureau": {"influence": 5}}, "global": {"exposure": 8}},
+          "outcome": "witness_protection"
+        }
+      ]
+    }
+  ],
+  "outcomes": {
+    "open_inquiry": {"title": "A Public Inquiry", "description": "The report enters the public record. The bureau must answer the committee in open session."},
+    "private_audit": {"title": "A Closed Audit", "description": "The committee gets access to bureau files. The public sees only a notice that a review is underway."},
+    "witness_protection": {"title": "Protection for Witnesses", "description": "Bureau staff gain a protected channel to the committee. The program itself continues."},
+    "bureau_report_stands": {"title": "The Bureau's Account Stands", "description": "The committee closes the hearing without commissioning a review."}
+  }
+}

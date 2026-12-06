@@ -1,0 +1,142 @@
+{
+  "base/drainer": {
+    "days": 14.0,
+    "crises": 0.0,
+    "n": 40
+  },
+  "base/financier": {
+    "days": 30.9,
+    "crises": 2.075,
+    "n": 40
+  },
+  "base/spammer": {
+    "days": 33.3,
+    "crises": 2.875,
+    "n": 40
+  },
+  "base/turtle": {
+    "days": 35.0,
+    "crises": 2.85,
+    "n": 40
+  },
+  "base/rotator": {
+    "days": 44.975,
+    "crises": 5.075,
+    "n": 40
+  },
+  "base/reader": {
+    "days": 44.55,
+    "crises": 4.65,
+    "n": 40
+  },
+  "base/best_response": {
+    "days": 83.5,
+    "crises": 11.65,
+    "n": 40
+  },
+  "quiet/drainer": {
+    "days": 14.0,
+    "crises": 0.0,
+    "n": 40
+  },
+  "quiet/financier": {
+    "days": 35.05,
+    "crises": 2.775,
+    "n": 40
+  },
+  "quiet/spammer": {
+    "days": 41.225,
+    "crises": 4.1,
+    "n": 40
+  },
+  "quiet/turtle": {
+    "days": 41.75,
+    "crises": 3.6,
+    "n": 40
+  },
+  "quiet/rotator": {
+    "days": 55.925,
+    "crises": 6.8,
+    "n": 40
+  },
+  "quiet/reader": {
+    "days": 55.3,
+    "crises": 6.275,
+    "n": 40
+  },
+  "quiet/best_response": {
+    "days": 107.175,
+    "crises": 16.55,
+    "n": 40
+  },
+  "quiet_fB/drainer": {
+    "days": 14.0,
+    "crises": 0.0,
+    "n": 40
+  },
+  "quiet_fB/financier": {
+    "days": 43.1,
+    "crises": 3.675,
+    "n": 40
+  },
+  "quiet_fB/spammer": {
+    "days": 41.325,
+    "crises": 4.125,
+    "n": 40
+  },
+  "quiet_fB/turtle": {
+    "days": 41.75,
+    "crises": 3.6,
+    "n": 40
+  },
+  "quiet_fB/rotator": {
+    "days": 59.9,
+    "crises": 7.6,
+    "n": 40
+  },
+  "quiet_fB/reader": {
+    "days": 56.65,
+    "crises": 6.525,
+    "n": 40
+  },
+  "quiet_fB/best_response": {
+    "days": 107.875,
+    "crises": 16.75,
+    "n": 40
+  },
+  "quieter_fB/drainer": {
+    "days": 14.0,
+    "crises": 0.0,
+    "n": 40
+  },
+  "quieter_fB/financier": {
+    "days": 41.75,
+    "crises": 3.3,
+    "n": 40
+  },
+  "quieter_fB/spammer": {
+    "days": 52.175,
+    "crises": 5.775,
+    "n": 40
+  },
+  "quieter_fB/turtle": {
+    "days": 42.4,
+    "crises": 3.7,
+    "n": 40
+  },
+  "quieter_fB/rotator": {
+    "days": 58.25,
+    "crises": 7.175,
+    "n": 40
+  },
+  "quieter_fB/reader": {
+    "days": 61.625,
+    "crises": 7.45,
+    "n": 40
+  },
+  "quieter_fB/best_response": {
+    "days": 111.0,
+    "crises": 17.6,
+    "n": 40
+  }
+}

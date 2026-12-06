@@ -1,5 +1,7 @@
 ## Scene Structure Documentation
 
+> These scene trees describe the original prototype. The current main menu and operations board build their controls in code. See the [current architecture and implementation record](GAME_ARCHITECTURE.md#current-architecture).
+
 # Scene Hierarchy
 
 ## res://scenes/menu/main_menu.tscn

@@ -1,0 +1,32 @@
+{
+  "base/random": {
+    "days": 21.425,
+    "crises": 0.1875,
+    "n": 80
+  },
+  "base/financier": {
+    "days": 36.4625,
+    "crises": 2.925,
+    "n": 80
+  },
+  "fB_only/random": {
+    "days": 39.8,
+    "crises": 1.9125,
+    "n": 80
+  },
+  "fB_only/financier": {
+    "days": 39.25,
+    "crises": 3.1875,
+    "n": 80
+  },
+  "gq0_only/random": {
+    "days": 21.9375,
+    "crises": 0.225,
+    "n": 80
+  },
+  "gq0_only/financier": {
+    "days": 35.375,
+    "crises": 2.8125,
+    "n": 80
+  }
+}

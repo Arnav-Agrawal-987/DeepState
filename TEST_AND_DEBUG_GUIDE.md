@@ -62,10 +62,10 @@ The debug panel appears at the bottom of the simulation screen (bottom 10% of sc
 
 - **Test Event** - Triggers a test event on a random institution
   - Effects applied:
-    - Stress: -15 (reduce stress)
-    - Cash: +100
-    - Exposure: +10
-    - Tension: +5
+	- Stress: -15 (reduce stress)
+	- Cash: +100
+	- Exposure: +10
+	- Tension: +5
   - Tests event effect propagation
   - Verifies dashboard updates
 
@@ -167,3 +167,24 @@ DEBUG: Triggering crisis at Government
 - [ ] Add toggle to enable/disable debug panel
 - [ ] Add button to save/load test states
 - [ ] Add button to simulate full day sequence at speed
+
+## Playing and benchmarking from the command line
+
+`tools/play_cli.gd` plays a run one call at a time, saving between calls to `user://cli_play.tres` (never the game's own save). It is how the tutorial and Novara were playtested.
+
+```powershell
+godot --headless --path . --script tools/play_cli.gd -- --new=7 --scenario=tutorial
+godot --headless --path . --script tools/play_cli.gd -- --cmd="verb vida persuade; op govt cultivate; advance"
+```
+
+Commands, separated by `;`: `look`, `staff <inst>`, `op <inst|network> <operation>`, `verb <person> <verb>`, `cancel <person>`, `play <play> <person|-> [inst]`, `accept <n>`, `decline <n>`, `respond <n>`, `advance [days]`, and `hold [days]`, which advances and answers routine crises with the cheapest surviving response but stops at story decisions and the finale. Institutions can be written `govt`, `military`, `intel` or `media`; people by character id, surname or `pN` id.
+
+`tools/plot_bench.gd` plays a plot over many seeds. The `walkthrough` bot follows NOVARA_WALKTHROUGH.md in Novara and the chapter hints in the tutorial:
+
+```powershell
+godot --headless --path . --script tools/plot_bench.gd -- --scenario=tutorial --runs=60
+```
+
+`tools/verify_sound.gd` checks the audio: every cue loads, the music loops and crossfades, buttons click, the overnight news cue is right, settings save, and a tutorial run through the real board's handlers plays without errors. The audio itself comes from `python tools/make_audio.py`, which rewrites `assets/audio/` deterministically.
+
+`tools/menu_snapshots.gd` and `tools/ui_snapshots.gd -- --scenario=<id>` save screenshots of the menu and the board (they need a window).

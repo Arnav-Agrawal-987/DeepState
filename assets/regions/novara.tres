@@ -73,7 +73,7 @@ crisis_tree = [{
 "node_id": "crisis_military",
 "title": "Military Intervention",
 "description": "The armed forces have moved to 'restore order' amid institutional collapse.",
-"conditions": {"tension_threshold": 95.0, "min_military_stress": 60.0},
+"conditions": {"tension_threshold": 95.0, "min_military_stress": 30.0},
 "choices": [{
 "text": "Support the Generals",
 "description": "Align with military leadership.",

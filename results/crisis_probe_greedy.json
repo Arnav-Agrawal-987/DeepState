@@ -1,0 +1,36 @@
+{
+  "rows": {
+    "on/greedy": {
+      "mode": "on",
+      "bot": "greedy",
+      "n": 24,
+      "mean_days": 60.416666666666664,
+      "ci95": 4.88565775416384,
+      "median_days": 61.5,
+      "lost_by_30": 0.041666666666666664,
+      "reached_cap": 0.0,
+      "mean_crises": 6.833333333333333,
+      "adaptation_early": 7.4629166666666675,
+      "adaptation_late": 3.596041666666667,
+      "adaptation_index": 0.5181452738540562,
+      "max_op_share": 0.5013123359580053,
+      "top_op": "cultivate",
+      "brain_actions": {
+        "audit": 809,
+        "distance": 439,
+        "harden": 268,
+        "hold": 475,
+        "lock_treasury": 110,
+        "recover": 2537,
+        "rely": 325,
+        "vigilance_down": 139,
+        "vigilance_up": 426,
+        "warn": 272
+      },
+      "in_band": true
+    }
+  },
+  "ladder": [],
+  "ablation": [],
+  "days_cap": 120
+}

@@ -1,0 +1,242 @@
+{
+  "t7.0_r1.51/random": {
+    "days": 42.425,
+    "crises": 2.775,
+    "n": 40
+  },
+  "t7.0_r1.51/drainer": {
+    "days": 13.0,
+    "crises": 0.0,
+    "n": 40
+  },
+  "t7.0_r1.51/financier": {
+    "days": 38.125,
+    "crises": 3.05,
+    "n": 40
+  },
+  "t7.0_r1.51/spammer": {
+    "days": 42.3,
+    "crises": 4.525,
+    "n": 40
+  },
+  "t7.0_r1.51/turtle": {
+    "days": 42.075,
+    "crises": 4.175,
+    "n": 40
+  },
+  "t7.0_r1.51/rotator": {
+    "days": 54.125,
+    "crises": 6.925,
+    "n": 40
+  },
+  "t7.0_r1.51/reader": {
+    "days": 54.575,
+    "crises": 6.6,
+    "n": 40
+  },
+  "t7.0_r1.51/best_response": {
+    "days": 108.55,
+    "crises": 17.425,
+    "n": 40
+  },
+  "t7.0_r2.2/random": {
+    "days": 41.45,
+    "crises": 2.625,
+    "n": 40
+  },
+  "t7.0_r2.2/drainer": {
+    "days": 13.0,
+    "crises": 0.0,
+    "n": 40
+  },
+  "t7.0_r2.2/financier": {
+    "days": 36.2,
+    "crises": 2.75,
+    "n": 40
+  },
+  "t7.0_r2.2/spammer": {
+    "days": 40.55,
+    "crises": 4.2,
+    "n": 40
+  },
+  "t7.0_r2.2/turtle": {
+    "days": 39.75,
+    "crises": 3.8,
+    "n": 40
+  },
+  "t7.0_r2.2/rotator": {
+    "days": 48.75,
+    "crises": 5.875,
+    "n": 40
+  },
+  "t7.0_r2.2/reader": {
+    "days": 49.7,
+    "crises": 5.675,
+    "n": 40
+  },
+  "t7.0_r2.2/best_response": {
+    "days": 95.425,
+    "crises": 14.675,
+    "n": 40
+  },
+  "t7.6_r1.51/random": {
+    "days": 41.825,
+    "crises": 3.05,
+    "n": 40
+  },
+  "t7.6_r1.51/drainer": {
+    "days": 12.0,
+    "crises": 0.0,
+    "n": 40
+  },
+  "t7.6_r1.51/financier": {
+    "days": 36.225,
+    "crises": 3.075,
+    "n": 40
+  },
+  "t7.6_r1.51/spammer": {
+    "days": 42.775,
+    "crises": 5.225,
+    "n": 40
+  },
+  "t7.6_r1.51/turtle": {
+    "days": 37.325,
+    "crises": 3.65,
+    "n": 40
+  },
+  "t7.6_r1.51/rotator": {
+    "days": 50.575,
+    "crises": 6.825,
+    "n": 40
+  },
+  "t7.6_r1.51/reader": {
+    "days": 47.575,
+    "crises": 5.875,
+    "n": 40
+  },
+  "t7.6_r1.51/best_response": {
+    "days": 101.8,
+    "crises": 16.775,
+    "n": 40
+  },
+  "t7.6_r2.2/random": {
+    "days": 40.0,
+    "crises": 2.75,
+    "n": 40
+  },
+  "t7.6_r2.2/drainer": {
+    "days": 12.0,
+    "crises": 0.0,
+    "n": 40
+  },
+  "t7.6_r2.2/financier": {
+    "days": 35.25,
+    "crises": 2.925,
+    "n": 40
+  },
+  "t7.6_r2.2/spammer": {
+    "days": 40.95,
+    "crises": 4.875,
+    "n": 40
+  },
+  "t7.6_r2.2/turtle": {
+    "days": 36.425,
+    "crises": 3.5,
+    "n": 40
+  },
+  "t7.6_r2.2/rotator": {
+    "days": 43.2,
+    "crises": 5.35,
+    "n": 40
+  },
+  "t7.6_r2.2/reader": {
+    "days": 42.9,
+    "crises": 4.975,
+    "n": 40
+  },
+  "t7.6_r2.2/best_response": {
+    "days": 92.025,
+    "crises": 14.775,
+    "n": 40
+  },
+  "t8.2_r1.51/random": {
+    "days": 36.975,
+    "crises": 2.85,
+    "n": 40
+  },
+  "t8.2_r1.51/drainer": {
+    "days": 11.525,
+    "crises": 0.0,
+    "n": 40
+  },
+  "t8.2_r1.51/financier": {
+    "days": 38.7,
+    "crises": 3.75,
+    "n": 40
+  },
+  "t8.2_r1.51/spammer": {
+    "days": 41.35,
+    "crises": 5.275,
+    "n": 40
+  },
+  "t8.2_r1.51/turtle": {
+    "days": 35.9,
+    "crises": 3.65,
+    "n": 40
+  },
+  "t8.2_r1.51/rotator": {
+    "days": 48.175,
+    "crises": 6.725,
+    "n": 40
+  },
+  "t8.2_r1.51/reader": {
+    "days": 46.275,
+    "crises": 6.1,
+    "n": 40
+  },
+  "t8.2_r1.51/best_response": {
+    "days": 97.275,
+    "crises": 16.575,
+    "n": 40
+  },
+  "t8.2_r2.2/random": {
+    "days": 35.675,
+    "crises": 2.65,
+    "n": 40
+  },
+  "t8.2_r2.2/drainer": {
+    "days": 11.525,
+    "crises": 0.0,
+    "n": 40
+  },
+  "t8.2_r2.2/financier": {
+    "days": 37.25,
+    "crises": 3.45,
+    "n": 40
+  },
+  "t8.2_r2.2/spammer": {
+    "days": 37.425,
+    "crises": 4.5,
+    "n": 40
+  },
+  "t8.2_r2.2/turtle": {
+    "days": 34.15,
+    "crises": 3.35,
+    "n": 40
+  },
+  "t8.2_r2.2/rotator": {
+    "days": 41.85,
+    "crises": 5.375,
+    "n": 40
+  },
+  "t8.2_r2.2/reader": {
+    "days": 42.1,
+    "crises": 5.275,
+    "n": 40
+  },
+  "t8.2_r2.2/best_response": {
+    "days": 86.325,
+    "crises": 14.275,
+    "n": 40
+  }
+}

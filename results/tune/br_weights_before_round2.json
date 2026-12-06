@@ -1,0 +1,16 @@
+{
+  "quiet_exposure": 13.6725,
+  "cash_floor": 418.1239,
+  "fund_margin": 2.7258,
+  "target_influence": 92.454,
+  "vig_avoid": 0.4055,
+  "audit_memory": 5.9099,
+  "audit_risk": 1.4758,
+  "hub_weight": 0.7773,
+  "epicenter_weight": 1.6467,
+  "relief_pressure": 0.8413,
+  "max_cultivate": 2.7211,
+  "min_score": 0.2461,
+  "support_cash": 655.0373,
+  "exposure_headroom": 10.8916
+}

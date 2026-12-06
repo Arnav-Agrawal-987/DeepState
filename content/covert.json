@@ -1,0 +1,184 @@
+{
+  "enabled": false,
+  "params": {
+    "roster_size": 5,
+    "ranks": [3, 2, 2, 1, 1],
+    "loyalty": {"3": [0.55, 0.9], "2": [0.3, 0.7], "1": [0.1, 0.55]},
+    "secret_chance": 0.55,
+    "second_secret_chance": 0.2,
+    "secret_lifetime": 25,
+    "replacement_days": 3,
+    "agent_slots": 2,
+    "max_plays": 2,
+    "hold_lapse": 15,
+    "lapse_heat": 10,
+    "hold_decay": {"money": 1.2, "ideology": 0.4, "coercion": 1.0, "ego": 0.9},
+    "heat_decay": 1.5,
+    "drip": 0.3,
+    "drip_cap": 1.5,
+    "recruit_influence": 2.0,
+    "recruit_heat": 5.0,
+    "resist_effect": 0.5,
+    "catch_rate": 0.6,
+    "caught_influence": 3.0,
+    "caught_exposure": 5.0,
+    "reshuffle_rate": 0.05,
+    "reshuffle_pressure": 0.8,
+    "inside_view_rank": 2,
+    "chance_min": 0.03,
+    "chance_max": 0.9,
+    "play_risk_max": 0.6,
+    "play_fail_heat": 30.0,
+    "media_amplify_influence": 30.0,
+    "media_amplify": 1.5,
+    "offer_interval": 3,
+    "offer_chance": 0.7,
+    "offer_asset_chance": 0.6,
+    "max_offers": 3,
+    "max_favours": 3,
+    "offer_days": 3,
+    "accept_exposure_asset": 2.0,
+    "accept_exposure_stranger": 4.0,
+    "favour_fail_exposure": 4.0,
+    "favour_fail_hold": 25.0,
+    "calendar_cycle": 30,
+    "calendar_notice": 3
+  },
+  "names": {
+    "given": ["Ilya", "Mara", "Teodor", "Vesna", "Anton", "Lidia", "Bogdan", "Irena", "Pavel", "Senka", "Radu", "Elena", "Kasimir", "Dora", "Matei", "Zora", "Stefan", "Nadia", "Oskar", "Petra", "Viktor", "Ana", "Luka", "Mira", "Damian", "Klara", "Emil", "Sofia", "Goran", "Tamara"],
+    "family": ["Varga", "Novak", "Petrescu", "Dragan", "Kovac", "Marin", "Stoica", "Horvat", "Babic", "Ionescu", "Lazar", "Popov", "Radic", "Vidal", "Toma", "Jovic", "Barbu", "Kral", "Mesic", "Antal", "Florea", "Simic", "Zeman", "Dobre", "Nemeth", "Albu", "Cerny", "Dumitru", "Galic", "Hadzic", "Ilic", "Jurca", "Kostic", "Lupu", "Matic", "Nistor", "Oprea", "Pavlic", "Rotaru", "Sorin", "Tudose", "Urban", "Vlasic", "Zaric", "Bogdan", "Ciobanu", "Duda", "Enache", "Fekete", "Gavrila"]
+  },
+  "roles": {
+    "0": {"3": "Chief of the General Staff", "2": "Colonel", "1": "Adjutant"},
+    "1": {"3": "Editor-in-Chief", "2": "Senior Editor", "1": "Reporter"},
+    "2": {"3": "Minister", "2": "Deputy Minister", "1": "Ministerial Aide"},
+    "3": {"3": "Director", "2": "Section Head", "1": "Analyst"}
+  },
+  "secret_kinds": {
+    "affair": "is having an affair it would cost them their marriage and post to reveal",
+    "debts": "is drowning in gambling debts",
+    "embezzlement": "has been skimming from a procurement budget",
+    "foreign_contact": "has met a foreign handler off the books",
+    "abuse_of_office": "has used their office to bury a relative's crime"
+  },
+  "verbs": {
+    "bribe": {"title": "Bribe", "method": "money", "trait": "greed", "base": 0.25, "trait_weight": 0.55, "loyalty_weight": 0.35, "cost": {"cash": 60, "bandwidth": 10}, "cash_per_rank": 50, "hold": 55, "fail_heat": 15, "fail_exposure": 2, "trace": 1.0, "description": "Offer money for cooperation. Greedy people take it; it leaves a financial trail."},
+    "persuade": {"title": "Persuade", "method": "ideology", "trait": "ideology", "base": 0.10, "trait_weight": 0.55, "loyalty_weight": 0.30, "cost": {"cash": 20, "bandwidth": 15}, "hold": 80, "fail_heat": 5, "fail_exposure": 0, "trace": 0.4, "description": "Win them over to the cause. Rarely works, but believers stay loyal and quiet."},
+    "coerce": {"title": "Coerce", "method": "coercion", "trait": "fear", "base": 0.30, "severity_weight": 0.08, "trait_weight": 0.50, "loyalty_weight": 0.25, "cost": {"cash": 0, "bandwidth": 15}, "hold": 70, "fail_heat": 25, "fail_exposure": 4, "trace": 1.2, "requires_secret": true, "description": "Use a secret you hold on them. Fearful people comply; the rest report you."},
+    "flatter": {"title": "Flatter", "method": "ego", "trait": "ambition", "base": 0.15, "trait_weight": 0.55, "loyalty_weight": 0.30, "cost": {"cash": 50, "bandwidth": 10}, "hold": 45, "fail_heat": 8, "fail_exposure": 0, "trace": 0.6, "description": "Promise advancement. Ambitious people listen, and expect you to deliver."},
+    "dig": {"title": "Dig for secrets", "method": "coercion", "base": 0.40, "asset_bonus": 0.20, "cost": {"cash": 40, "bandwidth": 10}, "trace": 0.3, "description": "Look into their private life for something you can use."},
+    "handle": {"title": "Handle", "cost": {"cash": 30, "bandwidth": 5}, "hold_gain": 20, "heat_relief": 5, "asset_only": true, "description": "Meet your asset: reassure them, pay them, cool them down."},
+    "exfiltrate": {"title": "Exfiltrate", "cost": {"cash": 150, "bandwidth": 10}, "asset_only": true, "description": "Get a compromised asset out cleanly before they are caught."},
+    "burn": {"title": "Burn", "cost": {"cash": 0, "bandwidth": 5}, "asset_only": true, "exposure": -8, "stress": 3, "description": "Sacrifice an asset to draw scrutiny away from the network."},
+    "leak": {"title": "Leak their secret", "cost": {"cash": 20, "bandwidth": 10}, "requires_secret": true, "stress_per_severity": 6, "exposure": 3, "asset_trace": 1.0, "description": "Hand their secret to the press. They fall, and their institution reels."},
+    "sell": {"title": "Sell their secret", "cost": {"cash": 0, "bandwidth": 5}, "requires_secret": true, "cash_per_severity": 110, "exposure": 3, "description": "Sell what you know to an interested party."},
+    "pay": {"title": "Pay the favour", "cost": {"cash": 0, "bandwidth": 5}, "favour_only": true, "description": "Deliver the money a favour asked for."}
+  },
+  "plays": {
+    "install_loyalist": {
+      "title": "Install a loyalist",
+      "description": "Engineer a promotion for one of your assets.",
+      "requires": {"asset": true, "max_rank": 2},
+      "target_self": true,
+      "method": "ego",
+      "upkeep": 5,
+      "stages": [
+        {"title": "Groundwork", "days": 2, "cash": 80, "risk": 0.04},
+        {"title": "Lobbying", "days": 2, "cash": 120, "risk": 0.06},
+        {"title": "Appointment", "days": 1, "cash": 0, "risk": 0.08}
+      ],
+      "success": {"promote": true, "target": {"influence": 6}},
+      "exposure_on_fail": 8
+    },
+    "plant_story": {
+      "title": "Plant a story",
+      "description": "Feed a damaging story through your people in the press, and draw attention away from the network.",
+      "requires": {"asset_in": "media"},
+      "method": "ideology",
+      "upkeep": 4,
+      "stages": [
+        {"title": "Sourcing", "days": 1, "cash": 40, "risk": 0.03},
+        {"title": "Drafting", "days": 2, "cash": 60, "risk": 0.05}
+      ],
+      "success": {"global": {"exposure": -12}, "target": {"stress": 14}},
+      "exposure_on_fail": 6
+    },
+    "skim_contracts": {
+      "title": "Skim contracts",
+      "description": "Route a slice of public procurement through your people in government.",
+      "requires": {"asset_in": "government", "min_rank": 2},
+      "target_self": true,
+      "method": "money",
+      "upkeep": 6,
+      "stages": [
+        {"title": "Arrange", "days": 2, "cash": 50, "risk": 0.05},
+        {"title": "Divert", "days": 2, "cash": 0, "risk": 0.08},
+        {"title": "Launder", "days": 1, "cash": 60, "risk": 0.06}
+      ],
+      "success": {"global": {"cash": 900}},
+      "exposure_on_fail": 12
+    },
+    "wiretap": {
+      "title": "Wiretap",
+      "description": "Use the security bureau's own equipment to listen in on an institution.",
+      "requires": {"asset_in": "intelligence"},
+      "method": "coercion",
+      "upkeep": 5,
+      "stages": [
+        {"title": "Install", "days": 2, "cash": 100, "risk": 0.05},
+        {"title": "Listen", "days": 3, "cash": 0, "risk": 0.04}
+      ],
+      "success": {"reveal_secrets": true},
+      "exposure_on_fail": 8
+    },
+    "stir_unrest": {
+      "title": "Stir unrest",
+      "description": "Bring people onto the streets and force the crisis on your schedule.",
+      "requires": {},
+      "scope": "network",
+      "method": "money",
+      "upkeep": 6,
+      "stages": [
+        {"title": "Organise", "days": 2, "cash": 150, "risk": 0.04},
+        {"title": "March", "days": 1, "cash": 100, "risk": 0.07}
+      ],
+      "success": {"global": {"tension": 35}},
+      "exposure_on_fail": 10
+    }
+  },
+  "calendar": [
+    {"id": "budget_season", "title": "Budget season", "start": 6, "end": 9, "kinds": ["government"],
+     "description": "Ministries fight over money. Officials are distracted and short of cash.",
+     "verb_bonus": {"bribe": 0.15}, "no_audit": true, "daily": {"stress": 2}},
+    {"id": "military_exercises", "title": "Military exercises", "start": 13, "end": 15, "kinds": ["military"],
+     "description": "Units deploy for exercises. Security is tight.",
+     "play_risk": 1.5, "start_vigilance": 0.1},
+    {"id": "press_awards", "title": "Press awards", "start": 19, "end": 21, "kinds": ["media"],
+     "description": "Journalists compete for prizes. Scoops are worth more, and egos are on show.",
+     "verb_bonus": {"flatter": 0.15}, "leak_amplify": 1.5},
+    {"id": "parliamentary_session", "title": "Parliamentary session", "start": 25, "end": 28, "kinds": ["government", "intelligence"],
+     "description": "Parliament sits. Officials face questions and look for allies.",
+     "verb_bonus": {"persuade": 0.15}, "daily": {"stress": 2}}
+  ],
+  "kinds": {"0": "military", "1": "media", "2": "government", "3": "intelligence"},
+  "favours": {
+    "pay_debt": {"title": "Pay a debt", "ask": "pay", "amount": 250, "deadline": 4,
+      "text": "%s needs %d to settle a debt before it surfaces.",
+      "reward": {"recruit": 50, "hold": 30}},
+    "leak_rival": {"title": "Leak a rival", "ask": "leak_other", "deadline": 7,
+      "text": "%s wants a rival in another institution brought down.",
+      "reward": {"global": {"exposure": -10}}},
+    "promotion": {"title": "Push my promotion", "ask": "promote", "deadline": 12, "assets_only": true, "max_rank": 2,
+      "text": "%s wants you to engineer their promotion.",
+      "reward": {"target": {"influence": 8}}},
+    "quiet_period": {"title": "Quiet period", "ask": "quiet", "threshold": 20, "days": 5, "deadline": 5,
+      "text": "%s will only keep working with you if the network stays quiet for a while.",
+      "reward": {"global": {"cash": 400}}},
+    "open_door": {"title": "Open a door", "ask": "cultivate", "count": 2, "deadline": 6,
+      "text": "%s wants you to build contacts at %s.",
+      "reward": {"target": {"influence": 6}}},
+    "cover_for_me": {"title": "Cover for me", "ask": "pay", "amount": 150, "deadline": 5,
+      "text": "%s is under suspicion and needs %d to make a problem disappear.",
+      "reward": {"heat": -30, "global": {"exposure": -6}}}
+  }
+}

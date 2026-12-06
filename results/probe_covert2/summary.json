@@ -1,0 +1,162 @@
+{
+  "base/random": {
+    "days": 15.375,
+    "crises": 0.175,
+    "n": 40
+  },
+  "base/turtle": {
+    "days": 31.125,
+    "crises": 2.375,
+    "n": 40
+  },
+  "base/financier": {
+    "days": 22.95,
+    "crises": 1.325,
+    "n": 40
+  },
+  "base/rotator": {
+    "days": 34.275,
+    "crises": 3.2,
+    "n": 40
+  },
+  "base/reader": {
+    "days": 37.7,
+    "crises": 3.75,
+    "n": 40
+  },
+  "base/best_response": {
+    "days": 74.375,
+    "crises": 10.075,
+    "n": 40
+  },
+  "base/operative": {
+    "days": 59.375,
+    "crises": 7.65,
+    "n": 40
+  },
+  "base/greedy": {
+    "days": 57.85,
+    "crises": 7.075,
+    "n": 40
+  },
+  "soft_speed/random": {
+    "days": 15.975,
+    "crises": 0.275,
+    "n": 40
+  },
+  "soft_speed/turtle": {
+    "days": 30.7,
+    "crises": 2.3,
+    "n": 40
+  },
+  "soft_speed/financier": {
+    "days": 25.375,
+    "crises": 1.65,
+    "n": 40
+  },
+  "soft_speed/rotator": {
+    "days": 37.575,
+    "crises": 3.775,
+    "n": 40
+  },
+  "soft_speed/reader": {
+    "days": 40.5,
+    "crises": 4.2,
+    "n": 40
+  },
+  "soft_speed/best_response": {
+    "days": 75.0,
+    "crises": 10.2,
+    "n": 40
+  },
+  "soft_speed/operative": {
+    "days": 63.3,
+    "crises": 8.35,
+    "n": 40
+  },
+  "soft_speed/greedy": {
+    "days": 59.125,
+    "crises": 7.3,
+    "n": 40
+  },
+  "tension_6.2/random": {
+    "days": 15.475,
+    "crises": 0.075,
+    "n": 40
+  },
+  "tension_6.2/turtle": {
+    "days": 31.875,
+    "crises": 2.3,
+    "n": 40
+  },
+  "tension_6.2/financier": {
+    "days": 21.025,
+    "crises": 0.925,
+    "n": 40
+  },
+  "tension_6.2/rotator": {
+    "days": 37.775,
+    "crises": 3.525,
+    "n": 40
+  },
+  "tension_6.2/reader": {
+    "days": 39.375,
+    "crises": 3.65,
+    "n": 40
+  },
+  "tension_6.2/best_response": {
+    "days": 79.35,
+    "crises": 10.175,
+    "n": 40
+  },
+  "tension_6.2/operative": {
+    "days": 68.35,
+    "crises": 8.725,
+    "n": 40
+  },
+  "tension_6.2/greedy": {
+    "days": 60.7,
+    "crises": 7.125,
+    "n": 40
+  },
+  "soft_both/random": {
+    "days": 15.675,
+    "crises": 0.125,
+    "n": 40
+  },
+  "soft_both/turtle": {
+    "days": 31.65,
+    "crises": 2.25,
+    "n": 40
+  },
+  "soft_both/financier": {
+    "days": 23.2,
+    "crises": 1.15,
+    "n": 40
+  },
+  "soft_both/rotator": {
+    "days": 45.85,
+    "crises": 4.825,
+    "n": 40
+  },
+  "soft_both/reader": {
+    "days": 42.45,
+    "crises": 4.1,
+    "n": 40
+  },
+  "soft_both/best_response": {
+    "days": 79.875,
+    "crises": 10.35,
+    "n": 40
+  },
+  "soft_both/operative": {
+    "days": 78.6,
+    "crises": 10.45,
+    "n": 40
+  },
+  "soft_both/greedy": {
+    "days": 59.35,
+    "crises": 6.825,
+    "n": 40
+  }
+}

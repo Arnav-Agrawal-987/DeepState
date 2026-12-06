@@ -1,0 +1,52 @@
+{
+  "base/idle": {
+    "days": 14.0,
+    "crises": 0.0,
+    "n": 40
+  },
+  "base/random": {
+    "days": 15.375,
+    "crises": 0.175,
+    "n": 40
+  },
+  "base/spammer": {
+    "days": 37.175,
+    "crises": 3.6,
+    "n": 40
+  },
+  "base/turtle": {
+    "days": 31.125,
+    "crises": 2.375,
+    "n": 40
+  },
+  "base/financier": {
+    "days": 22.95,
+    "crises": 1.325,
+    "n": 40
+  },
+  "base/rotator": {
+    "days": 34.275,
+    "crises": 3.2,
+    "n": 40
+  },
+  "base/reader": {
+    "days": 37.7,
+    "crises": 3.75,
+    "n": 40
+  },
+  "base/best_response": {
+    "days": 74.375,
+    "crises": 10.075,
+    "n": 40
+  },
+  "base/operative": {
+    "days": 59.375,
+    "crises": 7.65,
+    "n": 40
+  },
+  "base/greedy": {
+    "days": 57.85,
+    "crises": 7.075,
+    "n": 40
+  }
+}

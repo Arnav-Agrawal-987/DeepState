@@ -1,0 +1,1 @@
+{"operations": {"fundraise": {"title": "Call in favors", "description": "Trade influence and discretion for cash tomorrow.", "minimum_target_stats": {"influence": 15}, "cost": {"cash": 0, "bandwidth": 15}, "effects": {"target": {"influence": -2}, "global": {"cash": 200, "exposure": 2}}}}}

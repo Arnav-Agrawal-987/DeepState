@@ -1,0 +1,77 @@
+{
+  "tuning": {
+    "tension_limit": 100, "crisis_reset_tension": 60,
+    "daily_cash": 75, "daily_bandwidth": 35, "daily_exposure_decay": 2,
+    "stress_retention": 0.86, "stress_baseline": 5, "capacity_relief": 0.055,
+    "stress_spillover": 0.08, "stress_ceiling_ratio": 1.5,
+    "scrutiny_threshold": 35, "scrutiny_influence_loss": 0.04,
+    "daily_tension": 4, "pressure_tension": 16, "crisis_tension_step": 0.65, "crisis_tension_cap": 8,
+    "network_weight": 0.55, "local_weight": 0.45, "exposure_penalty": 0.45,
+    "starting_relevance_required": 30, "relevance_step": 2.5, "relevance_cap": 18,
+    "turnover_base": 3, "turnover_step": 1.25, "turnover_cap": 18,
+    "stable_pressure": 0.3, "dependency_adjustment": 0.25, "tension_max": 250
+  },
+  "operations": {
+    "cultivate": {
+      "title": "Cultivate contacts",
+      "description": "Build influence tomorrow at the cost of exposure and local stress.",
+      "cost": {"cash": 95, "bandwidth": 20},
+      "effects": {"target": {"influence": 9, "stress": 5}, "global": {"exposure": 4}}
+    },
+    "intervene": {
+      "title": "Broker relief",
+      "description": "Use existing contacts to ease pressure and build goodwill tomorrow.",
+      "minimum_target_stats": {"influence": 20},
+      "cost": {"cash": 145, "bandwidth": 25},
+      "effects": {"target": {"influence": 4, "stress": -18}, "global": {"exposure": 3, "tension": -5}}
+    },
+    "fundraise": {
+      "title": "Call in favors",
+      "description": "Trade influence and discretion for cash tomorrow.",
+      "minimum_target_stats": {"influence": 15},
+      "cost": {"cash": 0, "bandwidth": 15},
+      "effects": {"target": {"influence": -5}, "global": {"cash": 230, "exposure": 5}}
+    },
+    "lay_low": {
+      "scope": "network",
+      "title": "Go quiet",
+      "description": "Spend bandwidth to reduce exposure tomorrow. Existing evidence remains in circulation.",
+      "cost": {"cash": 0, "bandwidth": 20},
+      "effects": {"global": {"exposure": -17}}
+    },
+    "reserve_support": {
+      "scope": "network",
+      "title": "Hire temporary support",
+      "description": "Pay cash for 25 extra bandwidth tomorrow, up to your normal limit.",
+      "cost": {"cash": 90},
+      "effects": {"global": {"bandwidth": 25}}
+    }
+  },
+  "adaptive": {
+    "enabled": false,
+    "mode": "on",
+    "incident_noise": 0.0,
+    "params": {
+      "budget_max": 80, "budget_regen": 0.1, "observation_noise": 1.0,
+      "threat_memory": 0.35, "threat_floor": 0.3, "evidence_floor": 0.25, "contact_scale": 4.3, "relief_scale": 15,
+      "suspicion_decay": 0.02, "contact_gain": 9, "relief_gain": 4, "alert_gain": 0.05,
+      "vigilance_block": 0.6, "vigilance_decay": 0.03, "vigilance_step": 0.25, "vigilance_upkeep": 0.6, "capacity_recovery": 0.6,
+      "audit_power": 0.35, "audit_stress": 6, "caught_multiplier": 2.0, "recover_stress": 10, "harden_strength": 4,
+      "lock_days": 4, "lock_capacity": 3, "lock_yield": 0.4, "drain_amount": 15,
+      "distance_step": 0.15, "rely_step": 0.1, "support_rate": 2.5, "influence_diffusion": 0.02,
+      "trust_default": 0.6, "trust_drift": 0.05, "warn_trust": 0.06, "consent_trust": 0.5, "consent_pressure": 0.7,
+      "learning_rate": 0.3, "temperature": 0.6, "credit_days": 3, "reward_scale": 10, "capture_strength": 0.5, "capture_threshold": 50, "exploration": 0.15,
+      "horizon": 7, "discount": 0.92, "correction_weight": 0.5, "calibration_rate": 0.3, "trace_contact_weight": 0.5, "method_memory": 0.3, "resist_rate": 0.12, "resist_max": 0.8, "speed_exposure": 1.0, "speed_stress": 0.6,
+      "utility": {"stress": 1.0, "capacity": 0.5, "budget": 0.3, "suspicion": 1.2, "imported": 0.5},
+      "utility_scale": {"stress": 1.0, "capacity": 1.0, "budget": 1.0, "suspicion": 1.0, "imported": 1.0},
+      "costs": {"hold": 0, "recover": 8, "harden": 10, "vigilance_up": 4, "vigilance_down": 0, "audit": 10,
+        "lock_treasury": 8, "distance": 3, "rely": 3, "warn": 4}
+    },
+    "personalities": {}
+  },
+  "fallback_response": {
+    "title": "Withdraw and protect the network",
+    "description": "Spend nothing. Withdraw contacts at the epicenter to limit scrutiny.",
+    "effects": {"target": {"influence": -7}, "global": {"exposure": -14, "tension": -15}}
+  }
+}

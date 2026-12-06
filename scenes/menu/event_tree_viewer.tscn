@@ -139,23 +139,19 @@ text = "Select an event node"
 
 [node name="NodeDescription" type="Label" parent="MainContainer/VBoxContainer/ContentSplit/RightPanel/MarginContainer/VSplitContainer/DetailsPanel/DetailsScroll/DetailsContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
 text = ""
 autowrap_mode = 2
 
 [node name="ConditionsLabel" type="Label" parent="MainContainer/VBoxContainer/ContentSplit/RightPanel/MarginContainer/VSplitContainer/DetailsPanel/DetailsScroll/DetailsContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5, 0.8, 0.5, 1)
 text = ""
 
 [node name="CostLabel" type="Label" parent="MainContainer/VBoxContainer/ContentSplit/RightPanel/MarginContainer/VSplitContainer/DetailsPanel/DetailsScroll/DetailsContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.7, 0.3, 1)
 text = ""
 
 [node name="EffectsLabel" type="Label" parent="MainContainer/VBoxContainer/ContentSplit/RightPanel/MarginContainer/VSplitContainer/DetailsPanel/DetailsScroll/DetailsContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5, 0.7, 1, 1)
 text = ""
 
 [node name="ChoicesLabel" type="Label" parent="MainContainer/VBoxContainer/ContentSplit/RightPanel/MarginContainer/VSplitContainer/DetailsPanel/DetailsScroll/DetailsContainer"]

@@ -1,0 +1,30 @@
+{
+  "utility": {
+    "suspicion": 1.7766,
+    "stress": 1.4003,
+    "capacity": 0.3964,
+    "budget": 0.1437
+  },
+  "audit_power": 0.3564,
+  "caught_multiplier": 1.8059,
+  "vigilance_block": 0.4113,
+  "vigilance_step": 0.2768,
+  "vigilance_upkeep": 0.5016,
+  "vigilance_decay": 0.0338,
+  "budget_regen": 0.1231,
+  "capture_strength": 0.6309,
+  "capture_threshold": 66.9019,
+  "temperature": 0.7137,
+  "threat_memory": 0.5343,
+  "audit_stress": 6.5124,
+  "lock_yield": 0.5843,
+  "drain_amount": 16.5315,
+  "influence_diffusion": 0.0217,
+  "contact_gain": 10.9804,
+  "support_rate": 2.6154,
+  "scenario_tuning": {
+    "daily_tension": 6.8013,
+    "relevance_step": 1.3947,
+    "turnover_step": 0.5752
+  }
+}

@@ -1,5 +1,7 @@
 ## Project structure documentation
 
+> This directory listing describes the original prototype. For the active files and responsibilities, see the [current architecture and implementation record](GAME_ARCHITECTURE.md#current-architecture).
+
 ## Deep State - Systemic Strategy Game
 
 # Directory Organization

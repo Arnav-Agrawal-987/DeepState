@@ -34,6 +34,30 @@ const SAVE_DIR = "res://saved-games/"
 
 # Global tension
 @export var global_tension: float = 0.0
+@export var orders: Dictionary = {}
+@export var active_crisis: Dictionary = {}
+@export var previous_readings: Dictionary = {}
+@export var dispatches: Array[Dictionary] = []
+@export var run_history: Array[String] = []
+@export var crises_survived: int = 0
+@export var facts: Dictionary = {}  # Fact ID -> day it became true.
+@export var fired_reactions: Array[String] = []
+@export var case_closed: bool = false
+@export var institution_policies: Dictionary = {}
+## Each institution's private brain (beliefs, learned values, budget, inbox). Never read by the player.
+@export var brains: Dictionary = {}
+## Seed for every random draw in a run. Draws are keyed by day and purpose, so forks replay them.
+@export var rng_seed: int = 0
+## Institutional actions as the public sees them: {day, institution, action, partner}.
+@export var public_log: Array = []
+## People inside institutions, by person ID (see COVERT_LAYER.md). Traits are public dossiers;
+## secrets marked known=false are hidden from the player.
+@export var people: Dictionary = {}
+## Person-level play: queued person orders, running plays, favour offers and accepted favours,
+## pending replacements, today's traces inside each institution, and ID counters.
+@export var covert: Dictionary = {}
+## Story progress: current chapter, met objectives, finished chapters, finale attempts, victory.
+@export var plot: Dictionary = {}
 
 ## Initialize from RegionConfig
 func initialize_from_config(config: RegionConfig) -> void:

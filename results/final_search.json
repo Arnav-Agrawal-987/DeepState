@@ -1,0 +1,73 @@
+{
+  "rows": {
+    "on/montecarlo": {
+      "mode": "on",
+      "bot": "montecarlo",
+      "n": 30,
+      "mean_days": 77.9,
+      "ci95": 3.781654129349085,
+      "median_days": 77.5,
+      "lost_by_30": 0.0,
+      "reached_cap": 0.0,
+      "mean_crises": 9.966666666666667,
+      "adaptation_early": 8.065466666666667,
+      "adaptation_late": 3.989733333333333,
+      "adaptation_index": 0.5053313716089998,
+      "max_op_share": 0.4871664548919949,
+      "top_op": "cultivate",
+      "brain_actions": {
+        "audit": 957,
+        "distance": 742,
+        "harden": 474,
+        "hold": 938,
+        "lock_treasury": 215,
+        "recover": 3930,
+        "rely": 589,
+        "vigilance_down": 325,
+        "vigilance_up": 700,
+        "warn": 478
+      },
+      "in_band": false
+    },
+    "on/planner": {
+      "mode": "on",
+      "bot": "planner",
+      "n": 30,
+      "mean_days": 69.36666666666666,
+      "ci95": 5.676329875741679,
+      "median_days": 69.5,
+      "lost_by_30": 0.0,
+      "reached_cap": 0.0,
+      "mean_crises": 8.633333333333333,
+      "adaptation_early": 7.922666666666667,
+      "adaptation_late": 3.658166666666667,
+      "adaptation_index": 0.5382657354426119,
+      "max_op_share": 0.5289079229122056,
+      "top_op": "cultivate",
+      "brain_actions": {
+        "audit": 967,
+        "distance": 668,
+        "harden": 378,
+        "hold": 840,
+        "lock_treasury": 168,
+        "recover": 3575,
+        "rely": 494,
+        "vigilance_down": 255,
+        "vigilance_up": 626,
+        "warn": 353
+      },
+      "in_band": false
+    }
+  },
+  "ladder": [
+    {
+      "mode": "on",
+      "lower": "planner",
+      "upper": "montecarlo",
+      "delta": 8.533333333333346,
+      "p": 0.029584519924503453
+    }
+  ],
+  "ablation": [],
+  "days_cap": 120
+}

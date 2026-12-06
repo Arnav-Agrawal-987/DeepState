@@ -1,0 +1,958 @@
+{
+  "id": "tutorial",
+  "title": "Tutorial: The Harbour Contract",
+  "description": "A short guided operation that teaches the desk: recruiting, digging, influence, crises and decisions.",
+  "opening_article": {
+    "title": "Cabinet to award South Quay contract",
+    "body": "The cabinet will choose a contractor for the South Quay harbour expansion within three weeks. Several bidders with friends in government are said to be interested."
+  },
+  "intro": "Start here. A guided three-week operation in Novara: recruit your first asset, find a secret, survive a crisis and win a harbour contract. About 20 to 30 minutes.",
+  "currencies": {
+    "cash": {
+      "initial": 1000.0,
+      "fallback": 500.0,
+      "max": 999999.0
+    },
+    "bandwidth": {
+      "initial": 50.0,
+      "fallback": 25.0,
+      "max": 100.0
+    },
+    "exposure": {
+      "initial": 0.0,
+      "fallback": 10.0,
+      "max": 100.0
+    }
+  },
+  "dependencies": {
+    "govt_novara": {
+      "military_novara": 0.8,
+      "media_novara": 0.6,
+      "intel_novara": 0.5
+    },
+    "military_novara": {
+      "intel_novara": 0.75
+    },
+    "intel_novara": {
+      "media_novara": 0.4,
+      "military_novara": 0.3
+    },
+    "media_novara": {
+      "govt_novara": 0.45
+    }
+  },
+  "institutions": [
+    {
+      "id": "govt_novara",
+      "title": "Government of Novara",
+      "type": 2,
+      "capacity": 60.0,
+      "strength": 100.0,
+      "stress": 10.0,
+      "influence": 30.0
+    },
+    {
+      "id": "military_novara",
+      "title": "Armed Forces of Novara",
+      "type": 0,
+      "capacity": 70.0,
+      "strength": 120.0,
+      "stress": 5.0,
+      "influence": 25.0
+    },
+    {
+      "id": "intel_novara",
+      "title": "State Security Bureau",
+      "type": 3,
+      "capacity": 65.0,
+      "strength": 85.0,
+      "stress": 12.0,
+      "influence": 5.0
+    },
+    {
+      "id": "media_novara",
+      "title": "State Media of Novara",
+      "type": 1,
+      "capacity": 55.0,
+      "strength": 70.0,
+      "stress": 20.0,
+      "influence": 40.0
+    }
+  ],
+  "incidents": [
+    {
+      "target": "govt_novara",
+      "headline": "Coalition partners threaten to withdraw their votes.",
+      "article": {
+        "title": "Coalition threatens to pull its votes",
+        "body": "Coalition partners have warned they could withdraw their votes. Attention now turns to whether the government can keep its parliamentary support."
+      },
+      "effects": {
+        "target": {
+          "stress": 15
+        }
+      }
+    },
+    {
+      "target": "military_novara",
+      "headline": "A defense budget dispute divides the general staff.",
+      "article": {
+        "title": "General staff divided over budget",
+        "body": "A disagreement over defence spending has reached the general staff. No settlement has been announced."
+      },
+      "effects": {
+        "target": {
+          "stress": 15
+        }
+      }
+    },
+    {
+      "target": "intel_novara",
+      "headline": "A parliamentary inquiry puts the security bureau under scrutiny.",
+      "article": {
+        "title": "Parliament scrutinises security bureau",
+        "body": "A parliamentary inquiry has turned its attention to the security bureau. Its conduct will come under examination as the inquiry proceeds."
+      },
+      "effects": {
+        "target": {
+          "stress": 15
+        }
+      }
+    },
+    {
+      "target": "media_novara",
+      "headline": "Editors publicly challenge the state broadcaster's board.",
+      "article": {
+        "title": "Editors challenge broadcaster's board",
+        "body": "Editors have publicly challenged the state broadcaster's board, bringing an internal dispute into public view."
+      },
+      "effects": {
+        "target": {
+          "stress": 15
+        }
+      }
+    }
+  ],
+  "crises": [
+    {
+      "id": "crisis_constitutional",
+      "title": "Constitutional Crisis",
+      "description": "Tensions between executive and legislative branches have reached a breaking point. The military watches closely as politicians struggle for control.",
+      "minimum_tension": 80.0,
+      "choices": [
+        {
+          "title": "Fund the Street Protests",
+          "description": "Pay organisers to fill the squares. Pressure on the epicenter turns into favours owed.",
+          "cost": {
+            "cash": 200.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "exposure": 3.0
+            },
+            "target": {
+              "influence": 4.0
+            }
+          },
+          "next": "constitutional_showdown"
+        },
+        {
+          "title": "Brief the Cabinet",
+          "description": "Your people in government shape what ministers hear before the vote.",
+          "cost": {
+            "cash": 0.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "requires_assets": {
+            "govt_novara": 2
+          },
+          "effects": {
+            "global": {
+              "exposure": -2.0
+            },
+            "institutions": {
+              "govt_novara": {
+                "influence": 5.0
+              }
+            }
+          },
+          "next": "constitutional_showdown"
+        },
+        {
+          "title": "Work the Back Channels",
+          "description": "An analyst at the bureau steers investigators toward other suspects.",
+          "cost": {
+            "cash": 0.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "requires_assets": {
+            "intel_novara": 1
+          },
+          "effects": {
+            "global": {
+              "exposure": -6.0
+            }
+          },
+          "next": "constitutional_showdown"
+        },
+        {
+          "title": "Stay Out of It",
+          "description": "Let the factions fight it out before committing anything.",
+          "cost": {},
+          "minimum_stats": {},
+          "effects": {},
+          "next": "constitutional_showdown"
+        }
+      ]
+    },
+    {
+      "id": "constitutional_showdown",
+      "title": "Constitutional Showdown",
+      "follow_up": true,
+      "description": "The executive and parliament face off. Whoever moves now decides the new order.",
+      "choices": [
+        {
+          "title": "Support Executive Power",
+          "description": "Back the executive's push for emergency powers. Your people in government ride the new order.",
+          "cost": {
+            "cash": 900.0,
+            "bandwidth": 30.0
+          },
+          "minimum_stats": {
+            "govt_novara": {
+              "influence": 35.0
+            }
+          },
+          "effects": {
+            "global": {
+              "tension": -45.0,
+              "exposure": 10.0
+            },
+            "institutions": {
+              "govt_novara": {
+                "influence": 15.0
+              }
+            }
+          },
+          "outcome": "crisis_executive_win"
+        },
+        {
+          "title": "Facilitate Compromise",
+          "description": "Broker a deal between the factions. Both sides owe your intermediaries a favour.",
+          "cost": {
+            "cash": 350.0,
+            "bandwidth": 20.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "tension": -30.0,
+              "exposure": 4.0
+            },
+            "target": {
+              "influence": 6.0
+            }
+          },
+          "outcome": "crisis_compromise"
+        },
+        {
+          "title": "Exploit the Chaos",
+          "description": "Use the confusion to expand influence everywhere, at the risk of being seen.",
+          "cost": {
+            "cash": 600.0,
+            "bandwidth": 40.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "tension": -20.0,
+              "exposure": 16.0
+            },
+            "all": {
+              "influence": 8.0
+            }
+          },
+          "outcome": "crisis_chaos"
+        }
+      ]
+    },
+    {
+      "id": "crisis_military",
+      "title": "Military Intervention",
+      "description": "The armed forces have moved to 'restore order' amid institutional collapse.",
+      "minimum_tension": 95.0,
+      "minimum_stats": {
+        "military_novara": {
+          "stress": 30.0
+        }
+      },
+      "choices": [
+        {
+          "title": "Tip Off the General Staff",
+          "description": "Your officer warns the staff which units will move. They owe you, and the barracks stay calmer.",
+          "cost": {
+            "cash": 0.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "requires_assets": {
+            "military_novara": 1
+          },
+          "effects": {
+            "institutions": {
+              "military_novara": {
+                "influence": 5.0,
+                "stress": -8.0
+              }
+            }
+          },
+          "next": "military_standoff"
+        },
+        {
+          "title": "Buy a Colonel's Silence",
+          "description": "Pay a colonel to keep your people's names off the lists.",
+          "cost": {
+            "cash": 250.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "exposure": -5.0
+            },
+            "target": {
+              "influence": 2.0
+            }
+          },
+          "next": "military_standoff"
+        },
+        {
+          "title": "Rally the Press",
+          "description": "Your editors frame the night for the public before the generals can.",
+          "cost": {
+            "cash": 0.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "requires_assets": {
+            "media_novara": 1
+          },
+          "effects": {
+            "global": {
+              "exposure": 2.0
+            },
+            "institutions": {
+              "media_novara": {
+                "influence": 4.0
+              }
+            }
+          },
+          "next": "military_standoff"
+        },
+        {
+          "title": "Wait for Dawn",
+          "description": "Keep your head down until it is clear who holds the capital.",
+          "cost": {},
+          "minimum_stats": {},
+          "effects": {},
+          "next": "military_standoff"
+        }
+      ]
+    },
+    {
+      "id": "military_standoff",
+      "title": "Barracks Standoff",
+      "follow_up": true,
+      "description": "Officers have taken the ministries. The capital waits to see who blinks.",
+      "choices": [
+        {
+          "title": "Support the Generals",
+          "description": "Align with military leadership and share in the new order.",
+          "cost": {
+            "cash": 1200.0,
+            "bandwidth": 35.0
+          },
+          "minimum_stats": {
+            "military_novara": {
+              "influence": 40.0
+            }
+          },
+          "effects": {
+            "global": {
+              "tension": -60.0,
+              "exposure": 12.0
+            },
+            "institutions": {
+              "military_novara": {
+                "influence": 25.0
+              }
+            }
+          },
+          "outcome": "crisis_junta"
+        },
+        {
+          "title": "Broker a Stand-Down",
+          "description": "Arrange quiet guarantees so the officers return to barracks. Those who negotiated remember who helped.",
+          "cost": {
+            "cash": 450.0,
+            "bandwidth": 25.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "tension": -30.0,
+              "exposure": 5.0
+            },
+            "target": {
+              "influence": 5.0
+            }
+          },
+          "outcome": "crisis_standdown"
+        },
+        {
+          "title": "Resist Takeover",
+          "description": "Use the press to undermine the coup. Editors who stood firm owe you.",
+          "cost": {
+            "cash": 800.0,
+            "bandwidth": 40.0
+          },
+          "minimum_stats": {
+            "media_novara": {
+              "influence": 30.0
+            }
+          },
+          "effects": {
+            "global": {
+              "tension": -25.0,
+              "exposure": 16.0
+            },
+            "institutions": {
+              "military_novara": {
+                "stress": 40.0
+              },
+              "media_novara": {
+                "influence": 10.0
+              }
+            }
+          },
+          "outcome": "crisis_resistance"
+        }
+      ]
+    },
+    {
+      "id": "tutorial_contract",
+      "follow_up": true,
+      "title": "The Harbour Contract",
+      "description": "The cabinet signs the South Quay contract tonight. Your patrons need it to go to their bidder. Anything you built in the last three weeks can be spent now.",
+      "choices": [
+        {
+          "title": "Brankovic signs for our bidder",
+          "description": "Your deputy minister puts the right name on the contract. Quiet, cheap and final.",
+          "requires_assets": {
+            "govt_novara": 2
+          },
+          "requires_chapters": [
+            "first_contact",
+            "read_the_room",
+            "leverage"
+          ],
+          "cost": {
+            "bandwidth": 10
+          },
+          "outcome": "tutorial_signed",
+          "wins": true
+        },
+        {
+          "title": "Buy the committee",
+          "description": "Envelopes for every member of the tender committee. It works, and somebody will remember.",
+          "requires_chapters": [
+            "first_contact",
+            "read_the_room",
+            "leverage"
+          ],
+          "cost": {
+            "cash": 400
+          },
+          "effects": {
+            "global": {
+              "exposure": 8
+            }
+          },
+          "outcome": "tutorial_bought",
+          "wins": true
+        },
+        {
+          "title": "Let it go to tender",
+          "description": "Spend nothing. The contract goes to whoever bids lowest, and the cabinet will reopen it in four days.",
+          "outcome": "tutorial_delayed"
+        }
+      ]
+    },
+    {
+      "id": "tutorial_vida_nerves",
+      "follow_up": true,
+      "dilemma": true,
+      "title": "Vida Gets Nervous",
+      "description": "Tomas Vida has seen a Bureau memo about leaks. He wants to know you will protect him. This is a decision, not a crisis: there is no relevance check. Read each consequence and pick one.",
+      "choices": [
+        {
+          "title": "Reassure him in person",
+          "description": "Your officer meets him for an hour. It costs time, not money.",
+          "cost": {
+            "bandwidth": 10
+          },
+          "people": {
+            "vida": {
+              "hold": 20
+            }
+          }
+        },
+        {
+          "title": "Pay for his silence",
+          "description": "A thick envelope says more than words.",
+          "cost": {
+            "cash": 150
+          },
+          "people": {
+            "vida": {
+              "hold": 30,
+              "heat": 5
+            }
+          }
+        },
+        {
+          "title": "Tell him to calm down",
+          "description": "Free, and he will remember it.",
+          "people": {
+            "vida": {
+              "hold": -20
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tutorial_petric_scoop",
+      "follow_up": true,
+      "dilemma": true,
+      "title": "Petric Has a Scoop",
+      "description": "Sanda Petric has learned that the harbour tender is rigged, though not by whom. She wants to run it.",
+      "choices": [
+        {
+          "title": "Let her run it",
+          "description": "The story embarrasses the ministry and makes Petric's name.",
+          "people": {
+            "petric": {
+              "hold": 15,
+              "heat": 15
+            }
+          },
+          "effects": {
+            "institutions": {
+              "govt_novara": {
+                "stress": 15
+              }
+            }
+          }
+        },
+        {
+          "title": "Ask her to hold it",
+          "description": "She holds it, but she will ask for something in return.",
+          "cost": {
+            "bandwidth": 10
+          },
+          "people": {
+            "petric": {
+              "hold": -10
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "outcomes": {
+    "crisis_executive_win": {
+      "title": "Executive Consolidation",
+      "description": "Power concentrates in the executive branch. Institutions fall in line with the new order.",
+      "effects": {
+        "all": {
+          "stress": -25.0
+        },
+        "institutions": {
+          "govt_novara": {
+            "stress": -15.0
+          }
+        }
+      }
+    },
+    "crisis_compromise": {
+      "title": "Fragile Peace",
+      "description": "A temporary agreement holds the system together, but underlying tensions remain unresolved.",
+      "effects": {
+        "all": {
+          "stress": -12.0
+        },
+        "global": {
+          "tension": 10.0
+        }
+      }
+    },
+    "crisis_chaos": {
+      "title": "Opportunity in Disorder",
+      "description": "The chaos created openings for deeper infiltration across all institutions.",
+      "effects": {
+        "all": {
+          "stress": 10.0,
+          "capacity": -5.0
+        }
+      }
+    },
+    "crisis_junta": {
+      "title": "New Order",
+      "description": "Military rule is established. Civilian institutions are subordinated.",
+      "effects": {
+        "institutions": {
+          "military_novara": {
+            "strength": 20.0
+          },
+          "govt_novara": {
+            "capacity": -20.0
+          },
+          "media_novara": {
+            "capacity": -15.0
+          }
+        }
+      }
+    },
+    "crisis_resistance": {
+      "title": "Failed Coup",
+      "description": "The military intervention fails. The system survives but is badly weakened.",
+      "effects": {
+        "institutions": {
+          "military_novara": {
+            "stress": 50.0,
+            "capacity": -25.0
+          }
+        },
+        "all": {
+          "stress": 20.0
+        }
+      }
+    },
+    "crisis_standdown": {
+      "title": "Officers Stand Down",
+      "description": "The units return to barracks under guarantees nobody will discuss in public.",
+      "effects": {
+        "all": {
+          "stress": -8.0
+        }
+      }
+    },
+    "tutorial_signed": {
+      "title": "Signed and Sealed",
+      "description": "The contract goes to your patrons' bidder, and nobody can say why.",
+      "effects": {
+        "all": {
+          "stress": -15
+        }
+      }
+    },
+    "tutorial_bought": {
+      "title": "Bought and Paid For",
+      "description": "The committee votes your way, unanimously and a little too quickly.",
+      "effects": {
+        "all": {
+          "stress": -10
+        }
+      }
+    },
+    "tutorial_delayed": {
+      "title": "Back to Tender",
+      "description": "The contract is reopened. You have another chance in a few days.",
+      "effects": {}
+    }
+  },
+  "tuning": {
+    "daily_tension": 7.0,
+    "starting_relevance_required": 22,
+    "relevance_step": 1.0,
+    "turnover_step": 0.3
+  },
+  "covert": {
+    "enabled": true,
+    "verbs": {
+      "dig": {
+        "title": "Dig for secrets",
+        "method": "coercion",
+        "base": 0.6,
+        "asset_bonus": 0.2,
+        "cost": {
+          "cash": 40,
+          "bandwidth": 10
+        },
+        "trace": 0.3,
+        "description": "Look into their private life for something you can use."
+      }
+    }
+  },
+  "plot": {
+    "title": "Training File: The Harbour Contract",
+    "summary": "Your first operation. The cabinet awards the South Quay harbour contract on day 20, and your patrons want it to go to their bidder. Control, your handler, will walk you through it.",
+    "deadline": 32,
+    "defeat": "Day 32 passes and the contract goes elsewhere. Training files can be reopened: start the tutorial again from the main menu.",
+    "victory": {
+      "title": "Training complete",
+      "description": "The harbour contract goes where your patrons wanted, and you learned how. Novara's real story is waiting in the main menu. You won."
+    },
+    "finale": {
+      "crisis": "tutorial_contract",
+      "institution": "govt_novara",
+      "day": 20,
+      "retry_days": 4,
+      "notice": 3,
+      "warning": "The cabinet signs the harbour contract on day 20. On that night you choose how to win it, and the Government's relevance must clear the bar."
+    },
+    "characters": {
+      "vida": {
+        "institution": "intel_novara",
+        "rank": 2,
+        "name": "Tomas Vida",
+        "bio": "A Bureau section head who thinks the service has lost its way. He will listen to a good argument: Persuade him.",
+        "traits": {
+          "loyalty": 0.0,
+          "greed": 0.3,
+          "ideology": 1.0,
+          "fear": 0.3,
+          "ambition": 0.3
+        }
+      },
+      "petric": {
+        "institution": "media_novara",
+        "rank": 1,
+        "name": "Sanda Petric",
+        "bio": "A young reporter hungry for a byline. Praise goes a long way with her: Flatter her.",
+        "traits": {
+          "loyalty": 0.0,
+          "greed": 0.3,
+          "ideology": 0.4,
+          "fear": 0.2,
+          "ambition": 1.0
+        }
+      },
+      "brankovic": {
+        "institution": "govt_novara",
+        "rank": 2,
+        "name": "Ivo Brankovic",
+        "bio": "The deputy minister who signs the harbour contract. He lives beyond his salary. Dig for his secret, then Coerce him with it.",
+        "traits": {
+          "loyalty": 0.3,
+          "greed": 0.5,
+          "ideology": 0.3,
+          "fear": 0.9,
+          "ambition": 0.4
+        },
+        "secrets": [
+          {
+            "kind": "debts",
+            "severity": 2
+          },
+          {
+            "kind": "affair",
+            "severity": 1
+          }
+        ]
+      }
+    },
+    "chapters": [
+      {
+        "id": "first_contact",
+        "title": "First Contact",
+        "deadline": 6,
+        "focus": "intel_novara",
+        "briefing": "Control here. Everything in this work starts with people. Tomas Vida at the State Security Bureau has doubts about his service. Turn him into your first asset.",
+        "hint": "Press Field desk (top bar), then Operation. Click Tomas Vida's card and press Persuade. Then press Advance day (bottom right): orders resolve overnight. If he says no, try again the next day.",
+        "objectives": [
+          {
+            "type": "character_asset",
+            "character": "vida",
+            "label": "Recruit Tomas Vida"
+          }
+        ],
+        "reward": {
+          "global": {
+            "cash": 200
+          }
+        },
+        "complete_text": "Vida is yours. Control sends $200 for expenses.",
+        "late": {
+          "global": {
+            "exposure": 3
+          }
+        },
+        "late_text": "You are slow. Exposure +3."
+      },
+      {
+        "id": "read_the_room",
+        "title": "Read the Room",
+        "deadline": 12,
+        "focus": "govt_novara",
+        "briefing": "The harbour contract will be signed in the Government. You need two things there: something on the man who signs it, and influence over the ministry itself.",
+        "hint": "Open Ivo Brankovic's card and press Dig to look for his secret. Then click the Government on the map and press Cultivate in its dossier: each success adds influence. Every order spends Bandwidth (top bar), which refills each day.",
+        "objectives": [
+          {
+            "type": "secret_on",
+            "character": "brankovic",
+            "label": "Find Brankovic's secret"
+          },
+          {
+            "type": "influence",
+            "institution": "govt_novara",
+            "min": 40,
+            "label": "40 influence in the Government"
+          }
+        ],
+        "reward": {
+          "global": {
+            "bandwidth": 20
+          }
+        },
+        "complete_text": "You know what Brankovic owes, and the ministry knows your name. Bandwidth +20.",
+        "late": {
+          "global": {
+            "exposure": 3
+          }
+        },
+        "late_text": "The ministry is closing ranks. Exposure +3."
+      },
+      {
+        "id": "leverage",
+        "title": "Leverage",
+        "deadline": 19,
+        "focus": "govt_novara",
+        "briefing": "A secret is a lever. Use it on Brankovic. And when the capital's tension boils over, a crisis will test how much your network matters: survive it.",
+        "hint": "Press Coerce on Brankovic's file: a known secret makes it likely to work. If he refuses, the secret is spent: Dig again (he has another), or Bribe or Flatter him or another deputy minister. When a crisis opens, pick a response whose projected relevance is at or above the requirement. If no crisis has come yet, keep advancing days; the Tension bar shows when one is near.",
+        "objectives": [
+          {
+            "type": "any",
+            "label": "Turn Brankovic (or another Government official of rank 2)",
+            "of": [
+              {
+                "type": "character_asset",
+                "character": "brankovic",
+                "label": "Brankovic is yours"
+              },
+              {
+                "type": "asset_in",
+                "institution": "govt_novara",
+                "min_rank": 2,
+                "label": "A rank-2 asset in the Government"
+              }
+            ]
+          },
+          {
+            "type": "crises",
+            "count": 1,
+            "label": "Survive a crisis"
+          }
+        ],
+        "complete_text": "Brankovic will sign whatever you put in front of him. Now wait for the night, and keep the Government's relevance up.",
+        "late": {
+          "global": {
+            "tension": 10
+          }
+        },
+        "late_text": "The capital grows restless. Tension +10."
+      }
+    ],
+    "events": [
+      {
+        "id": "control_orders",
+        "title": "Control: how a day works",
+        "when": {
+          "day_min": 2
+        },
+        "body": "Each day you queue orders, then press Advance day. Overnight, orders resolve, the press reports and the capital's tension rises. Cash and Bandwidth refill a little every morning."
+      },
+      {
+        "id": "control_exposure",
+        "title": "Control: exposure",
+        "when": {
+          "day_min": 4
+        },
+        "body": "Every move you make leaves traces. Exposure (top bar) rises when people notice, and lowers your relevance in every crisis. Lay Low or wait a few days to let it cool."
+      },
+      {
+        "id": "vida_nerves",
+        "title": "Vida gets nervous",
+        "focus": "intel_novara",
+        "dilemma": "tutorial_vida_nerves",
+        "when": {
+          "day_min": 5,
+          "status": {
+            "vida": "asset"
+          }
+        },
+        "body": "Your first asset is having second thoughts. Assets have a Hold: how firmly you have them. If it reaches zero, they walk away."
+      },
+      {
+        "id": "control_hold",
+        "title": "Control: keeping people",
+        "when": {
+          "after": {
+            "vida_nerves": 2
+          }
+        },
+        "body": "Hold slips a little every day. Press Handle on an asset's file to steady them. Heat is how much attention a person draws; too much and their service may catch them."
+      },
+      {
+        "id": "control_petric",
+        "title": "Control: friends at the paper",
+        "when": {
+          "day_min": 7,
+          "status": {
+            "petric": "not_asset"
+          }
+        },
+        "body": "Optional: Sanda Petric at State Media would like to be flattered. A media asset brings news early and helps in crises. Try Flatter on her card in the Operation tab."
+      },
+      {
+        "id": "petric_scoop",
+        "title": "Petric has a scoop",
+        "focus": "media_novara",
+        "dilemma": "tutorial_petric_scoop",
+        "when": {
+          "day_min": 9,
+          "status": {
+            "petric": "asset"
+          }
+        },
+        "body": "Your reporter wants to publish something that touches your operation."
+      },
+      {
+        "id": "control_crisis",
+        "title": "Control: crises",
+        "when": {
+          "tension_min": 70
+        },
+        "body": "Tension is near its limit. When it fills, a crisis opens at one institution. Each response shows the relevance it would leave you; pick one at or above the requirement, or the network is finished. Influence there and low exposure raise relevance."
+      },
+      {
+        "id": "control_favours",
+        "title": "Control: favours and plays",
+        "when": {
+          "day_min": 10
+        },
+        "body": "People will sometimes ask you for favours (Field desk, Agenda). Deliver them and they think better of you; accept and fail, and word gets around. Plays (Field desk, Plays) are multi-day operations, such as planting a story, run through one of your assets."
+      }
+    ]
+  },
+  "adaptive": {
+    "enabled": false
+  },
+  "fallback_crisis": "crisis_constitutional",
+  "incident_interval": 4
+}

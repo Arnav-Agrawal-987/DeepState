@@ -1,0 +1,957 @@
+{
+  "id": "novara",
+  "title": "Republic of Novara",
+  "description": "A post-industrial democracy facing institutional fragmentation. Media independence is under pressure from centralizing forces. The military maintains strong ties to intelligence services.",
+  "opening_article": {"title": "Government faces a divided capital", "body": "The government begins the week under pressure as Novara prepares for a debate over its public institutions."},
+  "intro": "Aurel Varga wants emergency powers, and a vote of confidence will give them to him. Put your people inside Novara's institutions and decide the vote on day 50.",
+  "currencies": {
+    "cash": {
+      "initial": 1000.0,
+      "fallback": 500.0,
+      "max": 999999.0
+    },
+    "bandwidth": {
+      "initial": 50.0,
+      "fallback": 25.0,
+      "max": 100.0
+    },
+    "exposure": {
+      "initial": 0.0,
+      "fallback": 10.0,
+      "max": 100.0
+    }
+  },
+  "dependencies": {
+    "govt_novara": {
+      "military_novara": 0.8,
+      "media_novara": 0.6,
+      "intel_novara": 0.5
+    },
+    "military_novara": {
+      "intel_novara": 0.75
+    },
+    "intel_novara": {
+      "media_novara": 0.4,
+      "military_novara": 0.3
+    },
+    "media_novara": {
+      "govt_novara": 0.45
+    }
+  },
+  "institutions": [
+    {
+      "id": "govt_novara",
+      "title": "Government of Novara",
+      "type": 2,
+      "capacity": 60.0,
+      "strength": 100.0,
+      "stress": 10.0,
+      "influence": 30.0
+    },
+    {
+      "id": "military_novara",
+      "title": "Armed Forces of Novara",
+      "type": 0,
+      "capacity": 70.0,
+      "strength": 120.0,
+      "stress": 5.0,
+      "influence": 25.0
+    },
+    {
+      "id": "intel_novara",
+      "title": "State Security Bureau",
+      "type": 3,
+      "capacity": 65.0,
+      "strength": 85.0,
+      "stress": 12.0,
+      "influence": 5.0
+    },
+    {
+      "id": "media_novara",
+      "title": "State Media of Novara",
+      "type": 1,
+      "capacity": 55.0,
+      "strength": 70.0,
+      "stress": 20.0,
+      "influence": 40.0
+    }
+  ],
+  "incidents": [
+    {
+      "target": "govt_novara",
+      "headline": "Coalition partners threaten to withdraw their votes.",
+      "article": {"title": "Coalition threatens to pull its votes", "body": "Coalition partners have warned they could withdraw their votes. Attention now turns to whether the government can keep its parliamentary support."},
+      "effects": {
+        "target": {
+          "stress": 15
+        }
+      }
+    },
+    {
+      "target": "military_novara",
+      "headline": "A defense budget dispute divides the general staff.",
+      "article": {"title": "General staff divided over budget", "body": "A disagreement over defence spending has reached the general staff. No settlement has been announced."},
+      "effects": {
+        "target": {
+          "stress": 15
+        }
+      }
+    },
+    {
+      "target": "intel_novara",
+      "headline": "A parliamentary inquiry puts the security bureau under scrutiny.",
+      "article": {"title": "Parliament scrutinises security bureau", "body": "A parliamentary inquiry has turned its attention to the security bureau. Its conduct will come under examination as the inquiry proceeds."},
+      "effects": {
+        "target": {
+          "stress": 15
+        }
+      }
+    },
+    {
+      "target": "media_novara",
+      "headline": "Editors publicly challenge the state broadcaster's board.",
+      "article": {"title": "Editors challenge broadcaster's board", "body": "Editors have publicly challenged the state broadcaster's board, bringing an internal dispute into public view."},
+      "effects": {
+        "target": {
+          "stress": 15
+        }
+      }
+    }
+  ],
+  "crises": [
+    {
+      "id": "crisis_constitutional",
+      "title": "Constitutional Crisis",
+      "description": "Tensions between executive and legislative branches have reached a breaking point. The military watches closely as politicians struggle for control.",
+      "minimum_tension": 80.0,
+      "choices": [
+        {
+          "title": "Fund the Street Protests",
+          "description": "Pay organisers to fill the squares. Pressure on the epicenter turns into favours owed.",
+          "cost": {
+            "cash": 200.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "exposure": 3.0
+            },
+            "target": {
+              "influence": 4.0
+            }
+          },
+          "next": "constitutional_showdown"
+        },
+        {
+          "title": "Brief the Cabinet",
+          "description": "Your people in government shape what ministers hear before the vote.",
+          "cost": {
+            "cash": 0.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "requires_assets": {
+            "govt_novara": 2
+          },
+          "effects": {
+            "global": {
+              "exposure": -2.0
+            },
+            "institutions": {
+              "govt_novara": {
+                "influence": 5.0
+              }
+            }
+          },
+          "next": "constitutional_showdown"
+        },
+        {
+          "title": "Work the Back Channels",
+          "description": "An analyst at the bureau steers investigators toward other suspects.",
+          "cost": {
+            "cash": 0.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "requires_assets": {
+            "intel_novara": 1
+          },
+          "effects": {
+            "global": {
+              "exposure": -6.0
+            }
+          },
+          "next": "constitutional_showdown"
+        },
+        {
+          "title": "Stay Out of It",
+          "description": "Let the factions fight it out before committing anything.",
+          "cost": {},
+          "minimum_stats": {},
+          "effects": {},
+          "next": "constitutional_showdown"
+        }
+      ]
+    },
+    {
+      "id": "constitutional_showdown",
+      "title": "Constitutional Showdown",
+      "follow_up": true,
+      "description": "The executive and parliament face off. Whoever moves now decides the new order.",
+      "choices": [
+        {
+          "title": "Support Executive Power",
+          "description": "Back the executive's push for emergency powers. Your people in government ride the new order.",
+          "cost": {
+            "cash": 900.0,
+            "bandwidth": 30.0
+          },
+          "minimum_stats": {
+            "govt_novara": {
+              "influence": 35.0
+            }
+          },
+          "effects": {
+            "global": {
+              "tension": -45.0,
+              "exposure": 10.0
+            },
+            "institutions": {
+              "govt_novara": {
+                "influence": 15.0
+              }
+            }
+          },
+          "outcome": "crisis_executive_win"
+        },
+        {
+          "title": "Facilitate Compromise",
+          "description": "Broker a deal between the factions. Both sides owe your intermediaries a favour.",
+          "cost": {
+            "cash": 350.0,
+            "bandwidth": 20.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "tension": -30.0,
+              "exposure": 4.0
+            },
+            "target": {
+              "influence": 6.0
+            }
+          },
+          "outcome": "crisis_compromise"
+        },
+        {
+          "title": "Exploit the Chaos",
+          "description": "Use the confusion to expand influence everywhere, at the risk of being seen.",
+          "cost": {
+            "cash": 600.0,
+            "bandwidth": 40.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "tension": -20.0,
+              "exposure": 16.0
+            },
+            "all": {
+              "influence": 8.0
+            }
+          },
+          "outcome": "crisis_chaos"
+        }
+      ]
+    },
+    {
+      "id": "crisis_military",
+      "title": "Military Intervention",
+      "description": "The armed forces have moved to 'restore order' amid institutional collapse.",
+      "minimum_tension": 95.0,
+      "minimum_stats": {
+        "military_novara": {
+          "stress": 30.0
+        }
+      },
+      "choices": [
+        {
+          "title": "Tip Off the General Staff",
+          "description": "Your officer warns the staff which units will move. They owe you, and the barracks stay calmer.",
+          "cost": {
+            "cash": 0.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "requires_assets": {
+            "military_novara": 1
+          },
+          "effects": {
+            "institutions": {
+              "military_novara": {
+                "influence": 5.0,
+                "stress": -8.0
+              }
+            }
+          },
+          "next": "military_standoff"
+        },
+        {
+          "title": "Buy a Colonel's Silence",
+          "description": "Pay a colonel to keep your people's names off the lists.",
+          "cost": {
+            "cash": 250.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "exposure": -5.0
+            },
+            "target": {
+              "influence": 2.0
+            }
+          },
+          "next": "military_standoff"
+        },
+        {
+          "title": "Rally the Press",
+          "description": "Your editors frame the night for the public before the generals can.",
+          "cost": {
+            "cash": 0.0,
+            "bandwidth": 10.0
+          },
+          "minimum_stats": {},
+          "requires_assets": {
+            "media_novara": 1
+          },
+          "effects": {
+            "global": {
+              "exposure": 2.0
+            },
+            "institutions": {
+              "media_novara": {
+                "influence": 4.0
+              }
+            }
+          },
+          "next": "military_standoff"
+        },
+        {
+          "title": "Wait for Dawn",
+          "description": "Keep your head down until it is clear who holds the capital.",
+          "cost": {},
+          "minimum_stats": {},
+          "effects": {},
+          "next": "military_standoff"
+        }
+      ]
+    },
+    {
+      "id": "military_standoff",
+      "title": "Barracks Standoff",
+      "follow_up": true,
+      "description": "Officers have taken the ministries. The capital waits to see who blinks.",
+      "choices": [
+        {
+          "title": "Support the Generals",
+          "description": "Align with military leadership and share in the new order.",
+          "cost": {
+            "cash": 1200.0,
+            "bandwidth": 35.0
+          },
+          "minimum_stats": {
+            "military_novara": {
+              "influence": 40.0
+            }
+          },
+          "effects": {
+            "global": {
+              "tension": -60.0,
+              "exposure": 12.0
+            },
+            "institutions": {
+              "military_novara": {
+                "influence": 25.0
+              }
+            }
+          },
+          "outcome": "crisis_junta"
+        },
+        {
+          "title": "Broker a Stand-Down",
+          "description": "Arrange quiet guarantees so the officers return to barracks. Those who negotiated remember who helped.",
+          "cost": {
+            "cash": 450.0,
+            "bandwidth": 25.0
+          },
+          "minimum_stats": {},
+          "effects": {
+            "global": {
+              "tension": -30.0,
+              "exposure": 5.0
+            },
+            "target": {
+              "influence": 5.0
+            }
+          },
+          "outcome": "crisis_standdown"
+        },
+        {
+          "title": "Resist Takeover",
+          "description": "Use the press to undermine the coup. Editors who stood firm owe you.",
+          "cost": {
+            "cash": 800.0,
+            "bandwidth": 40.0
+          },
+          "minimum_stats": {
+            "media_novara": {
+              "influence": 30.0
+            }
+          },
+          "effects": {
+            "global": {
+              "tension": -25.0,
+              "exposure": 16.0
+            },
+            "institutions": {
+              "military_novara": {
+                "stress": 40.0
+              },
+              "media_novara": {
+                "influence": 10.0
+              }
+            }
+          },
+          "outcome": "crisis_resistance"
+        }
+      ]
+    },
+    {
+      "id": "finale_vote",
+      "follow_up": true,
+      "title": "The Vote of Confidence",
+      "description": "Parliament sits. Varga needs a simple majority to take his emergency powers, and the coalition is wavering. Whatever you have built, spend it now.",
+      "choices": [
+        {
+          "title": "Whip the Coalition",
+          "description": "Your minister works the benches and calls in every favour the cabinet is owed.",
+          "requires_assets": {
+            "govt_novara": 3
+          },
+          "cost": {
+            "bandwidth": 20
+          },
+          "effects": {
+            "institutions": {
+              "govt_novara": {
+                "influence": 8
+              }
+            }
+          },
+          "next": "finale_night"
+        },
+        {
+          "title": "Buy the Swing Votes",
+          "description": "Envelopes for the deputies who can still be bought. It works, and it will be noticed.",
+          "cost": {
+            "cash": 500
+          },
+          "effects": {
+            "institutions": {
+              "govt_novara": {
+                "influence": 8
+              }
+            },
+            "global": {
+              "exposure": 6
+            }
+          },
+          "next": "finale_night"
+        },
+        {
+          "title": "Let the Vote Run",
+          "description": "Spend nothing. Let the deputies decide, and find out what you really own.",
+          "next": "finale_night"
+        }
+      ]
+    },
+    {
+      "id": "finale_night",
+      "follow_up": true,
+      "title": "Night of the Long Session",
+      "description": "Past midnight the vote stalls. Varga's majority is gone, and the chamber waits to see who will form the next cabinet. Your people can name it.",
+      "choices": [
+        {
+          "title": "Seat a Puppet Cabinet",
+          "description": "Your minister takes the chair with the army's quiet blessing.",
+          "requires_assets": {
+            "govt_novara": 3,
+            "military_novara": 2
+          },
+          "requires_chapters": ["eyes_and_ears", "the_paper", "ledger", "long_session"],
+          "cost": {"cash": 400, "bandwidth": 30},
+          "outcome": "finale_puppet",
+          "wins": true
+        },
+        {
+          "title": "Rule Through the Headlines",
+          "description": "Your minister takes the chair, and State Media tells the country it was always meant to be.",
+          "requires_assets": {
+            "govt_novara": 3,
+            "media_novara": 2
+          },
+          "requires_chapters": ["eyes_and_ears", "the_paper", "ledger", "long_session"],
+          "cost": {"cash": 300, "bandwidth": 40},
+          "outcome": "finale_headlines",
+          "wins": true
+        }
+      ]
+    }
+  ],
+  "outcomes": {
+    "crisis_executive_win": {
+      "title": "Executive Consolidation",
+      "description": "Power concentrates in the executive branch. Institutions fall in line with the new order.",
+      "effects": {
+        "all": {
+          "stress": -25.0
+        },
+        "institutions": {
+          "govt_novara": {
+            "stress": -15.0
+          }
+        }
+      }
+    },
+    "crisis_compromise": {
+      "title": "Fragile Peace",
+      "description": "A temporary agreement holds the system together, but underlying tensions remain unresolved.",
+      "effects": {
+        "all": {
+          "stress": -12.0
+        },
+        "global": {
+          "tension": 10.0
+        }
+      }
+    },
+    "crisis_chaos": {
+      "title": "Opportunity in Disorder",
+      "description": "The chaos created openings for deeper infiltration across all institutions.",
+      "effects": {
+        "all": {
+          "stress": 10.0,
+          "capacity": -5.0
+        }
+      }
+    },
+    "crisis_junta": {
+      "title": "New Order",
+      "description": "Military rule is established. Civilian institutions are subordinated.",
+      "effects": {
+        "institutions": {
+          "military_novara": {
+            "strength": 20.0
+          },
+          "govt_novara": {
+            "capacity": -20.0
+          },
+          "media_novara": {
+            "capacity": -15.0
+          }
+        }
+      }
+    },
+    "crisis_resistance": {
+      "title": "Failed Coup",
+      "description": "The military intervention fails. The system survives but is badly weakened.",
+      "effects": {
+        "institutions": {
+          "military_novara": {
+            "stress": 50.0,
+            "capacity": -25.0
+          }
+        },
+        "all": {
+          "stress": 20.0
+        }
+      }
+    },
+    "crisis_standdown": {
+      "title": "Officers Stand Down",
+      "description": "The units return to barracks under guarantees nobody will discuss in public.",
+      "effects": {
+        "all": {
+          "stress": -8.0
+        }
+      }
+    },
+    "finale_puppet": {
+      "title": "The Puppet Cabinet",
+      "description": "A new cabinet is sworn in before dawn. The army stays in its barracks.",
+      "effects": {
+        "all": {
+          "stress": -20
+        }
+      }
+    },
+    "finale_headlines": {
+      "title": "The New Consensus",
+      "description": "By breakfast every paper agrees the new cabinet is what Novara needed.",
+      "effects": {
+        "all": {
+          "stress": -15
+        }
+      }
+    }
+  },
+  "tuning": {
+    "daily_tension": 6.2,
+    "relevance_step": 1.51,
+    "turnover_step": 0.58
+  },
+  "covert": {"enabled": true},
+  "plot": {
+    "title": "The Long Session",
+    "summary": "Novara's Interior Minister, Aurel Varga, is steering a confidence vote that would hand him emergency powers. Your network has a little money, no names and fifty days. By the night of the vote, the people who matter must answer to you.",
+    "deadline": 66,
+    "defeat": "Day 66 passes. Varga's emergency powers are law, the Bureau has your files, and the network's moment is gone.",
+    "victory": {
+      "title": "The Long Session",
+      "description": "Novara wakes to a new cabinet under the same old flag. Nobody voted for your network, and nobody will ever know it decided the night. You won."
+    },
+    "finale": {
+      "crisis": "finale_vote",
+      "institution": "govt_novara",
+      "day": 50,
+      "retry_days": 6,
+      "notice": 3,
+      "warning": "The Speaker has set the confidence vote for day 50. Whoever holds the cabinet table, the barracks or the front pages that night decides Novara. If the vote slips away, it will be called again six days later, but not after day 66."
+    },
+    "characters": {
+      "varga": {
+        "institution": "govt_novara",
+        "rank": 3,
+        "name": "Aurel Varga",
+        "bio": "Minister of the Interior and the coalition's strongman. He means to turn the confidence vote into a mandate for emergency powers. Loyal to himself, and afraid of very little.",
+        "traits": {
+          "loyalty": 0.85,
+          "greed": 0.55,
+          "ideology": 0.25,
+          "fear": 0.35,
+          "ambition": 0.9
+        },
+        "secrets": [
+          {
+            "kind": "abuse_of_office",
+            "severity": 3
+          }
+        ]
+      },
+      "moraru": {
+        "institution": "govt_novara",
+        "rank": 2,
+        "name": "Ilinca Moraru",
+        "bio": "Varga's deputy and quiet rival. Ambitious, underestimated and tired of waiting. Rumour says she owes money all over the capital. Flattery opens her door; a promotion would put her in his chair.",
+        "traits": {
+          "loyalty": 0.35,
+          "greed": 0.4,
+          "ideology": 0.55,
+          "fear": 0.3,
+          "ambition": 0.9
+        },
+        "secrets": [
+          {
+            "kind": "debts",
+            "severity": 2
+          }
+        ]
+      },
+      "dobre": {
+        "institution": "military_novara",
+        "rank": 3,
+        "name": "Petra Dobre",
+        "bio": "Chief of the General Staff. She keeps the army out of politics. Her procurement office keeps a second set of books.",
+        "traits": {
+          "loyalty": 0.8,
+          "greed": 0.3,
+          "ideology": 0.5,
+          "fear": 0.6,
+          "ambition": 0.4
+        },
+        "secrets": [
+          {
+            "kind": "embezzlement",
+            "severity": 3
+          }
+        ]
+      },
+      "rusu": {
+        "institution": "military_novara",
+        "rank": 2,
+        "name": "Matei Rusu",
+        "bio": "Colonel commanding the capital garrison. Proud, underpaid and owed a promotion. Money or praise will both reach him.",
+        "traits": {
+          "loyalty": 0.4,
+          "greed": 0.7,
+          "ideology": 0.2,
+          "fear": 0.35,
+          "ambition": 0.8
+        }
+      },
+      "dragan": {
+        "institution": "intel_novara",
+        "rank": 3,
+        "name": "Damian Dragan",
+        "bio": "Director of the State Security Bureau. He has begun to suspect that your network exists, and he is patient.",
+        "traits": {
+          "loyalty": 0.9,
+          "greed": 0.15,
+          "ideology": 0.7,
+          "fear": 0.2,
+          "ambition": 0.5
+        },
+        "secrets": [
+          {
+            "kind": "foreign_contact",
+            "severity": 3
+          }
+        ]
+      },
+      "lazar": {
+        "institution": "intel_novara",
+        "rank": 2,
+        "name": "Kasimir Lazar",
+        "bio": "A veteran section head who no longer believes in what the Bureau does. An argument, not money, will move him.",
+        "traits": {
+          "loyalty": 0.3,
+          "greed": 0.2,
+          "ideology": 0.85,
+          "fear": 0.4,
+          "ambition": 0.3
+        }
+      },
+      "antal": {
+        "institution": "media_novara",
+        "rank": 3,
+        "name": "Radu Antal",
+        "bio": "Editor-in-Chief of State Media. Vain, gifted and desperate to be taken seriously.",
+        "traits": {
+          "loyalty": 0.6,
+          "greed": 0.4,
+          "ideology": 0.3,
+          "fear": 0.45,
+          "ambition": 0.85
+        }
+      },
+      "babic": {
+        "institution": "media_novara",
+        "rank": 1,
+        "name": "Mira Babic",
+        "bio": "A hungry young reporter chasing the story of her career. She believes the public deserves the truth, which makes her easy to persuade.",
+        "traits": {
+          "loyalty": 0.2,
+          "greed": 0.3,
+          "ideology": 0.8,
+          "fear": 0.3,
+          "ambition": 0.7
+        }
+      }
+    },
+    "chapters": [
+      {
+        "id": "eyes_and_ears",
+        "title": "Eyes and Ears",
+        "deadline": 12,
+        "focus": "intel_novara",
+        "briefing": "Your network is a handful of names and a little money. Before you can move anything in Novara you need people inside it. Start where the doors are cheapest: Kasimir Lazar at the Bureau has lost his faith, and Mira Babic at State Media wants a cause. Recruit two assets and dig up one secret: the Deputy Minister, Ilinca Moraru, is said to be in debt.",
+        "objectives": [
+          {
+            "type": "assets",
+            "count": 2,
+            "label": "Recruit two assets"
+          },
+          {
+            "type": "secrets",
+            "count": 1,
+            "label": "Uncover a secret on anyone"
+          }
+        ],
+        "reward": {
+          "global": {
+            "cash": 250
+          }
+        },
+        "complete_text": "The first reports arrive. Novara looks different from the inside. Your patrons send $250.",
+        "late": {
+          "global": {
+            "exposure": 4
+          }
+        },
+        "late_text": "Dragan's people are getting organised while you hesitate. Exposure +4."
+      },
+      {
+        "id": "the_paper",
+        "title": "The Paper",
+        "deadline": 24,
+        "focus": "media_novara",
+        "briefing": "Varga will need the press for his emergency powers, and so will you. Get someone inside State Media and use them: plant a story that turns the Bureau's suspicion elsewhere, or build 55 influence over the editorial line. And keep your nerve through the first storm in the capital.",
+        "article": {
+          "title": "Varga calls confidence vote 'a referendum on order'",
+          "body": "The Interior Minister told reporters that the coming vote would decide whether Novara can still be governed. Opposition editors called his emergency powers bill a blank cheque."
+        },
+        "objectives": [
+          {
+            "type": "asset_in",
+            "institution": "media_novara",
+            "label": "An asset at State Media"
+          },
+          {
+            "type": "any",
+            "label": "Plant a story, or reach 55 influence at State Media",
+            "of": [
+              {
+                "type": "play",
+                "play": "plant_story",
+                "label": "A story planted"
+              },
+              {
+                "type": "influence",
+                "institution": "media_novara",
+                "min": 55,
+                "label": "55 influence at State Media"
+              }
+            ]
+          },
+          {
+            "type": "crises",
+            "count": 1,
+            "label": "Survive a crisis"
+          }
+        ],
+        "reward": {
+          "global": {
+            "exposure": -8
+          },
+          "target": {
+            "influence": 5
+          }
+        },
+        "complete_text": "State Media now hums your tune. The Bureau is chasing a story you wrote. Exposure -8.",
+        "late": {
+          "global": {
+            "tension": 15
+          }
+        },
+        "late_text": "Without a friendly press, every rumour lands on you. Tension +15."
+      },
+      {
+        "id": "ledger",
+        "title": "The General's Ledger",
+        "deadline": 36,
+        "focus": "military_novara",
+        "briefing": "If Varga gets his powers, the army decides whether they mean anything. General Petra Dobre keeps it out of politics, and her procurement office keeps a second set of books. Find that ledger, with a Wiretap run from the Bureau or by digging, and turn someone of rank in the Armed Forces: Colonel Matei Rusu is proud and underpaid. The vote will also need a war chest; contracts in government can be skimmed.",
+        "article": {
+          "title": "General staff denies procurement irregularities",
+          "body": "A spokesman for General Dobre dismissed reports of missing funds as 'gossip from people who have never read a balance sheet'."
+        },
+        "objectives": [
+          {
+            "type": "any",
+            "label": "Find General Dobre's secret (or turn whoever replaced her)",
+            "of": [
+              {
+                "type": "secret_on",
+                "character": "dobre",
+                "label": "Dobre's ledger found"
+              },
+              {
+                "type": "asset_in",
+                "institution": "military_novara",
+                "min_rank": 3,
+                "label": "The chief of staff is yours"
+              }
+            ]
+          },
+          {
+            "type": "asset_in",
+            "institution": "military_novara",
+            "min_rank": 2,
+            "label": "An asset of rank 2 or higher in the Armed Forces"
+          },
+          {
+            "type": "cash",
+            "min": 700,
+            "label": "A war chest of $700"
+          }
+        ],
+        "reward": {
+          "global": {
+            "bandwidth": 25
+          }
+        },
+        "complete_text": "With the ledger in hand, the general staff will not march against whoever holds it. Bandwidth +25.",
+        "late": {
+          "global": {
+            "tension": 15
+          }
+        },
+        "late_text": "The barracks grow restless while you search. Tension +15."
+      },
+      {
+        "id": "long_session",
+        "title": "The Long Session",
+        "deadline": 47,
+        "focus": "govt_novara",
+        "briefing": "The vote is close. To decide it you need a voice at the cabinet table: turn Aurel Varga himself (dig up his secret, then coerce him), or raise Ilinca Moraru to his chair with Install a Loyalist. Then hold your relevance in government and keep exposure under 30% until the night.",
+        "article": {
+          "title": "Speaker sets the date for the confidence vote",
+          "body": "Deputies will sit through the night if needed, the Speaker said. Diplomats expect the longest session in Novara's history."
+        },
+        "objectives": [
+          {
+            "type": "asset_in",
+            "institution": "govt_novara",
+            "min_rank": 3,
+            "label": "An asset of rank 3 in the Government"
+          },
+          {
+            "type": "relevance",
+            "institution": "govt_novara",
+            "margin": 2,
+            "hold": true,
+            "label": "Relevance in the Government 2 above what a crisis requires"
+          },
+          {
+            "type": "exposure_below",
+            "max": 30,
+            "hold": true,
+            "label": "Exposure below 30%"
+          }
+        ],
+        "complete_text": "Everything is in place. Hold it together until the vote on day 50.",
+        "late": {
+          "global": {
+            "tension": 20
+          }
+        },
+        "late_text": "Varga senses the ground shifting and brings the vote forward in his mind. Tension +20."
+      }
+    ]
+  },
+  "adaptive": {
+    "enabled": true,
+    "incident_noise": 0.35,
+    "params": {"utility": {"suspicion": 1.3211, "stress": 1.188, "capacity": 0.406, "budget": 0.1619}, "audit_power": 0.3405, "caught_multiplier": 1.9236, "vigilance_block": 0.3999, "vigilance_step": 0.2681, "vigilance_upkeep": 0.4059, "vigilance_decay": 0.0258, "budget_regen": 0.1211, "capture_strength": 0.5862, "capture_threshold": 61.5693, "temperature": 0.7031, "threat_memory": 0.4964, "audit_stress": 5.8107, "lock_yield": 0.544, "drain_amount": 17.7613, "influence_diffusion": 0.0207, "contact_gain": 9.0, "support_rate": 2.2915},
+    "personalities": {
+      "govt_novara": {"utility_scale": {"stress": 1.4, "suspicion": 0.85}},
+      "military_novara": {"utility_scale": {"suspicion": 1.5, "capacity": 0.8}},
+      "intel_novara": {"utility_scale": {"suspicion": 1.35}, "audit_power": 0.45},
+      "media_novara": {"utility_scale": {"capacity": 1.6, "suspicion": 0.75}}
+    }
+  },
+  "fallback_crisis": "crisis_constitutional",
+  "incident_interval": 3
+}

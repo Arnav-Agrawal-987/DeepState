@@ -1,0 +1,57 @@
+{
+  "final_mean": {
+    "penalty": 2.542190924202128,
+    "days": {
+      "on/idle": 14.9875,
+      "on/drainer": 14.45,
+      "on/greedy": 45.6875,
+      "on/random": 21.5375,
+      "on/turtle": 24.15,
+      "on/spammer": 31.6875,
+      "static/spammer": 35.25,
+      "on/rotator": 37.6,
+      "static/turtle": 45.5375,
+      "static/rotator": 73.2
+    },
+    "parts": {
+      "idle": 0.0,
+      "random": 0.0,
+      "spammer": 0.0,
+      "turtle": 0.8500000000000014,
+      "drainer": 0.0,
+      "rotator": 0.0,
+      "greedy": 4.3125,
+      "ablation_spammer": 0.898936170212766,
+      "ablation_turtle": 0.5303321438374965,
+      "ablation_rotator": 0.5136612021857924
+    }
+  },
+  "best": {
+    "penalty": 2.398274070061394,
+    "days": {
+      "on/idle": 15.0,
+      "on/random": 22.3,
+      "on/drainer": 14.975,
+      "on/spammer": 32.1125,
+      "on/turtle": 24.4,
+      "on/greedy": 49.5,
+      "on/rotator": 42.5875,
+      "static/spammer": 34.6125,
+      "static/turtle": 47.5875,
+      "static/rotator": 75.65
+    },
+    "parts": {
+      "idle": 0.0,
+      "random": 0.0,
+      "spammer": 0.0,
+      "turtle": 0.6000000000000014,
+      "drainer": 0.0,
+      "rotator": 0.0,
+      "greedy": 0.5,
+      "ablation_spammer": 0.9277717587576743,
+      "ablation_turtle": 0.5127396900446546,
+      "ablation_rotator": 0.5629543952412425
+    }
+  },
+  "chosen": "best"
+}

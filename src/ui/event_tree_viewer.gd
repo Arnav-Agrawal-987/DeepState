@@ -23,6 +23,9 @@ var current_tree_type: int = 0  # 0 = Stress Triggered, 1 = Random Triggered, 2 
 enum TreeType { STRESS_TRIGGERED, RANDOM_TRIGGERED, CRISIS_TREE }
 
 func _ready() -> void:
+	var ui = preload("res://src/ui/operations_theme.gd")
+	theme = ui.make_theme()
+	$Background.color = ui.BG
 	_load_data()
 	_setup_tree_type_options()
 	_populate_institution_list()

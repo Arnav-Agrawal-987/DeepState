@@ -24,7 +24,7 @@ stress_triggered_tree = [
 				"text": "Form Emergency Coalition",
 				"next_node": "coalition_path_1",
 				"prunes_branches": ["scandal_path_1", "scandal_path_2"],
-				"effects": {"stress": +20, "capacity": -10},
+				"effects": {"stress": 20, "capacity": -10},
 				"cost": 15,
 				"requires": {}
 			},

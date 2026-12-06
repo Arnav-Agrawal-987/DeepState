@@ -1,0 +1,122 @@
+{
+  "base/drainer": {
+    "days": 14.0,
+    "crises": 0.0,
+    "n": 40
+  },
+  "base/financier": {
+    "days": 21.8,
+    "crises": 1.425,
+    "n": 40
+  },
+  "base/spammer": {
+    "days": 33.3,
+    "crises": 2.875,
+    "n": 40
+  },
+  "base/rotator": {
+    "days": 44.975,
+    "crises": 5.075,
+    "n": 40
+  },
+  "base/reader": {
+    "days": 44.55,
+    "crises": 4.65,
+    "n": 40
+  },
+  "base/best_response": {
+    "days": 83.5,
+    "crises": 11.65,
+    "n": 40
+  },
+  "A_3_3_230/drainer": {
+    "days": 14.0,
+    "crises": 0.0,
+    "n": 40
+  },
+  "A_3_3_230/financier": {
+    "days": 21.85,
+    "crises": 1.5,
+    "n": 40
+  },
+  "A_3_3_230/spammer": {
+    "days": 33.3,
+    "crises": 2.875,
+    "n": 40
+  },
+  "A_3_3_230/rotator": {
+    "days": 46.475,
+    "crises": 5.375,
+    "n": 40
+  },
+  "A_3_3_230/reader": {
+    "days": 48.05,
+    "crises": 5.25,
+    "n": 40
+  },
+  "A_3_3_230/best_response": {
+    "days": 86.5,
+    "crises": 12.275,
+    "n": 40
+  },
+  "B_2_2_200/drainer": {
+    "days": 14.0,
+    "crises": 0.0,
+    "n": 40
+  },
+  "B_2_2_200/financier": {
+    "days": 22.8,
+    "crises": 1.675,
+    "n": 40
+  },
+  "B_2_2_200/spammer": {
+    "days": 33.05,
+    "crises": 2.825,
+    "n": 40
+  },
+  "B_2_2_200/rotator": {
+    "days": 46.475,
+    "crises": 5.375,
+    "n": 40
+  },
+  "B_2_2_200/reader": {
+    "days": 48.6,
+    "crises": 5.375,
+    "n": 40
+  },
+  "B_2_2_200/best_response": {
+    "days": 92.325,
+    "crises": 13.4,
+    "n": 40
+  },
+  "C_3_3_230bw10/drainer": {
+    "days": 13.975,
+    "crises": 0.0,
+    "n": 40
+  },
+  "C_3_3_230bw10/financier": {
+    "days": 21.725,
+    "crises": 1.475,
+    "n": 40
+  },
+  "C_3_3_230bw10/spammer": {
+    "days": 33.3,
+    "crises": 2.875,
+    "n": 40
+  },
+  "C_3_3_230bw10/rotator": {
+    "days": 46.475,
+    "crises": 5.375,
+    "n": 40
+  },
+  "C_3_3_230bw10/reader": {
+    "days": 48.325,
+    "crises": 5.3,
+    "n": 40
+  },
+  "C_3_3_230bw10/best_response": {
+    "days": 86.0,
+    "crises": 12.175,
+    "n": 40
+  }
+}

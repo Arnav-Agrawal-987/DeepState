@@ -11,17 +11,24 @@ config_version=5
 [application]
 
 config/name="DeepState"
-run/main_scene="uid://cx0y0ia5oy5e"
+config/description="Run a hidden network inside a small country's institutions."
+config/version="1.0.0"
+run/main_scene="res://scenes/menu/main_menu.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Sound="*res://src/audio/sound.gd"
+
 [display]
 
-window/size/viewport_width=3840
-window/size/viewport_height=2160
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
+
 [input]
 
 ui_load={
