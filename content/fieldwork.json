@@ -1,0 +1,115 @@
+{
+  "assignments": {
+    "dig": {
+      "game": "cipher",
+      "chance": 0.12
+    },
+    "persuade": {
+      "game": "ladder",
+      "chance": 0.12
+    },
+    "fundraise": {
+      "game": "ledger",
+      "cash": 45
+    },
+    "install_loyalist": {
+      "game": "queens",
+      "stage": 0,
+      "risk_factor": 0.6
+    },
+    "wiretap": {
+      "game": "cipher",
+      "stage": 1,
+      "risk_factor": 0.6
+    },
+    "skim_contracts": {
+      "game": "ledger",
+      "stage": 1,
+      "risk_factor": 0.6
+    }
+  },
+  "messages": [
+    "MEET AT NOON",
+    "LEAVE THE EVENING EDITION AT THE DESK",
+    "KEEP THE RECEIPT IN THE SEALED ENVELOPE",
+    "THE NIGHT CLERK TAKES THE EARLY TRAIN"
+  ],
+  "ladders": [
+    [
+      "COLD",
+      "WARM"
+    ],
+    [
+      "HEAD",
+      "TAIL"
+    ],
+    [
+      "LEAD",
+      "GOLD"
+    ]
+  ],
+  "districts": [
+    [
+      "ABCCC",
+      "DBBCC",
+      "DDDEC",
+      "DDDEC",
+      "DDDEE"
+    ],
+    [
+      "CAAAA",
+      "CEAAB",
+      "CEEBB",
+      "CEEDB",
+      "EEEEB"
+    ],
+    [
+      "BBBAC",
+      "BBBAC",
+      "BBBCC",
+      "BBDDD",
+      "EDDDD"
+    ],
+    [
+      "ABBBB",
+      "BBBBD",
+      "CCBBD",
+      "CEEBD",
+      "EEEEE"
+    ],
+    [
+      "ABBBB",
+      "BBBBB",
+      "CCCBB",
+      "CCCBD",
+      "CCEED"
+    ]
+  ],
+  "tips": {
+    "quay": {
+      "answer": "BERTH",
+      "prompt": "Where a ship ties up, five letters.",
+      "lead": "South Quay. Read the harbour contract briefing, then check the personnel file on Ivo Brankovic."
+    },
+    "novara": {
+      "answer": "PRESS",
+      "prompt": "It prints the news and takes the blame, five letters.",
+      "lead": "The name on the State Media desk is Mira Babic. Read her dossier before approaching her."
+    },
+    "inquiry": {
+      "answer": "CLERK",
+      "prompt": "Who keeps the committee minutes? Five letters.",
+      "lead": "Look at the committee file before circulating the report. Private intake and publication offer different openings."
+    },
+    "audit": {
+      "answer": "AUDIT",
+      "prompt": "Five letters for a formal examination of the books.",
+      "lead": "Read the latest bureau correspondence before committing your remaining bandwidth."
+    },
+    "votes": {
+      "answer": "VOTES",
+      "prompt": "A coalition survives by counting these. Five letters.",
+      "lead": "Compare yesterday?s government reading with today?s. File a theory before placing your next order."
+    }
+  }
+}

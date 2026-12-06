@@ -34,6 +34,8 @@ const SAVE_DIR = "res://saved-games/"
 
 # Global tension
 @export var global_tension: float = 0.0
+@export var order_fieldwork: Dictionary = {}
+@export var press_fieldwork: Dictionary = {}
 @export var orders: Dictionary = {}
 @export var active_crisis: Dictionary = {}
 @export var previous_readings: Dictionary = {}

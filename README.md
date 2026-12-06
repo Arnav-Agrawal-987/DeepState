@@ -30,6 +30,12 @@ Stuck in Novara? [NOVARA_WALKTHROUGH.md](NOVARA_WALKTHROUGH.md) has a full route
 - **Crises:** when tension fills, a crisis strikes one institution. Choose a response that keeps your *relevance* above the requirement, or the network is finished.
 - **Story decisions:** no relevance check; read the consequences and choose.
 
+## Play the optional fieldwork
+
+Queue **Dig for secrets**, **Persuade**, or **Call in favors**, then select **Handle personally** on the queued order. Turn a cipher strip, build a word ladder, or balance a pledge book to improve the attempt. On the Plays desk, **Install a loyalist** offers a district-stamp puzzle during Groundwork, **Wiretap** offers an intercept during Listen, and **Skim contracts** offers a ledger during Divert. Advance the day whenever you prefer to delegate.
+
+Open the press archive and look for **Classifieds / Missing word** under an article. Guess the five-letter answer in four tries to unlock a source note for your field notebook. Puzzle progress is included when you save your run.
+
 ## Building
 
 The repository is the Godot project. Open it in Godot 4.5, then:

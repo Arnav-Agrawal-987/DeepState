@@ -214,7 +214,7 @@ static func _announce(run: SimulationRun, current: Dictionary) -> void:
 		return
 	_record(run, current.title, current.briefing)
 	if current.has("article"):
-		run._record_dispatch("press", current.get("focus", ""), current.article.title, current.article.body)
+		run._publish(current, current.get("focus", ""))
 
 static func _open_finale(run: SimulationRun) -> void:
 	var finale: Dictionary = run.scenario.plot.finale
@@ -359,7 +359,7 @@ static func _fire(run: SimulationRun, event: Dictionary) -> void:
 	_record(run, event.title, event.get("body", ""))
 	run.report("%s. %s" % [event.title, event.get("body", "")])
 	if event.has("article"):
-		run._record_dispatch("press", focus, event.article.title, event.article.body)
+		run._publish(event, focus)
 	run.apply_effects(event.get("effects", {}), focus)
 	apply_people(run, event.get("people", {}))
 	_set_flags(run, event.get("set_flags", []))

@@ -102,3 +102,13 @@ The notebook writes `user://field_notes_<scenario_id>.json` when the player choo
 ```
 
 These are the player's records across plays of that scenario. Keep authored story conditions in the scenario file. Older CFG notebooks are read when a JSON notebook does not yet exist. The next entry save writes JSON and preserves the old CFG.
+
+## Fieldwork and newspaper clues
+
+Edit `content/fieldwork.json` to assign a puzzle to a queued action or a zero-based play stage. The `game` selects the rules and sheet. For recruitment and searches, `chance` adds to the success probability before the normal cap. For an institutional order, `cash` adds to its settlement. A play's `risk_factor` multiplies daily discovery risk during the assigned stage. Players can advance with the standard outcome by leaving the sheet unfinished.
+
+Add uppercase English intercepts to `messages`, reachable word pairs to `ladders`, and square boards to `districts`. Each district uses a capital letter. Give a board exactly one placement with one stamp per row, column and district and no touching stamps. Run `godot --headless --script tools/verify_fieldwork.gd` to check all district boards. Include a valid route in the ladder test when adding a pair.
+
+To attach a clue to a specific edition, give its article a `"tip": "my_tip"` field and define `my_tip` in the catalog's `tips` with a five-letter uppercase `answer`, a printed `prompt`, and a `lead` that can be clipped into the notebook. The same tip ID shares progress across reprints. Both word games accept four- and five-letter entries from the bundled CMUdict vocabulary. Its pinned source and license are in `content/puzzle_words.json`.
+
+Each rules script in `src/fieldwork/` implements `begin` and `move`. Register additional rules in `fieldwork.gd` and add their controls in `src/ui/fieldwork_sheet.gd`. Headless callers queue the ordinary action, obtain its sheet through `Fieldwork.for_order`, `for_covert`, or `for_tip`, then submit moves through `Fieldwork.move`. Skipping those calls delegates the action. Save files retain the generated board and entered moves.

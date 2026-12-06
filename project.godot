@@ -12,7 +12,7 @@ config_version=5
 
 config/name="DeepState"
 config/description="Run a hidden network inside a small country's institutions."
-config/version="1.0.0"
+config/version="0.1.1"
 run/main_scene="res://scenes/menu/main_menu.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"

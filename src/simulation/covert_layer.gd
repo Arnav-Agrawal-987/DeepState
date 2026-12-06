@@ -268,9 +268,11 @@ static func _chance(run: SimulationRun, pid: String, verb: String, resist: Dicti
 	var definition: Dictionary = run.scenario.covert.verbs[verb]
 	var person: Dictionary = run.state.people[pid]
 	var p := params(run)
+	var queued: Dictionary = run.state.covert.orders.get(pid, {})
+	var bonus := Fieldwork.benefit(queued, "chance") if queued.get("verb") == verb else 0.0
 	if verb == "dig":
 		var value: float = definition.base + (definition.asset_bonus if has_asset(run, person.institution) else 0.0)
-		return clampf(value, p.chance_min, p.chance_max)
+		return clampf(value + bonus, p.chance_min, p.chance_max)
 	if verb not in RECRUIT_VERBS:
 		return 1.0
 	var value: float = definition.base + definition.trait_weight * float(person[definition.trait]) \
@@ -278,7 +280,7 @@ static func _chance(run: SimulationRun, pid: String, verb: String, resist: Dicti
 		- p.resist_effect * float(resist.get(definition.method, 0.0)) + _verb_bonus(run, person.institution, verb)
 	if verb == "coerce":
 		value += definition.severity_weight * int(usable_secret(run, person).get("severity", 0))
-	return clampf(value, p.chance_min, p.chance_max)
+	return clampf(value + bonus, p.chance_min, p.chance_max)
 
 static func _trace(run: SimulationRun, institution: String, method: String, amount: float) -> void:
 	if method.is_empty() or amount <= 0.0:
@@ -503,7 +505,8 @@ static func play_risk(run: SimulationRun, play: Dictionary) -> float:
 			modifier = maxf(modifier, float(event.get("play_risk", 1.0)))
 	vigilance /= targets.size()
 	resist /= targets.size()
-	return clampf(float(stage.risk) * (1.0 + vigilance + 0.5 * resist) * modifier, 0.0, params(run).play_risk_max)
+	var stage_factor := Fieldwork.benefit(play, "risk_factor", 1.0, int(play.stage))
+	return stage_factor * clampf(float(stage.risk) * (1.0 + vigilance + 0.5 * resist) * modifier, 0.0, params(run).play_risk_max)
 
 static func _advance_plays(run: SimulationRun) -> void:
 	for play: Dictionary in run.state.covert.plays.duplicate():

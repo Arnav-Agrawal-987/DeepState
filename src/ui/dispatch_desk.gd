@@ -3,7 +3,7 @@ extends RefCounted
 const UI = preload("res://src/ui/operations_theme.gd")
 const HEADLINE = preload("res://assets/fonts/AbrilFatface-Regular.ttf")
 
-static func edition(parent: Control, events: Array[Dictionary], day: int, clip: Callable, compact: bool = false) -> void:
+static func edition(parent: Control, events: Array[Dictionary], day: int, clip: Callable, compact: bool = false, open_tip: Callable = Callable()) -> void:
 	var rule := HSeparator.new()
 	parent.add_child(rule)
 	var masthead := UI.label(parent, "The Novara Chronicle", 22 if compact else 41)
@@ -20,6 +20,8 @@ static func edition(parent: Control, events: Array[Dictionary], day: int, clip: 
 		title.add_theme_font_override("font", HEADLINE)
 		if not str(item.body).is_empty():
 			UI.wrap(parent, item.body, 15 if compact else 18, UI.INK)
+		if open_tip.is_valid() and item.has("tip") and Fieldwork.data().tips.has(item.tip):
+			UI.button(parent, "Classifieds / Missing word", open_tip.bind(item))
 		UI.button(parent, "File clipping", clip.bind(item))
 		parent.add_child(HSeparator.new())
 		printed = true

@@ -2,7 +2,7 @@
   "id": "novara",
   "title": "Republic of Novara",
   "description": "A post-industrial democracy facing institutional fragmentation. Media independence is under pressure from centralizing forces. The military maintains strong ties to intelligence services.",
-  "opening_article": {"title": "Government faces a divided capital", "body": "The government begins the week under pressure as Novara prepares for a debate over its public institutions."},
+  "opening_article": {"tip": "novara", "title": "Government faces a divided capital", "body": "The government begins the week under pressure as Novara prepares for a debate over its public institutions."},
   "intro": "Aurel Varga wants emergency powers, and a vote of confidence will give them to him. Put your people inside Novara's institutions and decide the vote on day 50.",
   "currencies": {
     "cash": {
@@ -80,7 +80,7 @@
     {
       "target": "govt_novara",
       "headline": "Coalition partners threaten to withdraw their votes.",
-      "article": {"title": "Coalition threatens to pull its votes", "body": "Coalition partners have warned they could withdraw their votes. Attention now turns to whether the government can keep its parliamentary support."},
+      "article": {"tip": "votes", "title": "Coalition threatens to pull its votes", "body": "Coalition partners have warned they could withdraw their votes. Attention now turns to whether the government can keep its parliamentary support."},
       "effects": {
         "target": {
           "stress": 15

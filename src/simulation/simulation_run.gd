@@ -213,6 +213,8 @@ func _publish(entry: Dictionary, source: String) -> void:
 	var article: Dictionary = entry.get("article", {})
 	if not article.is_empty():
 		_record_dispatch("press", source, article.title, article.body)
+		if article.has("tip"):
+			state.dispatches.back()["tip"] = article.tip
 
 func is_planning() -> bool:
 	return state.active_crisis.is_empty() and not is_finished()
@@ -287,6 +289,7 @@ func cancel_order(id: String) -> void:
 	for currency in ["cash", "bandwidth"]:
 		change_currency(currency, action.get("cost", {}).get(currency, 0.0))
 	state.orders.erase(id)
+	state.order_fieldwork.erase(id)
 
 func cost_problem(cost: Dictionary) -> String:
 	if state.get_currency("cash") < cost.get("cash", 0.0):
@@ -349,6 +352,10 @@ func advance_day() -> bool:
 		var key: String = state.orders[id]
 		var operation: Dictionary = scenario.operations[key]
 		apply_effects(_order_effects(id, operation) if brains else operation.get("effects", {}), id)
+		var extra := Fieldwork.benefit(state.order_fieldwork.get(id, {}), "cash")
+		if extra > 0:
+			change_currency("cash", extra)
+			report("Balanced counterfoils brought in an extra $%d." % int(extra))
 		if id != NETWORK:
 			targeted[id] = key
 			CovertLayer.on_operation(self, id, key)
@@ -356,6 +363,7 @@ func advance_day() -> bool:
 		report("%s — %s." % [actor, operation.title])
 		_publish(operation, id)
 	state.orders.clear()
+	state.order_fieldwork.clear()
 	# Person orders, plays and the calendar. Stress they add is public news to the institutions.
 	var public_stress := {}
 	var covert := CovertLayer.enabled(self)

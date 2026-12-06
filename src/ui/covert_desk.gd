@@ -16,7 +16,7 @@ const TRAIT_HELP := {"loyalty": "Loyal people resist every approach.", "greed": 
 
 # --- Personnel -----------------------------------------------------------------------------------
 
-static func personnel(parent: Control, run: SimulationRun, institution: String, act: Callable, selected: String, select: Callable) -> void:
+static func personnel(parent: Control, run: SimulationRun, institution: String, act: Callable, selected: String, select: Callable, fieldwork: Callable) -> void:
 	var covert: Dictionary = run.state.covert
 	var used: int = covert.orders.size()
 	var slots := int(CovertLayer.params(run).agent_slots)
@@ -42,7 +42,7 @@ static func personnel(parent: Control, run: SimulationRun, institution: String, 
 	parent.add_child(roster)
 	for person: Dictionary in staff:
 		_agent_card(roster, run, person, person.id == chosen.id, select)
-	_person_file(parent, run, chosen, act)
+	_person_file(parent, run, chosen, act, fieldwork)
 	var gone := run.state.people.values().filter(func(p: Dictionary): return p.institution == institution and p.status == CovertLayer.GONE)
 	if not gone.is_empty():
 		var names := PackedStringArray()
@@ -98,7 +98,7 @@ static func _standing(run: SimulationRun, person: Dictionary) -> Array:
 	return ["Unapproached", UI.MUTED]
 
 ## The selected person's file: large photograph, story notes, traits, standing and actions.
-static func _person_file(parent: Control, run: SimulationRun, person: Dictionary, act: Callable) -> void:
+static func _person_file(parent: Control, run: SimulationRun, person: Dictionary, act: Callable, fieldwork: Callable) -> void:
 	var card := UI.panel(parent, 6, 10)
 	var top := UI.row(card, 14)
 	top.add_child(Portrait.make(person, CovertLayer.kind(run, person.institution), Vector2(150, 188)))
@@ -146,6 +146,7 @@ static func _person_file(parent: Control, run: SimulationRun, person: Dictionary
 		var row := UI.row(card, 8)
 		var tomorrow := UI.label(row, "Tomorrow  /  " + str(run.scenario.covert.verbs[queued.verb].title), 15, UI.ACCENT, true)
 		tomorrow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_field_button(card, queued, queued.verb, person.id, fieldwork)
 		UI.button(row, "Cancel order", act.bind(func(): CovertLayer.cancel_verb(run, person.id)))
 		return
 	var actions := HFlowContainer.new()
@@ -221,7 +222,7 @@ static func event_effects(event: Dictionary) -> String:
 
 # --- Plays ---------------------------------------------------------------------------------------
 
-static func plays(parent: Control, run: SimulationRun, act: Callable) -> void:
+static func plays(parent: Control, run: SimulationRun, act: Callable, fieldwork: Callable) -> void:
 	var running: Array = run.state.covert.plays
 	UI.label(parent, "In motion  /  %d of %d" % [running.size(), int(CovertLayer.params(run).max_plays)], 19, UI.INK, true)
 	if running.is_empty():
@@ -239,6 +240,7 @@ static func plays(parent: Control, run: SimulationRun, act: Callable) -> void:
 		UI.wrap(card, "Discovery risk today %d%%  ·  Holds %d bandwidth a day  ·  If discovered: exposure +%d" % [
 			roundi(CovertLayer.play_risk(run, play) * 100.0), int(definition.get("upkeep", 0)), int(definition.get("exposure_on_fail", 0))],
 			13, UI.DANGER if CovertLayer.play_risk(run, play) >= 0.1 else UI.MUTED)
+		_field_button(card, play, play.play, play.id, fieldwork, int(play.stage))
 	parent.add_child(HSeparator.new())
 	UI.label(parent, "Available plays", 19, UI.INK, true)
 	var options := CovertLayer.legal_plays(run)
@@ -262,6 +264,13 @@ static func plays(parent: Control, run: SimulationRun, act: Callable) -> void:
 		if choices.size() == 1:
 			picker.disabled = true
 		UI.button(line, "Start", _start_play.bind(run, choices, picker, act), true)
+
+static func _field_button(parent: Control, record: Dictionary, action: String, owner: String, open: Callable, stage: int = -1) -> void:
+	var spec := Fieldwork.assignment(action, stage)
+	if spec.is_empty():
+		return
+	var label := "Filed preparation" if record.get("sheet", {}).get("status") == "solved" else "Handle personally"
+	UI.button(parent, label, open.bind(owner, stage >= 0))
 
 static func _start_play(run: SimulationRun, choices: Array, picker: OptionButton, act: Callable) -> void:
 	var choice: Dictionary = choices[clampi(picker.selected, 0, choices.size() - 1)]

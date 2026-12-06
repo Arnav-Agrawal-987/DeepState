@@ -46,6 +46,8 @@ var operation_reasons: Dictionary = {}
 var operation_cards: Dictionary = {}
 var empty_operations: Label
 var cancel_button: Button
+const Sheet = preload("res://src/ui/fieldwork_sheet.gd")
+var prepare_order: Button
 var scheduled: Label
 var status: Label
 var next_day: Label
@@ -181,6 +183,7 @@ func _build_board() -> void:
 		if not run.operation_is_network(key):
 			_add_operation(key)
 	scheduled = UI.wrap(institution_dossier, "", 14, UI.ACCENT)
+	prepare_order = UI.button(institution_dossier, "Handle personally", _prepare_order)
 	cancel_button = UI.button(institution_dossier, "Cancel operation", _cancel_order)
 
 	status = UI.wrap(operations, "", 13, UI.MUTED)
@@ -240,6 +243,37 @@ func _queue_order(key: String) -> void:
 		_sound("stamp")
 		_refresh()
 		cancel_button.grab_focus()
+
+func _prepare_order() -> void:
+	var sheet := Fieldwork.for_order(run, selected_id)
+	if not sheet.is_empty():
+		_show_sheet(sheet, _close_modal)
+
+func _open_covert_sheet(owner: String, is_play: bool) -> void:
+	var sheet := Fieldwork.for_covert(run, owner, is_play)
+	if not sheet.is_empty():
+		_show_sheet(sheet, _show_covert.bind(covert_view))
+
+func _open_tip(item: Dictionary) -> void:
+	var sheet := Fieldwork.for_tip(run, item)
+	if sheet.is_empty():
+		return
+	_show_sheet(sheet, _show_edition.bind(int(item.day)))
+	var pin := UI.button(modal_footer, "File source note", func():
+		var clip := item.duplicate()
+		clip.title = "Source note / " + str(item.title)
+		clip.body = sheet.lead
+		_quote_dispatch(clip))
+	pin.visible = sheet.status == "solved"
+	var view := modal_content.get_child(0)
+	view.changed.connect(func(): pin.visible = sheet.status == "solved")
+
+func _show_sheet(sheet: Dictionary, back: Callable) -> void:
+	_open_modal("fieldwork", Sheet.TITLES[sheet.game])
+	var view := Sheet.new()
+	modal_content.add_child(view)
+	view.show_sheet(sheet)
+	UI.button(modal_footer, "Put down sheet", back)
 
 func _cancel_order() -> void:
 	run.cancel_order(selected_id)
@@ -336,6 +370,7 @@ func _refresh_actions() -> void:
 	influence_meter.tooltip_text = "Influence %.0f / 100" % stats.influence
 	var queued: String = run.state.orders.get(id, "")
 	scheduled.text = "Scheduled for tomorrow  /  " + str(run.scenario.operations[queued].title) if not queued.is_empty() else "Queued operations resolve the next day."
+	prepare_order.visible = run.is_planning() and not Fieldwork.assignment(queued).is_empty()
 	cancel_button.visible = not queued.is_empty()
 	cancel_button.disabled = not run.is_planning()
 	var count := 0
@@ -457,7 +492,7 @@ func _show_edition(day: int = -1) -> void:
 	if day < 0:
 		day = days.back() if not days.is_empty() else run.state.current_day
 	_open_modal("press", "Press archive")
-	Desk.edition(modal_content, run.state.dispatches, day, _quote_dispatch)
+	Desk.edition(modal_content, run.state.dispatches, day, _quote_dispatch, false, _open_tip)
 	if days.size() > 1:
 		UI.button(modal_content, "Compare editions", _compare_editions.bind(days, day))
 	var index := days.find(day)
@@ -574,9 +609,9 @@ func _show_covert(view: String) -> void:
 		"story":
 			Covert.story(modal_content, run, _open_person)
 		"personnel":
-			Covert.personnel(modal_content, run, selected_id, _covert_act, covert_person, _select_person)
+			Covert.personnel(modal_content, run, selected_id, _covert_act, covert_person, _select_person, _open_covert_sheet)
 		"plays":
-			Covert.plays(modal_content, run, _covert_act)
+			Covert.plays(modal_content, run, _covert_act, _open_covert_sheet)
 		"agenda":
 			Covert.agenda(modal_content, run, _covert_act)
 		"reports":

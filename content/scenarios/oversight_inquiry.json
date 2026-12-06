@@ -2,7 +2,7 @@
   "id": "oversight_inquiry",
   "title": "The Oversight Inquiry",
   "description": "A short case in the Republic of Novara.",
-  "opening_article": {"title": "Oversight committee sets hearing date", "body": "The committee will meet on day eight to review surveillance oversight. Its vote will determine how the inquiry proceeds."},
+  "opening_article": {"tip": "inquiry", "title": "Oversight committee sets hearing date", "body": "The committee will meet on day eight to review surveillance oversight. Its vote will determine how the inquiry proceeds."},
   "intro": "A bureau analyst has given you a surveillance report. The oversight committee votes on day 8. Contact the Security Bureau to decide where the report goes.",
   "hearing": {
     "day": 8,
@@ -61,7 +61,7 @@
       "effects": {"global": {"bandwidth": 25}}
     },
     "share_with_ledger": {
-      "article": {"title": "Surveillance report reaches the press", "body": "The Ledger has received a surveillance report ahead of the oversight vote. Its account places the bureau's work at the centre of the coming hearing."},
+      "article": {"tip": "audit", "title": "Surveillance report reaches the press", "body": "The Ledger has received a surveillance report ahead of the oversight vote. Its account places the bureau's work at the centre of the coming hearing."},
       "target": "bureau",
       "title": "Give the report to the Ledger",
       "description": "Publication makes the report impossible to ignore. The bureau may try to identify the source.",

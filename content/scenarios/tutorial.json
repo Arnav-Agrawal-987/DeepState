@@ -2,7 +2,7 @@
   "id": "tutorial",
   "title": "Tutorial: The Harbour Contract",
   "description": "A short guided operation that teaches the desk: recruiting, digging, influence, crises and decisions.",
-  "opening_article": {
+  "opening_article": {"tip": "quay",
     "title": "Cabinet to award South Quay contract",
     "body": "The cabinet will choose a contractor for the South Quay harbour expansion within three weeks. Several bidders with friends in government are said to be interested."
   },
